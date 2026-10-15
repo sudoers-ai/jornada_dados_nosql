@@ -1,6 +1,6 @@
 # 🗄️ Liga Sudoers — o lado NoSQL
 
-> Repositório-irmão do [`jornada_dados`](../jornada_dados). Lá você constrói a
+> Repositório-irmão do [`jornada_dados`](https://github.com/sudoers-ai/jornada_dados). Lá você constrói a
 > trilha **relacional**: OLTP → CDC → Kafka → Spark → Delta Lake → DW.
 > Aqui você constrói os **satélites**: os bancos que o mundo real coloca em
 > volta desse núcleo, e que servem de **origem** para aquele pipeline.
@@ -88,6 +88,28 @@ Este repositório acrescenta a terceira, que **nenhuma regra de linha pega**:
 
 Achar isso em SQL exige *self-join* sobre *self-join*, e piora a cada salto.
 Em Cypher é um desenho de uma linha. Esse contraste é o coração do repositório.
+
+---
+
+## 📺 Recursos complementares
+
+Ainda não há vídeos sobre os cinco bancos deste repositório. Os vídeos abaixo, do
+canal da Sudoers, são de **fundamentos**: assista para entender o problema que
+cada banco resolve antes de subir o primeiro container.
+
+**Antes de começar: o dado e as garantias do banco relacional**
+- [Jornada Engenheiro de Dados 04 - Tipos Estruturados de Dados](https://www.youtube.com/watch?v=NFVhP04wlUU&list=PLD3-a_5KsN3kAtHZeYwgKTC_Axn1Hl-Sk&index=5) — estruturado, semiestruturado e não estruturado: a base do modelo de documento (MongoDB)  
+- [Jornada Engenheiro de Dados 05 - A importância da ACID](https://www.youtube.com/watch?v=3GlHqI0LP9w&list=PLD3-a_5KsN3kAtHZeYwgKTC_Axn1Hl-Sk&index=6) — o que o PostgreSQL garante e cada NoSQL troca por outra coisa (veja o [comparativo](./docs/comparativo.md))  
+
+**Tempo real e analítico**
+- [Aula 18 - Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=36) — o cenário de tempo real em que o Redis e o Cassandra trabalham  
+- [Aula 13 - Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=39) — o fluxo que a [integração](./integracao/README.md) usa para levar o MongoDB ao Kafka  
+
+**A ponte com o Data Lake**
+- [Aula 17 - Data Lake vs DW vs Lake House](https://www.youtube.com/watch?v=fypYvwFgwNQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=35) — o cenário analítico do ClickHouse  
+- [Aula 12 - Formatos de Arquivos (Hudi, Delta, Iceberg)](https://www.youtube.com/watch?v=uqm6x2mjJuA&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=33) — por que a exportação para o lake usa Parquet  
+
+Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
 
 ---
 
