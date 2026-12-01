@@ -104,7 +104,7 @@ tudo: verificar ferramentas bi-driver ## sobe TUDO e popula os 5 bancos
 derruba:     ## para os containers (mantem os dados)
 	$(DC) --profile tudo --profile ferramentas down
 limpar:      ## para e APAGA os volumes (perde tudo)
-	$(DC) --profile tudo --profile ferramentas down -v
+	@SIM=$(SIM) bash scripts/limpar.sh
 status:      ## onde eu parei? os servicos e o que ja foi feito em cada etapa
 	@bash scripts/status.sh
 conferir:    ## fiz certo? confere UMA etapa, item por item (make conferir e=2)

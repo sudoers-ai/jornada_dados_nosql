@@ -24,7 +24,7 @@
 | `make conferir e=N` | quer saber o que falta na etapa `N` — item por item, com o trecho do roteiro que resolve |
 | `make diagnostico` | travou e você não sabe por quê — gera um relatório para o instrutor |
 
-Se nada funcionar: `make limpar` apaga tudo (inclusive os dados) e você
+Se nada funcionar: `make limpar` apaga tudo (inclusive os dados; ele pede que você digite `APAGAR`) e você
 recomeça com `make tudo`. Você não perde nada de importante — os dados são
 gerados a partir da semente, sempre iguais.
 
