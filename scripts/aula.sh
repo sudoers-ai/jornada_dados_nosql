@@ -13,62 +13,53 @@ V="\033[92m"; A="\033[93m"; N="\033[1m"; C="\033[90m"; F="\033[0m"
 
 AULA="${1:-}"
 
-# aula -> profile | container | seed | consultas | README | titulo
-declare -A PROFILE=(
-  [documento]=documento  [chavevalor]=chavevalor  [grafo]=grafo
-  [widecolumn]=widecolumn [colunar]=colunar
-)
-declare -A SEED=(
-  [documento]="mongodb/seed_mongo.py"       [chavevalor]="redis/seed_redis.py"
-  [grafo]="neo4j/seed_neo4j.py"             [widecolumn]="cassandra/seed_cassandra.py"
-  [colunar]="clickhouse/seed_clickhouse.py"
-)
-declare -A ALVO_Q=(
-  [documento]=q-mongo   [chavevalor]=q-redis  [grafo]=q-neo4j
-  [widecolumn]=q-cassandra [colunar]=q-clickhouse
-)
-# a etapa da trilha de cada aula (a do `make conferir e=N`)
-declare -A ETAPA=(
-  [documento]=2 [chavevalor]=3 [grafo]=4 [widecolumn]=5 [colunar]=6
-)
-declare -A PASTA=(
-  [documento]=mongodb   [chavevalor]=redis    [grafo]=neo4j
-  [widecolumn]=cassandra [colunar]=clickhouse
-)
-declare -A TITULO=(
-  [documento]="📄 Documento — MongoDB"
-  [chavevalor]="🔑 Chave-valor — Redis"
-  [grafo]="🕸️  Grafo — Neo4j"
-  [widecolumn]="🏛️  Wide-column — Cassandra"
-  [colunar]="📈 Colunar — ClickHouse"
-)
-declare -A IDEIA=(
-  [documento]="Atributos que variam por categoria de produto. Um livro tem ISBN;
+# Um `case`, e nao `declare -A`: o bash que vem no Mac (3.2) nao tem arrays associativos.
+PROFILE=""; SEED=""; ALVO_Q=""; ETAPA=""; PASTA=""; TITULO=""; IDEIA=""; UI=""
+dados_da_aula() {
+  case "$1" in
+    documento)
+      PROFILE=documento; SEED=mongodb/seed_mongo.py; ALVO_Q=q-mongo; ETAPA=2; PASTA=mongodb
+      TITULO="📄 Documento — MongoDB"
+      IDEIA="Atributos que variam por categoria de produto. Um livro tem ISBN;
      um eletrônico tem voltagem. Nenhuma tabela acomoda isso bem."
-  [chavevalor]="O estado quente da decisão antifraude. Saber, em menos de 1 ms
+      UI="Mongo Express: http://localhost:8091  (sudoers / sudoers)" ;;
+    chavevalor)
+      PROFILE=chavevalor; SEED=redis/seed_redis.py; ALVO_Q=q-redis; ETAPA=3; PASTA=redis
+      TITULO="🔑 Chave-valor — Redis"
+      IDEIA="O estado quente da decisão antifraude. Saber, em menos de 1 ms
      durante o checkout, se o cliente trocou de aparelho."
-  [grafo]="O anel de fraude. Cinco contas, cinco CPFs, o mesmo aparelho físico.
+      UI="Sem UI — a aula é no redis-cli, e é melhor assim." ;;
+    grafo)
+      PROFILE=grafo; SEED=neo4j/seed_neo4j.py; ALVO_Q=q-neo4j; ETAPA=4; PASTA=neo4j
+      TITULO="🕸️  Grafo — Neo4j"
+      IDEIA="O anel de fraude. Cinco contas, cinco CPFs, o mesmo aparelho físico.
      Nenhuma regra de linha pega — a informação está na LIGAÇÃO."
-  [widecolumn]="Modelagem por consulta. Você não modela os dados, modela as
+      UI="Neo4j Browser: http://localhost:7474  (neo4j / sudoers123)  <- o 'aha' da aula" ;;
+    widecolumn)
+      PROFILE=widecolumn; SEED=cassandra/seed_cassandra.py; ALVO_Q=q-cassandra; ETAPA=5; PASTA=cassandra
+      TITULO="🏛️  Wide-column — Cassandra"
+      IDEIA="Modelagem por consulta. Você não modela os dados, modela as
      perguntas: uma tabela para cada uma."
-  [colunar]="Agregação sobre tudo, em milissegundos. E por que 'colunar' aqui
+      UI="Sem UI — a aula é no cqlsh." ;;
+    colunar)
+      PROFILE=colunar; SEED=clickhouse/seed_clickhouse.py; ALVO_Q=q-clickhouse; ETAPA=6; PASTA=clickhouse
+      TITULO="📈 Colunar — ClickHouse"
+      IDEIA="Agregação sobre tudo, em milissegundos. E por que 'colunar' aqui
      não é a mesma coisa que o Cassandra."
-)
-declare -A UI=(
-  [documento]="Mongo Express: http://localhost:8091  (sudoers / sudoers)"
-  [chavevalor]="Sem UI — a aula é no redis-cli, e é melhor assim."
-  [grafo]="Neo4j Browser: http://localhost:7474  (neo4j / sudoers123)  <- o 'aha' da aula"
-  [widecolumn]="Sem UI — a aula é no cqlsh."
-  [colunar]="ClickHouse Play: http://localhost:8123/play  (sudoers / sudoers)"
-)
+      UI="ClickHouse Play: http://localhost:8123/play  (sudoers / sudoers)" ;;
+    *) PROFILE="" ;;
+  esac
+}
+dados_da_aula "$AULA"
 
-if [ -z "$AULA" ] || [ -z "${PROFILE[$AULA]:-}" ]; then
+if [ -z "$PROFILE" ]; then
   echo
   echo "  Uso:  make aula a=<nome>"
   echo
   echo "  Aulas disponíveis:"
   for k in documento chavevalor grafo widecolumn colunar; do
-    printf "    %-12s %s\n" "$k" "${TITULO[$k]}"
+    dados_da_aula "$k"
+    printf "    %-12s %s\n" "$k" "$TITULO"
   done
   echo
   echo "  Exemplo:  make aula a=grafo"
@@ -78,10 +69,10 @@ if [ -z "$AULA" ] || [ -z "${PROFILE[$AULA]:-}" ]; then
 fi
 
 echo
-printf "${N}═══ AULA: %s ═══${F}\n" "${TITULO[$AULA]}"
+printf "${N}═══ AULA: %s ═══${F}\n" "$TITULO"
 echo
 printf "${C}  A ideia do dia:${F}\n"
-printf "     %s\n" "${IDEIA[$AULA]}"
+printf "     %s\n" "$IDEIA"
 echo
 
 # ---------------------------------------------------------------- preparar
@@ -90,34 +81,34 @@ bash scripts/verificar.sh rapido >/dev/null 2>&1 \
   && printf "   ${V}✅${F} Docker e Compose ok\n" \
   || { bash scripts/verificar.sh rapido; exit 1; }
 
-printf "${N}2. Subindo só o profile '%s'${F}\n" "${PROFILE[$AULA]}"
-docker compose --profile "${PROFILE[$AULA]}" up -d 2>&1 | grep -E "Creat|Start|Error" | sed 's/^/   /'
+printf "${N}2. Subindo só o profile '%s'${F}\n" "$PROFILE"
+docker compose --profile "$PROFILE" up -d 2>&1 | grep -E "Creat|Start|Error" | sed 's/^/   /'
 
 printf "${N}3. Esperando ficar pronto${F}\n"
 bash scripts/esperar.sh || exit 1
 
 printf "${N}4. Populando${F}\n"
-docker compose run --rm seeder python "${SEED[$AULA]}" 2>&1 | grep -E "✅|❌|\.\.\.\.|⏳" | sed 's/^/   /'
+docker compose run --rm seeder python "$SEED" 2>&1 | grep -E "✅|❌|\.\.\.\.|⏳" | sed 's/^/   /'
 
 # ----------------------------------------------------------------- roteiro
 echo
 printf "${N}═══ ROTEIRO DA AULA ═══${F}\n"
 echo
 printf "  ${N}Leitura${F} (comece por aqui)\n"
-printf "     %s/README.md\n" "${PASTA[$AULA]}"
+printf "     %s/README.md\n" "$PASTA"
 echo
 printf "  ${N}Consultas guiadas${F}\n"
-printf "     make %s\n" "${ALVO_Q[$AULA]}"
+printf "     make %s\n" "$ALVO_Q"
 echo
 printf "  ${N}Interface${F}\n"
-printf "     %s\n" "${UI[$AULA]}"
+printf "     %s\n" "$UI"
 echo
 printf "  ${N}Conferir que deu certo${F}\n"
-printf "     make conferir e=%s   ${C}(a etapa desta aula, item por item)${F}\n" "${ETAPA[$AULA]}"
+printf "     make conferir e=%s   ${C}(a etapa desta aula, item por item)${F}\n" "$ETAPA"
 printf "     make status         ${C}(o resumo da trilha inteira: onde você está)${F}\n"
 echo
 printf "  ${N}No fim da aula${F}\n"
-printf "     docker compose --profile %s down   ${C}(libera a memória; os dados ficam)${F}\n" "${PROFILE[$AULA]}"
+printf "     docker compose --profile %s down   ${C}(libera a memória; os dados ficam)${F}\n" "$PROFILE"
 echo
 printf "  ${C}Travou?  make diagnostico   |   Erro conhecido?  docs/faq.md${F}\n"
 echo
