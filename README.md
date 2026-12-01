@@ -109,6 +109,12 @@ cada banco resolve antes de subir o primeiro container.
 - [Aula 17 - Data Lake vs DW vs Lake House](https://www.youtube.com/watch?v=fypYvwFgwNQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=35) — o cenário analítico do ClickHouse  
 - [Aula 12 - Formatos de Arquivos (Hudi, Delta, Iceberg)](https://www.youtube.com/watch?v=uqm6x2mjJuA&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=33) — por que a exportação para o lake usa Parquet  
 
+**📖 Artigos**
+
+Para ler com calma, no Medium (opcional):
+
+- [NoSQL na Era da Informação](https://medium.com/@aquino.vale/nosql-na-era-da-informa%C3%A7%C3%A3o-302c6ac9903f): os tipos de banco NoSQL
+
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
 
 ---
