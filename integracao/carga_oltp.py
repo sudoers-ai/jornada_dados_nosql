@@ -5,10 +5,9 @@ Carrega o universo Liga Sudoers no PostgreSQL OLTP do repo `jornada_dados`.
 
 ESTE E O SCRIPT QUE FECHA O CIRCUITO ENTRE OS DOIS REPOSITORIOS.
 ----------------------------------------------------------------
-O repo `jornada_dados` cita um `liga_sudoers_historico.py` que popula o
-Postgres transacional, mas esse script nunca foi versionado la. Aqui ele
-existe - e melhor: ele usa a MESMA semente que popula o Mongo, o Redis,
-o Neo4j, o Cassandra e o ClickHouse.
+O repo `jornada_dados` ja vem com a base pronta. Este script troca a base do
+Postgres transacional por outra, gerada com a MESMA semente que popula o
+Mongo, o Redis, o Neo4j, o Cassandra e o ClickHouse. O DW de la nao muda.
 
 Resultado: `pessoas.id = 1` no Postgres e a MESMA pessoa que o `_id: 1` do
 Mongo e o `(:Pessoa {id: 1})` do Neo4j. Sem isso, os dois repos seriam dois

@@ -70,9 +70,17 @@ Para desfazer: `make lake-desconectar`.
 
 Este é o script que **fecha o circuito entre os dois repositórios**.
 
-> O `jornada_dados` cita um `liga_sudoers_historico.py` que popula o Postgres
-> transacional — mas esse script nunca foi versionado lá. Aqui ele existe. E
-> melhor: usa a **mesma semente** que popula os cinco bancos NoSQL.
+> O `jornada_dados` **já vem com a base pronta**: o Postgres transacional e o DW são
+> criados na primeira subida. Esta ponte troca essa base por outra, gerada com a
+> **mesma semente** que popula os cinco bancos NoSQL: a pessoa `id = 1` do Postgres
+> passa a ser a mesma do MongoDB e do Neo4j.
+
+> ⚠️ **Só o transacional é trocado; o DW não.** As 20 pessoas do DW do `jornada_dados`
+> têm ids como `12345678901`, e as desta carga vão de 1 a 500. Depois de carregar,
+> nenhuma pessoa do DW existe no transacional. Faça esta ponte quando já tiver
+> terminado as etapas do `jornada_dados`, ou aceite refazê-las. Para ter a base
+> original de volta é preciso recriar os volumes de lá (`docker compose down -v`, que
+> **apaga tudo** do `jornada_dados`).
 
 ```bash
 # 1) veja o que aconteceria (não escreve nada)
