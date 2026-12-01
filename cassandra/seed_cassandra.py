@@ -32,6 +32,7 @@ Uso:
 """
 import os
 import sys
+import time
 import uuid
 from collections import defaultdict
 from datetime import datetime
@@ -39,7 +40,8 @@ from decimal import Decimal
 
 sys.path.insert(0, "/app")
 
-from cassandra.cluster import Cluster
+from cassandra.cluster import Cluster, NoHostAvailable
+from cassandra.connection import ConnectionBusy
 from cassandra.query import BatchStatement, BatchType, ConsistencyLevel
 
 from comum import conectar, parametros
@@ -47,6 +49,8 @@ from gerador.liga_sudoers_gen import gerar_universo
 
 HOST = os.getenv("CASSANDRA_HOST", "cassandra")
 KEYSPACE = "liga_sudoers"
+EM_VOO = 50       # escritas em paralelo por vez
+TENTATIVAS = 40   # quantas vezes insistir quando a conexao esta cheia
 LOTE = 60   # batch grande no Cassandra e ANTIPADRAO. 60 e um teto seguro.
 
 
@@ -63,6 +67,53 @@ def executar_schema(sessao, caminho: str) -> None:
             sessao.set_keyspace(cmd.split()[1].strip())
             continue
         sessao.execute(cmd)
+
+
+def ocupada(erro) -> bool:
+    """A conexao estava cheia e o comando nem chegou a ser enviado?"""
+    if isinstance(erro, NoHostAvailable):
+        return bool(erro.errors) and all(isinstance(e, ConnectionBusy) for e in erro.errors.values())
+    return isinstance(erro, ConnectionBusy)
+
+
+def executar(sessao, comando, linha) -> None:
+    """Um comando por vez; se a conexao estiver cheia, espera e tenta de novo."""
+    for tentativa in range(TENTATIVAS):
+        try:
+            sessao.execute(comando, linha)
+            return
+        except (NoHostAvailable, ConnectionBusy) as erro:
+            if not ocupada(erro) or tentativa == TENTATIVAS - 1:
+                raise
+            time.sleep(0.1 * (tentativa + 1))
+
+
+def gravar(sessao, comando, linhas) -> None:
+    """Grava em lotes paralelos, espera cada lote e confere escrita por escrita.
+
+    Numa maquina ocupada o Cassandra le mais devagar do que escrevemos, e o
+    driver recusa a escrita ("Connection is overloaded"). Nao e defeito dos
+    dados: basta esperar um pouco e tentar de novo so as que ficaram para
+    tras. Qualquer outro erro para o seed, para nao sobrar dado pela metade.
+    """
+    for tentativa in range(TENTATIVAS):
+        pendentes = []
+        for i in range(0, len(linhas), EM_VOO):
+            lote = linhas[i:i + EM_VOO]
+            envios = [sessao.execute_async(comando, linha) for linha in lote]
+            for linha, envio in zip(lote, envios):
+                try:
+                    envio.result()
+                except (NoHostAvailable, ConnectionBusy) as erro:
+                    if not ocupada(erro):
+                        raise
+                    pendentes.append(linha)
+        if not pendentes:
+            return
+        linhas = pendentes
+        time.sleep(0.1 * (tentativa + 1))
+    raise SystemExit("o Cassandra continuou ocupado: %d escritas nao entraram. Feche outros programas "
+                     "e rode o seed de novo." % len(linhas))
 
 
 def main() -> int:
@@ -107,32 +158,37 @@ def main() -> int:
     # ------------------------------------------------- eventos (2x, de proposito)
     contadores = defaultdict(int)
     n = 0
+    linhas_pessoa, linhas_dia = [], []
     for ev in u.eventos:
         ts = datetime.fromisoformat(ev["ts"])
         eid = uuid.uuid4()
-        s.execute_async(ins_pessoa, (
+        linhas_pessoa.append((
             ev["id_pessoa"], ts, eid, ev["tipo_evento"], ev["id_produto"],
             ev["categoria"], ev["id_sessao"], ev["dispositivo"], ev["device_id"],
             ev["geohash"], ev["duracao_ms"],
         ))
-        s.execute_async(ins_dia, (
+        linhas_dia.append((
             ts.date(), ts.hour, ts, eid, ev["id_pessoa"], ev["tipo_evento"],
             ev["id_produto"], ev["categoria"], ev["device_id"],
         ))
         contadores[(ts.date(), ev["tipo_evento"])] += 1
         n += 1
+    gravar(s, ins_pessoa, linhas_pessoa)
+    gravar(s, ins_dia, linhas_dia)
     print(f"  eventos gravados ..... {n:>6} (x2 tabelas = {n*2} escritas)")
 
     # ------------------------------------------------------------- pedidos
+    linhas_ped = []
     for ped in u.pedidos:
         a = ped["auditoria"]
-        s.execute_async(ins_ped, (
+        linhas_ped.append((
             ped["id_pessoa"], datetime.fromisoformat(ped["dt_venda"]), ped["id"],
             Decimal(str(ped["valor_total"])), ped["fraude"], ped["motivo_fraude"] or "",
             a["uf"], a["geohash"], a["device_id"], a["dispositivo"],
             len(ped["itens"]),
             [(i["id_produto"], i["qtde"], Decimal(str(i["valor_total"]))) for i in ped["itens"]],
         ))
+    gravar(s, ins_ped, linhas_ped)
     print(f"  pedidos gravados ..... {len(u.pedidos):>6}")
 
     # ------------------------------------------------------------ sessoes
@@ -141,13 +197,13 @@ def main() -> int:
         if ev["id_sessao"] in vistas:
             continue
         vistas.add(ev["id_sessao"])
-        s.execute(ins_sessao, (ev["id_sessao"], datetime.fromisoformat(ev["ts"]),
-                               ev["id_pessoa"], ev["device_id"]))
+        executar(s, ins_sessao, (ev["id_sessao"], datetime.fromisoformat(ev["ts"]),
+                                 ev["id_pessoa"], ev["device_id"]))
     print(f"  sessoes (TTL 7d) ..... {len(vistas):>6}")
 
     # --------------------------------------------------------- contadores
     for (dia, tipo), total in contadores.items():
-        s.execute(upd_cont, (total, dia, tipo))
+        executar(s, upd_cont, (total, dia, tipo))
     print(f"  contadores ........... {len(contadores):>6}")
 
     # ---------------------------------------------------------- validacao
