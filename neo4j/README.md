@@ -94,19 +94,24 @@ levanta suspeita.
 
 ## O caminho mais curto: a consulta impossível em SQL
 
+Escolha duas das pessoas do quadro acima e pergunte como elas se ligam:
+
 ```cypher
+MATCH (a:Pessoa {nome: "Thomas Camargo"}), (b:Pessoa {nome: "Srta. Luana Viana"})
 MATCH caminho = shortestPath((a)-[:FEZ|USOU|VIA_TELEFONE*..6]-(b))
-RETURN length(caminho), [n IN nodes(caminho) | labels(n)[0] + ": " + coalesce(n.nome, n.device_id, n.numero, toString(n.id))]
+RETURN length(caminho), [n IN nodes(caminho) | labels(n)[0] + ": " + coalesce(n.nome, n.device_id, n.numero, toString(n.id))];
 ```
 
 ```
 4 saltos:
   Pessoa: Thomas Camargo
-    → Pedido: 3587
+    → Pedido: 3558
       → Dispositivo: d-32df8d45
-        → Pedido: 1129
+        → Pedido: 902
           → Pessoa: Srta. Luana Viana
 ```
+
+(Os pedidos do meio podem ser outros: há mais de um caminho com 4 saltos.)
 
 Em SQL isso seria **seis self-joins encadeados**, um por salto possível — e
 você precisaria saber *antes* quantos saltos procurar. Aqui você diz `*..6` e

@@ -51,7 +51,7 @@ if docker compose version >/dev/null 2>&1; then
 else
   falha "Voce tem o Docker Compose v1 (docker-compose), nao a v2."
   dica "Este projeto usa PROFILES, que so existem na v2."
-  dica "Instale o plugin:  sudo apt install docker-compose-plugin"
+  dica "Instale o plugin:  sudo apt install docker-compose-v2  (Docker do Ubuntu) ou docker-compose-plugin (Docker instalado pelo site da Docker)"
   dica "Confira com:       docker compose version"
   echo; exit 1
 fi

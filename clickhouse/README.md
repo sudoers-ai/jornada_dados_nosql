@@ -70,7 +70,7 @@ make q-clickhouse
 
 ### `PARTITION BY` — descartar arquivos inteiros
 
-```sql
+```text
 PARTITION BY toYYYYMM(dt_venda)
 ```
 
@@ -82,7 +82,7 @@ consultando 1 mês de 5.000 pedidos → read_rows: 871, lidos: 10.21 KiB
 
 ### `ORDER BY` — o índice primário é **esparso**
 
-```sql
+```text
 ORDER BY (dt_venda, id_pessoa)
 SETTINGS index_granularity = 8192
 ```
