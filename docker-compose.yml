@@ -33,7 +33,7 @@ services:
     entrypoint: ["/bin/bash", "/scripts/entrypoint-rs.sh"]
     command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--keyFile", "/data/configdb/keyfile"]
     ports:
-      - "${PORTA_MONGO:-27017}:27017"
+      - "127.0.0.1:${PORTA_MONGO:-27017}:27017"
     volumes:
       - mongo_data:/data/db
       - mongo_config:/data/configdb
@@ -83,7 +83,7 @@ services:
       ME_CONFIG_BASICAUTH_USERNAME: ${SUDOERS_USER:-sudoers}
       ME_CONFIG_BASICAUTH_PASSWORD: ${SUDOERS_PASS:-sudoers}
     ports:
-      - "${PORTA_MONGO_UI:-8091}:8081"
+      - "127.0.0.1:${PORTA_MONGO_UI:-8091}:8081"
     depends_on:
       mongodb:
         condition: service_healthy
@@ -98,7 +98,7 @@ services:
     # appendonly: durabilidade. Redis nao e "so cache" quando voce quer.
     command: ["redis-server", "--appendonly", "yes", "--requirepass", "${SUDOERS_PASS:-sudoers}"]
     ports:
-      - "${PORTA_REDIS:-6380}:6379"
+      - "127.0.0.1:${PORTA_REDIS:-6380}:6379"
     volumes:
       - redis_data:/data
       - ./redis:/scripts:ro
@@ -123,8 +123,8 @@ services:
       NEO4J_apoc_import_file_enabled: "true"
       NEO4J_PLUGINS: '["apoc"]'
     ports:
-      - "${PORTA_NEO4J_HTTP:-7474}:7474"   # Neo4j Browser (dataviz nativa do grafo)
-      - "${PORTA_NEO4J_BOLT:-7687}:7687"   # protocolo Bolt (drivers)
+      - "127.0.0.1:${PORTA_NEO4J_HTTP:-7474}:7474"   # Neo4j Browser (dataviz nativa do grafo)
+      - "127.0.0.1:${PORTA_NEO4J_BOLT:-7687}:7687"   # protocolo Bolt (drivers)
     volumes:
       - neo4j_data:/data
       - neo4j_logs:/logs
@@ -149,7 +149,7 @@ services:
       MAX_HEAP_SIZE: ${CASSANDRA_HEAP:-1G}
       HEAP_NEWSIZE: 200M
     ports:
-      - "${PORTA_CASSANDRA:-9042}:9042"
+      - "127.0.0.1:${PORTA_CASSANDRA:-9042}:9042"
     volumes:
       - cassandra_data:/var/lib/cassandra
       - ./cassandra:/scripts:ro
@@ -172,8 +172,8 @@ services:
       CLICKHOUSE_DB: liga_sudoers
       CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
     ports:
-      - "${PORTA_CLICKHOUSE_HTTP:-8123}:8123"     # HTTP + UI /play
-      - "${PORTA_CLICKHOUSE_NATIVA:-9010}:9000"   # nativo (9000 no host e do MinIO!)
+      - "127.0.0.1:${PORTA_CLICKHOUSE_HTTP:-8123}:8123"     # HTTP + UI /play
+      - "127.0.0.1:${PORTA_CLICKHOUSE_NATIVA:-9010}:9000"   # nativo (9000 no host e do MinIO!)
     volumes:
       - clickhouse_data:/var/lib/clickhouse
       - ./clickhouse:/scripts:ro
@@ -235,7 +235,7 @@ services:
       CLICKHOUSE_USER: ${SUDOERS_USER:-sudoers}
       CLICKHOUSE_PASS: ${SUDOERS_PASS:-sudoers}
     ports:
-      - "${PORTA_STREAMLIT:-8501}:8501"
+      - "127.0.0.1:${PORTA_STREAMLIT:-8501}:8501"
     volumes:
       - ./:/app
     networks: [nosql_net]
@@ -249,7 +249,7 @@ services:
       MB_DB_FILE: /metabase-data/metabase.db
       JAVA_TIMEZONE: America/Sao_Paulo
     ports:
-      - "${PORTA_METABASE:-3010}:3000"
+      - "127.0.0.1:${PORTA_METABASE:-3010}:3000"
     volumes:
       - metabase_data:/metabase-data
       # O driver do ClickHouse NAO vem na imagem do Metabase. Baixe com

@@ -33,7 +33,7 @@ gerados a partir da semente, sempre iguais.
 ## 1. "port is already allocated" / "address already in use"
 
 ```
-Error response from daemon: ... failed to bind host port 0.0.0.0:27017/tcp:
+Error response from daemon: ... failed to bind host port 127.0.0.1:27017/tcp:
 address already in use
 ```
 

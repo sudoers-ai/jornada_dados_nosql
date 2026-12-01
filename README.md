@@ -290,9 +290,13 @@ memória e confere cada contagem. Se algo divergir, ele diz exatamente o quê.
 | ClickHouse Play | http://localhost:8123/play | `sudoers` / `sudoers` |
 | Painel Streamlit | http://localhost:8501 | — |
 | Metabase | http://localhost:3010 | você cria no 1º acesso |
-| MongoDB | `localhost:27017` | `sudoers` / `sudoers` |
-| Redis | `localhost:6380` | senha `sudoers` |
-| Cassandra | `localhost:9042` | sem auth |
+| MongoDB | `127.0.0.1:27017` | `sudoers` / `sudoers` |
+| Redis | `127.0.0.1:6380` | senha `sudoers` |
+| Cassandra | `127.0.0.1:9042` | sem auth |
+
+> As portas só aceitam conexão da **sua própria máquina**, porque os bancos usam senha de
+> laboratório. Nos programas de banco (Compass, RedisInsight...), use `127.0.0.1`: em alguns
+> computadores `localhost` aponta para outro endereço.
 
 > As portas do Redis (6380) e do ClickHouse nativo (9010) foram trocadas de
 > propósito: 6379 costuma estar ocupado por um Redis local, e a 9000 é do

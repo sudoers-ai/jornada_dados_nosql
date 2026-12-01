@@ -4,7 +4,7 @@
 #
 # Roda ANTES de subir qualquer coisa. A ideia e simples: e melhor o aluno
 # ler "a porta 27017 esta ocupada pelo processo X" do que ver o Docker
-# cuspir "Bind for 0.0.0.0:27017 failed" e nao saber o que fazer.
+# cuspir "Bind for 127.0.0.1:27017 failed" e nao saber o que fazer.
 #
 #   ./scripts/verificar.sh          # confere tudo
 #   ./scripts/verificar.sh rapido   # so o essencial (docker + compose)
