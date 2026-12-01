@@ -149,7 +149,8 @@ usa **profiles**, que só existem na **v2** (`docker compose`, com espaço).
 
 ```bash
 sudo apt update
-sudo apt install docker-compose-plugin
+sudo apt install docker-compose-v2       # Docker do Ubuntu
+# Docker instalado pelo site da Docker?  sudo apt install docker-compose-plugin
 docker compose version        # tem que mostrar v2.x ou superior
 ```
 

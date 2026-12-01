@@ -162,6 +162,9 @@ E lendo no Spark:
 CREATE TABLE score_risco USING parquet
 LOCATION 's3a://raw/neo4j/score_risco_pessoa/';
 
+-- a pasta dt=AAAA-MM-DD é uma partição: sem esta linha, a consulta volta vazia
+MSCK REPAIR TABLE score_risco;
+
 SELECT * FROM score_risco ORDER BY score_risco DESC LIMIT 10;
 ```
 

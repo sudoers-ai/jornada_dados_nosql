@@ -33,7 +33,7 @@ problema que seria caro em qualquer outro banco:
 | `LIST` | `pessoa:ultimos_pedidos:1` | fila de tamanho fixo (`LPUSH` + `LTRIM`) |
 | `SET` | `device:hist:1` | histórico com deduplicação automática |
 | `ZSET` | `rank:produtos` | ranking sempre ordenado, leitura O(log N) |
-| `HYPERLOGLOG` | `hll:visitantes:2026-08-01` | visitantes únicos em **12 KB fixos** |
+| `HYPERLOGLOG` | `hll:visitantes:2026-08-01` | visitantes únicos em **no máximo 12 KB** |
 | `GEO` | `geo:pedidos` | busca por proximidade (usa geohash por dentro) |
 | `STREAM` | `stream:fraude` | fila durável de alertas — a ponte para o Kafka |
 
@@ -77,8 +77,10 @@ PFCOUNT hll:visitantes:2026-08-01
 MEMORY USAGE hll:visitantes:2026-08-01
 ```
 
-Um `SET` com os mesmos ids gastaria muito mais memória. O HLL sempre gasta
-~12 KB, independente de ter 100 ou 100 milhões de itens. O preço é ~0,81% de
+Um `SET` com os mesmos ids gastaria muito mais memória. O HLL nunca passa de
+~12 KB (mais um pouco de cabeçalho), tenha ele 10 mil ou 100 milhões de itens.
+Com poucos itens ele gasta bem menos, como você acabou de ver: o Redis guarda
+de forma compacta até valer a pena usar o tamanho cheio. O preço é ~0,81% de
 erro na contagem. Para "quantos visitantes únicos hoje?", esse erro não
 importa. Para "quantos reais faturamos hoje?", importa muito — e aí você
 **não** usa HLL.
