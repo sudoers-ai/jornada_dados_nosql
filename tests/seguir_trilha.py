@@ -29,7 +29,7 @@ Uso (roda na SUA maquina, nao no container - ele chama docker e make):
     python3 tests/seguir_trilha.py --comparar      # avisa onde a saida real
                                                    # difere da escrita no roteiro
 
-Comece SEMPRE de um ambiente limpo:  make limpar && python3 tests/seguir_trilha.py
+Comece SEMPRE de um ambiente limpo:  make limpar SIM=1 && python3 tests/seguir_trilha.py
 (a stack inteira pede ~6 GB de RAM livres)
 """
 import argparse
