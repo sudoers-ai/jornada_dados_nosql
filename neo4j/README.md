@@ -45,6 +45,7 @@ o que queremos enxergar.
 
 ## Subindo
 
+<!-- rodar: shell -->
 ```bash
 docker compose --profile grafo up -d
 docker compose run --rm seeder python neo4j/seed_neo4j.py
@@ -145,12 +146,55 @@ inteligência ao lake.
 
 ## Rodando tudo
 
+<!-- teste: make q-neo4j -->
 ```bash
 make q-neo4j
 
 # ou interativo
 docker exec -it sudoers_neo4j cypher-shell -u neo4j -p sudoers123
 ```
+
+## ✔️ Confira a etapa 4
+
+No terminal, na pasta do repositório (fora do shell do banco):
+
+<!-- rodar: shell -->
+```bash
+make conferir e=4
+```
+
+```
+Conferindo a etapa 4 - Neo4j, grafo (neo4j/README.md)
+
+  ✅ Neo4j no ar e saudável
+  Comparando com o gerador (as mesmas conferências do make validar):
+  ✅ nos (:Pessoa): 500
+  ✅ nos (:Produto): 200
+  ✅ nos (:Pedido): 5000
+  ✅ arestas [:CONTEM]: 14976
+  ✅ pedidos marcados como fraude: 235
+  ✅ ANEIS detectados por Cypher: 6
+
+✅ Etapa 4 conferida. Roteiro seguinte: cassandra/README.md
+```
+
+As seis linhas depois da primeira são as conferências do `make validar` para o
+Neo4j: os nós e as arestas batem com o gerador, e a última é a mais
+importante do repositório. **`ANEIS detectados por Cypher: 6`** quer dizer
+que a consulta de anel, rodada agora no seu banco, achou exatamente os seis
+aparelhos compartilhados que o gerador plantou.
+
+Desenhar o anel no Neo4j Browser é com você: essa prova está na tela.
+
+Saiu algum ❌? Ele diz, entre parênteses, qual trecho deste roteiro resolve.
+Corrija e rode o comando de novo: ele só **lê** o ambiente, então pode ser
+repetido quantas vezes você quiser.
+
+> **Confira antes dos exercícios.** Alguns exercícios abaixo gravam dados
+> (um documento a mais, uma chave nova). Depois deles a conferência passa a
+> apontar a diferença para o gerador, e isso é esperado: rodar o seed de novo
+> devolve o banco ao estado original.
+
 
 ## Exercícios rápidos
 

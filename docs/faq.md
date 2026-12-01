@@ -20,6 +20,8 @@
 | `make aula a=<nome>` | máquina modesta — sobe **só** o paradigma do dia |
 | `make verificar` | **antes** de subir — porta ocupada, pouca memória, Compose v1 |
 | `make consertar` | algo subiu errado — recria os containers **sem apagar seus dados** |
+| `make status` | não lembra onde parou — mostra os serviços e o resumo de cada etapa |
+| `make conferir e=N` | quer saber o que falta na etapa `N` — item por item, com o trecho do roteiro que resolve |
 | `make diagnostico` | travou e você não sabe por quê — gera um relatório para o instrutor |
 
 Se nada funcionar: `make limpar` apaga tudo (inclusive os dados) e você
@@ -182,6 +184,13 @@ make seed-mongo
 docker compose run --rm seeder python mongodb/seed_mongo.py
 ```
 
+Os dois atalhos da trilha também funcionam sem `make`:
+
+```bash
+bash scripts/status.sh        # make status
+bash scripts/conferir.sh 2    # make conferir e=2
+```
+
 ---
 
 ## 8. O `make validar` acusa falhas
@@ -253,7 +262,72 @@ reclamar. Detalhes em [`integracao/README.md`](../integracao/README.md).
 
 ---
 
-## 12. "Nada disso resolveu"
+## 12. Voltei depois de uns dias e não lembro onde parei
+
+```bash
+make status
+```
+
+Ele mostra, etapa por etapa, o que está no ar e populado (✅) e o que falta
+(⬜). A linha com ➡️ diz qual roteiro abrir. O passo a passo está no
+[README](../README.md#-onde-eu-parei-fiz-certo).
+
+Se a linha de uma etapa diz **fora do ar agora; os dados estão guardados**,
+não é erro: é o banco de uma aula que você já derrubou. Suba de novo
+(`make aula a=<paradigma>`) e os dados estarão lá.
+
+---
+
+## 13. O `make conferir` termina com `make: *** [...] Error 1`
+
+Não é um erro novo. Essa linha aparece sempre que a conferência acha um ❌: é
+o `make` avisando que o comando não passou. O que importa são as linhas com
+❌ acima dela: cada uma diz, entre parênteses, qual trecho do roteiro resolve.
+
+---
+
+## 14. O `make conferir` aponta diferença para o gerador depois de um exercício
+
+```
+  ❌ produtos: 201, e o gerador diz 200 (seção Subindo: rode o seed de novo)
+```
+
+É o esperado. Alguns exercícios gravam dados (um produto novo no MongoDB, uma
+chave no Redis), e a conferência compara o banco com o que o gerador
+produziu. Por isso os roteiros pedem a conferência **antes** dos exercícios.
+
+Para voltar ao estado original, rode o seed do banco de novo. Ele apaga e
+grava tudo:
+
+```bash
+make seed-mongo      # ou seed-redis, seed-neo4j, seed-cassandra, seed-clickhouse
+```
+
+---
+
+## 15. O `make status` diz que a etapa está pronta, mas eu nem comecei
+
+O `make status` olha o ambiente. O seed roda no começo da aula (no
+`make tudo` ou no `make aula`), então o banco fica "no ar e populado" antes
+de você ler o roteiro. ✅ ali quer dizer **pronto para estudar**, e não
+"estudado". Quem marca o seu avanço é o roteiro (que termina com o
+`make conferir e=N` da etapa) e o [checklist](./checklist.md).
+
+---
+
+## 16. O `make status` mostra uma bolinha amarela ou vermelha
+
+* **Amarela:** o serviço ainda está iniciando (o Cassandra e o Metabase são
+  os mais lentos). Espere e rode de novo.
+* **Vermelha:** o serviço está parado ou doente. `make logs s=NOME` mostra o
+  motivo, e a linha da etapa diz como subir de novo. Se nada resolver:
+  `make consertar`.
+* **○ (vazia):** o serviço não está no ar. É o normal para quem sobe uma aula
+  por vez.
+
+---
+
+## 17. "Nada disso resolveu"
 
 ```bash
 make diagnostico > diagnostico.txt

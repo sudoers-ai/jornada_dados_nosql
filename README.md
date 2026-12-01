@@ -129,6 +129,7 @@ Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva noss
 
 ### Antes de tudo: confira o terreno
 
+<!-- rodar: shell -->
 ```bash
 make verificar
 ```
@@ -140,6 +141,7 @@ fácil corrigir antes do que depois.
 
 ### Opção A — a stack inteira
 
+<!-- rodar: shell -->
 ```bash
 make tudo
 ```
@@ -159,8 +161,9 @@ make aula a=grafo
 ```
 
 Sobe **só** o profile daquele paradigma, popula, e imprime o roteiro da aula:
-o que ler, quais consultas rodar, qual interface abrir e como derrubar no
-final. Rode `make aula` sem argumento para ver as cinco opções.
+o que ler, quais consultas rodar, qual interface abrir, como conferir a etapa
+e como derrubar no final. Rode `make aula` sem argumento para ver as cinco
+opções.
 
 Isso existe para turma com máquina modesta: em vez de subir 6 GB para usar um
 banco só, o aluno sobe o do dia e derruba no fim.
@@ -188,12 +191,79 @@ docker compose run --rm seeder python mongodb/seed_mongo.py
 
 ### Conferindo que deu certo
 
+Dois comandos acompanham você pela trilha inteira. O primeiro responde
+"onde eu estou?":
+
+<!-- rodar: shell -->
 ```bash
-make status     # todos os containers e o estado de saúde
-make validar    # compara os 5 bancos com o gerador, item por item
+make status
 ```
 
-Esperado no `make validar`: **32 passaram, 0 falharam**.
+Depois da Opção A (`make tudo`), a resposta é esta:
+
+```
+  serviços  5 de 5 bancos no ar
+   ● mongodb   ● redis   ● neo4j   ● cassandra   ● clickhouse   |   ● streamlit   ● metabase
+
+  0 ambiente     ✅ Docker   ✅ caixa de ferramentas   ✅ gerador (semente 42)
+  1 gerador      leitura e experimentos: confira pelo roteiro (e por make conferir e=1)
+  2 mongodb      ✅ no ar   ✅ populado, igual ao gerador (9 conferências)
+  3 redis        ✅ no ar   ✅ populado, igual ao gerador (7 conferências)
+  4 neo4j        ✅ no ar   ✅ populado, igual ao gerador (6 conferências)
+  5 cassandra    ✅ no ar   ✅ populado, igual ao gerador (4 conferências)
+  6 clickhouse   ✅ no ar   ✅ populado, igual ao gerador (6 conferências)
+  7 integração   opcional: precisa do repositório jornada_dados no ar
+  8 dataviz      ✅ painel Streamlit no ar   ✅ Metabase no ar
+
+  ➡️  No ar e prontas para estudar: etapas 2, 3, 4, 5, 6 e 8.
+     Siga os roteiros na ordem da trilha: gerador/README.md (etapa 1, de leitura), depois mongodb/README.md, e assim por diante.
+     O ambiente mostra que o banco está no ar e populado, e não até onde você leu:
+     o roteiro é quem guia, e cada um termina com o make conferir e=N da etapa.
+     🏁 Não falta subir nada. Terminou os roteiros? Agora são os desafios: desafios/desafios.md
+  O detalhe de uma etapa, item por item: make conferir e=2   (de 0 a 8)
+```
+
+Leia assim:
+
+* **serviços** — bolinha verde é serviço no ar; ○ é serviço fora do ar. Com a
+  Opção B (uma aula por vez) é normal ver só uma verde.
+* **as linhas numeradas** são as etapas da trilha, na ordem da
+  tabela da seção *Como este repositório está organizado*, mais abaixo. ✅ é o que já
+  está pronto no ambiente (o banco no ar, populado e igual ao gerador) e ⬜ o
+  que ainda falta.
+* **a linha com ➡️** diz qual roteiro abrir.
+
+O segundo comando confere **uma** etapa, item por item. A preparação do
+ambiente é a etapa 0:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=0
+```
+
+```
+Conferindo a etapa 0 - Ambiente (README.md)
+
+  ✅ Docker e Docker Compose v2 respondendo
+  ✅ caixa de ferramentas pronta: a imagem tem os drivers dos 5 bancos
+  ✅ gerador responde: semente 42, 500 pessoas, 200 produtos, 5000 pedidos
+  ✅ bancos no ar e saudáveis: mongodb, redis, neo4j, cassandra, clickhouse
+
+✅ Etapa 0 conferida. Roteiro seguinte: gerador/README.md
+```
+
+E, com os cinco bancos no ar, o `make validar` compara todos de uma vez com o
+gerador:
+
+<!-- rodar: shell -->
+```bash
+make validar
+```
+
+Esperado na última linha: **32 passaram, 0 falharam**.
+
+Os dois comandos novos estão explicados em
+[Onde eu parei? Fiz certo?](#-onde-eu-parei-fiz-certo), mais abaixo.
 
 ### Se algo der errado
 
@@ -255,6 +325,125 @@ Material de apoio:
 * [🔎 Validação por evidências](./docs/validacao_evidencia.md) — como provar que funcionou
 * [❓ FAQ de Aula](./docs/faq.md) — erros comuns e como resolver
 * [👩‍💻 Perfis e responsabilidades](./docs/perfis.md) — quem faz o quê no time
+
+---
+
+## 🧭 Onde eu parei? Fiz certo?
+
+Dois comandos acompanham você pela trilha inteira. Eles olham o **estado** do
+ambiente (os containers e o que está gravado em cada banco), e não o que você
+digitou. E só **leem**: nada é alterado, então pode rodar quantas vezes quiser.
+
+```bash
+make status          # onde eu parei?  os serviços e o resumo de cada etapa
+make conferir e=3    # fiz certo?      uma etapa (aqui, a 3), item por item
+```
+
+(Sem `make`? São `bash scripts/status.sh` e `bash scripts/conferir.sh 3`.)
+
+### `make status` — onde eu parei?
+
+É o comando do começo de cada aula. Este é o de quem estuda **uma aula por
+vez**: fez a do MongoDB ontem, derrubou no fim, e hoje subiu a do Redis
+(`make aula a=chavevalor`):
+
+```
+  serviços  1 de 5 bancos no ar
+   ○ mongodb   ● redis   ○ neo4j   ○ cassandra   ○ clickhouse   |   ○ streamlit   ○ metabase
+   ● no ar   ○ fora do ar (é o normal para quem sobe uma aula por vez: make aula a=...)
+
+  0 ambiente     ✅ Docker   ✅ caixa de ferramentas   ✅ gerador (semente 42)
+  1 gerador      leitura e experimentos: confira pelo roteiro (e por make conferir e=1)
+  2 mongodb      fora do ar agora; os dados estão guardados (para ver: make aula a=documento)
+  3 redis        ✅ no ar   ✅ populado, igual ao gerador (7 conferências)
+  4 neo4j        ⬜ ainda não subiu   (para subir só este banco: make aula a=grafo)
+  5 cassandra    ⬜ ainda não subiu   (para subir só este banco: make aula a=widecolumn)
+  6 clickhouse   ⬜ ainda não subiu   (para subir só este banco: make aula a=colunar)
+  7 integração   opcional: precisa do repositório jornada_dados no ar
+  8 dataviz      ⬜ painel Streamlit no ar   ⬜ Metabase no ar
+
+  ➡️  No ar e pronta para estudar: etapa 3 - Redis, chave-valor: redis/README.md
+     O ambiente mostra que o banco está no ar e populado, e não até onde você leu:
+     o roteiro é quem guia, e cada um termina com o make conferir e=N da etapa.
+     Depois, a próxima a subir é a etapa 4 - Neo4j, grafo: neo4j/README.md (make aula a=grafo)
+  Não deu para olhar a etapa 2: o banco dela está fora do ar (os dados ficam guardados).
+  Para conferir, suba o banco (make aula a=documento) e rode make conferir e=2.
+  O detalhe de uma etapa, item por item: make conferir e=3   (de 0 a 8)
+```
+
+* ✅ **no ar** e ✅ **populado** dizem que o banco da etapa está de pé e com os
+  mesmos dados do gerador. ⬜ é o que falta.
+* **fora do ar agora; os dados estão guardados** não é erro: é o banco de uma
+  aula que você já derrubou. Os dados ficam no volume do Docker até um
+  `make limpar`.
+* A linha com ➡️ diz qual roteiro abrir e qual é a próxima etapa a subir.
+
+> **O que o `make status` não sabe.** O seed roda no começo da aula, então o
+> ambiente fica "pronto" antes de você ler a primeira linha do roteiro. O
+> `make status` mostra o que está pronto para estudar, e não até onde você
+> leu. Quem marca o seu avanço é o roteiro, que termina com o
+> `make conferir e=N` da etapa, e o [checklist](./docs/checklist.md).
+
+### `make conferir e=N` — fiz certo?
+
+É o comando do **fim** de cada etapa (o roteiro lembra você). Ele mostra um
+item por linha:
+
+| Símbolo | Quer dizer | O que fazer |
+|---|---|---|
+| ✅ | Está feito e está certo | Nada |
+| ❌ | Falta fazer, ou ficou diferente do esperado | O texto entre parênteses diz qual seção do roteiro resolve. Corrija e confira de novo |
+| ⚠️ | Um lembrete (um passo opcional, um experimento que ainda não foi feito) | Leia; não impede de seguir |
+
+Por exemplo, quem sobe o Redis e esquece de popular vê:
+
+```
+Conferindo a etapa 3 - Redis, chave-valor (redis/README.md)
+
+  ✅ Redis no ar e saudável
+  ❌ o Redis está vazio: o seed ainda não rodou (seção Subindo: docker compose run --rm seeder python redis/seed_redis.py)
+       Se o seed também falhar, o motivo aparece em: make logs s=redis
+
+1 item a corrigir. O texto entre parênteses diz como resolver. Roteiro desta etapa: redis/README.md
+
+make: *** [Makefile:111: conferir] Error 1
+```
+
+O ❌ diz o que falta (`o seed ainda não rodou`) e onde está a solução (seção
+`Subindo` do roteiro, com o comando pronto para copiar).
+
+> A última linha, `make: *** [...] Error 1`, aparece sempre que há um ❌. Não é
+> um erro novo: é só o `make` avisando que a conferência não passou.
+
+O que cada conferência olha:
+
+| Comando | Roteiro | O que é conferido |
+|---|---|---|
+| `make conferir e=0` | este README | Docker, a caixa de ferramentas, o gerador e os bancos que estão no ar |
+| `make conferir e=1` | [gerador](./gerador/README.md) | o universo da sua semente e os arquivos gerados em `saida/` |
+| `make conferir e=2` | [mongodb](./mongodb/README.md) | MongoDB no ar, populado e igual ao gerador; replica set; o experimento de Change Stream |
+| `make conferir e=3` | [redis](./redis/README.md) | Redis no ar, populado e igual ao gerador |
+| `make conferir e=4` | [neo4j](./neo4j/README.md) | Neo4j no ar, populado, e os 6 anéis de fraude achados por Cypher |
+| `make conferir e=5` | [cassandra](./cassandra/README.md) | Cassandra no ar, populado, e as duas tabelas de evento com a mesma contagem |
+| `make conferir e=6` | [clickhouse](./clickhouse/README.md) | ClickHouse no ar, populado, e a *materialized view* batendo com a fato |
+| `make conferir e=7` | [integracao](./integracao/README.md) | **opcional**: os bancos ligados à rede do `jornada_dados` (Ponte 0) |
+| `make conferir e=8` | [viz](./viz/README.md) | o painel no ar e executando sem exceção; o Metabase e o driver do ClickHouse |
+
+"Igual ao gerador" quer dizer exatamente o que o `make validar` confere: o
+`make conferir` usa as mesmas regras, separadas por banco. A diferença é que
+ele olha **uma etapa** e diz **onde, no roteiro**, está a solução.
+
+### Voltando para a aula seguinte
+
+1. Na pasta do repositório, suba o que você vai usar: `make tudo` (a stack
+   inteira) ou `make aula a=<paradigma>` (só o banco do dia). Os seus dados
+   continuam onde você deixou.
+2. Rode `make status` e leia a linha com ➡️.
+3. Abra o roteiro que ela indica e continue de onde parou.
+4. Ao terminar a etapa, rode o `make conferir e=N` dela.
+5. Ao fim da aula, `make derruba` para os containers e **mantém** os dados.
+   Quem usa uma aula por vez pode derrubar só o banco do dia (o comando
+   aparece no fim do `make aula`).
 
 ---
 

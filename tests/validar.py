@@ -15,6 +15,10 @@ jornada_dados: cada etapa tem que deixar um rastro conferivel.
 Uso:
     make validar
     docker compose run --rm seeder python tests/validar.py
+
+Cada banco tem a sua funcao (validar_mongo, validar_redis...). O `make status`
+e o `make conferir e=N` (tests/trilha.py) chamam essas mesmas funcoes, uma por
+etapa da trilha: a regra do que e "estar certo" mora so aqui.
 """
 import logging
 import os
@@ -50,23 +54,20 @@ def pular(banco: str, erro: Exception) -> None:
     print(f"    {AMARELO}⏭️  indisponivel{FIM} {CINZA}{type(erro).__name__}: {str(erro)[:70]}{FIM}")
 
 
-def main() -> int:
+def universo():
+    """O universo canonico (o mesmo que os seeds gravaram) e o resumo dele."""
     u = gerar_universo(
         semente=int(os.getenv("SEMENTE", 42)),
         n_pessoas=int(os.getenv("N_PESSOAS", 500)),
         n_produtos=int(os.getenv("N_PRODUTOS", 200)),
         n_pedidos=int(os.getenv("N_PEDIDOS", 5000)),
     )
-    r = u.resumo()
-    print(f"\nuniverso canonico (semente={u.semente})")
-    for k in ("pessoas", "produtos", "pedidos", "itens_pedidos",
-              "eventos_clickstream", "reviews", "pedidos_fraudulentos", "aneis_fraude"):
-        print(f"    {CINZA}{k:<24}{FIM} {r[k]}")
+    return u, u.resumo()
 
+
+# ----------------------------------------------------------------- MongoDB
+def validar_mongo(u, r) -> None:
     fraude_motivo = r["fraude_por_motivo"]
-
-    # ------------------------------------------------------------- MongoDB
-    print(f"\n{'─'*70}\n📄 MongoDB (documento)")
     try:
         from pymongo import MongoClient
         db = MongoClient(os.getenv("MONGO_URI"), serverSelectionTimeoutMS=8000)["liga_sudoers"]
@@ -86,8 +87,10 @@ def main() -> int:
     except Exception as e:
         pular("mongo", e)
 
-    # --------------------------------------------------------------- Redis
-    print(f"\n{'─'*70}\n🔑 Redis (chave-valor)")
+
+# ------------------------------------------------------------------- Redis
+def validar_redis(u, r) -> None:
+    fraude_motivo = r["fraude_por_motivo"]
     try:
         import redis
         rd = redis.Redis(host=os.getenv("REDIS_HOST", "redis"),
@@ -106,8 +109,9 @@ def main() -> int:
     except Exception as e:
         pular("redis", e)
 
-    # --------------------------------------------------------------- Neo4j
-    print(f"\n{'─'*70}\n🕸️  Neo4j (grafo)")
+
+# ------------------------------------------------------------------- Neo4j
+def validar_neo4j(u, r) -> None:
     try:
         from neo4j import GraphDatabase
         drv = GraphDatabase.driver(os.getenv("NEO4J_URI", "bolt://neo4j:7687"),
@@ -131,8 +135,9 @@ def main() -> int:
     except Exception as e:
         pular("neo4j", e)
 
-    # ----------------------------------------------------------- Cassandra
-    print(f"\n{'─'*70}\n🏛️  Cassandra (wide-column)")
+
+# --------------------------------------------------------------- Cassandra
+def validar_cassandra(u, r) -> None:
     try:
         from cassandra.cluster import Cluster
         cs = Cluster([os.getenv("CASSANDRA_HOST", "cassandra")], connect_timeout=25).connect("liga_sudoers")
@@ -146,8 +151,9 @@ def main() -> int:
     except Exception as e:
         pular("cassandra", e)
 
-    # ---------------------------------------------------------- ClickHouse
-    print(f"\n{'─'*70}\n📈 ClickHouse (colunar)")
+
+# -------------------------------------------------------------- ClickHouse
+def validar_clickhouse(u, r) -> None:
     try:
         import clickhouse_connect
         ch = clickhouse_connect.get_client(host=os.getenv("CLICKHOUSE_HOST", "clickhouse"),
@@ -171,6 +177,28 @@ def main() -> int:
                     WHERE uf NOT IN ('SP','MG','RJ') AND fraude = 0"""), 0)
     except Exception as e:
         pular("clickhouse", e)
+
+
+# (chave usada em `resultados`, titulo, funcao) - na ordem da trilha
+BANCOS = [
+    ("mongo",      "📄 MongoDB (documento)",       validar_mongo),
+    ("redis",      "🔑 Redis (chave-valor)",       validar_redis),
+    ("neo4j",      "🕸️  Neo4j (grafo)",            validar_neo4j),
+    ("cassandra",  "🏛️  Cassandra (wide-column)",  validar_cassandra),
+    ("clickhouse", "📈 ClickHouse (colunar)",      validar_clickhouse),
+]
+
+
+def main() -> int:
+    u, r = universo()
+    print(f"\nuniverso canonico (semente={u.semente})")
+    for k in ("pessoas", "produtos", "pedidos", "itens_pedidos",
+              "eventos_clickstream", "reviews", "pedidos_fraudulentos", "aneis_fraude"):
+        print(f"    {CINZA}{k:<24}{FIM} {r[k]}")
+
+    for _, titulo, funcao in BANCOS:
+        print(f"\n{'─'*70}\n{titulo}")
+        funcao(u, r)
 
     # ------------------------------------------------------------- resumo
     testes = [x for x in resultados if x[2] is not None]

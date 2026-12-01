@@ -28,6 +28,9 @@ secao "CONTAINERS"
 docker ps -a --filter "name=sudoers_" \
   --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}' 2>/dev/null
 
+secao "ONDE O ALUNO ESTA NA TRILHA (make status)"
+bash scripts/status.sh 2>&1 | sed 's/\x1b\[[0-9;]*m//g'
+
 secao "SAUDE E REDE DE CADA CONTAINER"
 for c in sudoers_mongo sudoers_redis sudoers_neo4j sudoers_cassandra sudoers_clickhouse; do
   docker ps -a --format '{{.Names}}' | grep -qx "$c" || { echo "$c: NAO EXISTE"; continue; }

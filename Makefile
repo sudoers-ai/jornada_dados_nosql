@@ -7,6 +7,10 @@
 # Nada aqui e obrigatorio: todo comando `make` corresponde a um
 # `docker compose` que esta escrito no README da pasta correspondente.
 # O Makefile so poupa digitacao.
+#
+# Dois atalhos acompanham a trilha inteira:
+#   make status          onde eu parei?  (os servicos e o resumo de cada etapa)
+#   make conferir e=N    fiz certo?      (uma etapa, item por item)
 # ==========================================================================
 .DEFAULT_GOAL := ajuda
 SHELL := /bin/bash
@@ -17,7 +21,7 @@ DCL   := docker compose -f docker-compose.yml -f docker-compose.lake.yml
 # entao isto e conveniencia (para voce editar), nao obrigacao.
 $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 
-.PHONY: ajuda tudo derruba limpar status logs ferramentas \
+.PHONY: ajuda tudo derruba limpar status conferir logs ferramentas \
         documento chavevalor grafo widecolumn colunar viz bi bi-driver \
         verificar consertar diagnostico aula \
         seed-mongo seed-redis seed-neo4j seed-cassandra seed-clickhouse seed \
@@ -30,6 +34,9 @@ ajuda:  ## mostra esta ajuda
 	@echo "  ---------------------------------------------------------------"
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 	  | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-18s\033[0m %s\n", $$1, $$2}'
+	@echo ""
+	@echo "  Etapas do make conferir: 0 ambiente, 1 gerador, 2 mongodb, 3 redis, 4 neo4j,"
+	@echo "  5 cassandra, 6 clickhouse, 7 integracao (opcional), 8 dataviz"
 	@echo ""
 
 # ----------------------------------------------------------- subir bancos
@@ -88,13 +95,20 @@ tudo: verificar ferramentas bi-driver ## sobe TUDO e popula os 5 bancos
 	@echo "aguardando os bancos ficarem saudaveis..."
 	@bash scripts/esperar.sh
 	@$(MAKE) --no-print-directory seed
+	@echo ""
+	@echo "  Tudo no ar e populado."
+	@echo "  Primeira vez? Continue em gerador/README.md"
+	@echo "  Voltando?     make status mostra onde voce parou"
+	@echo ""
 
 derruba:     ## para os containers (mantem os dados)
 	$(DC) --profile tudo --profile ferramentas down
 limpar:      ## para e APAGA os volumes (perde tudo)
 	$(DC) --profile tudo --profile ferramentas down -v
-status:      ## mostra o estado dos containers
-	@$(DC) --profile tudo ps --format 'table {{.Name}}\t{{.Service}}\t{{.Status}}'
+status:      ## onde eu parei? os servicos e o que ja foi feito em cada etapa
+	@bash scripts/status.sh
+conferir:    ## fiz certo? confere UMA etapa, item por item (make conferir e=2)
+	@bash scripts/conferir.sh $(e)
 logs:        ## segue os logs (make logs s=neo4j)
 	$(DC) logs -f $(s)
 

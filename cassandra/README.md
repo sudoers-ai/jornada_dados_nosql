@@ -47,6 +47,7 @@ gigante e vira gargalo.
 
 ## Subindo
 
+<!-- rodar: shell -->
 ```bash
 docker compose --profile widecolumn up -d
 docker compose run --rm seeder python cassandra/seed_cassandra.py
@@ -58,6 +59,7 @@ docker compose run --rm seeder python cassandra/seed_cassandra.py
 
 ## O erro que todo mundo comete
 
+<!-- rodar: shell -->
 ```bash
 make q-cassandra
 ```
@@ -143,6 +145,46 @@ docker exec sudoers_cassandra nodetool tablestats liga_sudoers.eventos_por_pesso
 ```
 
 Partição gigante = nó sobrecarregado.
+
+## ✔️ Confira a etapa 5
+
+No terminal, na pasta do repositório (fora do shell do banco):
+
+<!-- rodar: shell -->
+```bash
+make conferir e=5
+```
+
+```
+Conferindo a etapa 5 - Cassandra, wide-column (cassandra/README.md)
+
+  ✅ Cassandra no ar e saudável
+  Comparando com o gerador (as mesmas conferências do make validar):
+  ✅ eventos_por_pessoa: 3210
+  ✅ eventos_por_dia (mesma carga): 3210
+  ✅ pedidos_por_pessoa: 5000
+  ✅ as 2 tabelas de evento batem: sim
+
+✅ Etapa 5 conferida. Roteiro seguinte: clickhouse/README.md
+```
+
+As quatro linhas depois da primeira são as conferências do `make validar` para
+o Cassandra. Repare na última: **as duas tabelas de evento têm a mesma
+contagem**. É a duplicação intencional da modelagem por consulta, conferida
+no seu banco.
+
+(O Cassandra é o mais lento a subir. Se ele ainda estiver iniciando, o
+comando espera por ele antes de conferir.)
+
+Saiu algum ❌? Ele diz, entre parênteses, qual trecho deste roteiro resolve.
+Corrija e rode o comando de novo: ele só **lê** o ambiente, então pode ser
+repetido quantas vezes você quiser.
+
+> **Confira antes dos exercícios.** Alguns exercícios abaixo gravam dados
+> (um documento a mais, uma chave nova). Depois deles a conferência passa a
+> apontar a diferença para o gerador, e isso é esperado: rodar o seed de novo
+> devolve o banco ao estado original.
+
 
 ## Exercícios rápidos
 

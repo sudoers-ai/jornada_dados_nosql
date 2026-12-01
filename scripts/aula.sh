@@ -27,6 +27,10 @@ declare -A ALVO_Q=(
   [documento]=q-mongo   [chavevalor]=q-redis  [grafo]=q-neo4j
   [widecolumn]=q-cassandra [colunar]=q-clickhouse
 )
+# a etapa da trilha de cada aula (a do `make conferir e=N`)
+declare -A ETAPA=(
+  [documento]=2 [chavevalor]=3 [grafo]=4 [widecolumn]=5 [colunar]=6
+)
 declare -A PASTA=(
   [documento]=mongodb   [chavevalor]=redis    [grafo]=neo4j
   [widecolumn]=cassandra [colunar]=clickhouse
@@ -109,7 +113,8 @@ printf "  ${N}Interface${F}\n"
 printf "     %s\n" "${UI[$AULA]}"
 echo
 printf "  ${N}Conferir que deu certo${F}\n"
-printf "     make validar   ${C}(os outros bancos aparecem como 'indisponível' — é esperado)${F}\n"
+printf "     make conferir e=%s   ${C}(a etapa desta aula, item por item)${F}\n" "${ETAPA[$AULA]}"
+printf "     make status         ${C}(o resumo da trilha inteira: onde você está)${F}\n"
 echo
 printf "  ${N}No fim da aula${F}\n"
 printf "     docker compose --profile %s down   ${C}(libera a memória; os dados ficam)${F}\n" "${PROFILE[$AULA]}"

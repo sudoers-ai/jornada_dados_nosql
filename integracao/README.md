@@ -199,7 +199,8 @@ Ponte 0).
 # insere um pedido no Mongo
 docker exec sudoers_mongo mongosh --quiet -u sudoers -p sudoers \
   --authenticationDatabase admin liga_sudoers --eval '
-  db.pedidos.insertOne({_id: 999001, id_pessoa: 1, valor_total: 4242.42,
+  db.pedidos.insertOne({_id: 999001, id_pessoa: 1, dt_venda: new Date(), valor_total: 4242.42,
+    itens: [{id_produto: 1, qtde: 1, valor_unit: 4242.42, valor_total: 4242.42}],
     fraude: true, motivo_fraude: "geolocalizacao"})'
 
 # lê o último evento do tópico
@@ -227,6 +228,38 @@ make lake-oltp args=--limpar       # 1. Postgres OLTP
 make lake-export                   # 2. zona raw do MinIO
 curl -X POST ... /connectors       # 3. CDC do Mongo
 ```
+
+---
+
+## ✔️ Confira a etapa 7
+
+Esta etapa é **opcional** e depende do outro repositório. Por isso a
+conferência dela é curta: ela olha o que dá para ver daqui, que é a Ponte 0.
+
+```bash
+make conferir e=7
+```
+
+Com o `jornada_dados` no ar e a rede ligada (`make lake-conectar`):
+
+```
+Conferindo a etapa 7 - Integração com o jornada_dados (opcional) (integracao/README.md)
+
+  ✅ o jornada_dados está no ar (a rede jornada_dados_app_network existe)
+  ✅ Ponte 0: os bancos no ar estão na rede do jornada_dados, com o apelido certo (mongodb, redis, neo4j, cassandra, clickhouse)
+
+  As pontes 1, 2 e 3 gravam do lado de lá (Postgres, MinIO e Kafka do jornada_dados).
+  A prova de cada uma está no próprio roteiro, logo depois do comando: a contagem no
+  Postgres, a lista de objetos na zona raw e os tópicos do conector.
+
+✅ Etapa 7 conferida. Roteiro seguinte: viz/README.md
+```
+
+Se um banco estiver na rede **sem o apelido** (o erro silencioso explicado na
+Ponte 0), a linha vem como ❌ e diz para rodar o `make lake-conectar`.
+
+Sem o `jornada_dados` no ar, o comando só avisa que não há o que conferir:
+não é erro, e você pode seguir para a etapa 8.
 
 ---
 
