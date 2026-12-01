@@ -7,6 +7,7 @@ propósito diferente.
 
 ## 1. Painel Streamlit — a comparação lado a lado
 
+<!-- rodar: shell -->
 ```bash
 docker compose --profile viz up -d
 # http://localhost:8501
@@ -57,6 +58,7 @@ RETURN caminho
 
 ## 3. Metabase — BI de verdade, para o aluno montar sozinho
 
+<!-- rodar: shell -->
 ```bash
 make bi          # baixa o driver do ClickHouse e sobe o Metabase
 # http://localhost:3010
@@ -106,12 +108,57 @@ categorias. Tudo sai de `agg_vendas_dia` e `fato_pedidos`.
 O repositório tem um teste headless que executa o painel inteiro e captura
 exceções:
 
+<!-- teste: (docker compose run --rm seeder python tests/teste_viz.py || true) | grep "exceptions: 0" -->
 ```bash
 docker compose run --rm seeder python tests/teste_viz.py
 ```
 
 Esperado: `exceptions: 0`. Os dois "erros na página" que aparecem são
 `st.error()` intencionais — as mensagens didáticas sobre fraude.
+
+---
+
+## ✔️ Confira a etapa 8
+
+No terminal, na pasta do repositório:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=8
+```
+
+```
+Conferindo a etapa 8 - Dataviz, o painel comparativo (viz/README.md)
+
+  ✅ painel Streamlit no ar e respondendo (http://localhost:8501)
+  ✅ o painel inteiro executa sem exceção: 7 abas (o mesmo teste headless do roteiro)
+  ✅ bancos no ar e populados para as abas do painel: MongoDB, Redis, Neo4j, Cassandra, ClickHouse
+  ✅ Metabase no ar (http://localhost:3010)
+  ✅ driver do ClickHouse baixado em metabase/plugins/
+
+  Abrir as 7 abas, ver o mapa e montar o dashboard no Metabase é com você: confira pela
+  lista do docs/checklist.md (item Dataviz).
+
+✅ Etapa 8 conferida. Roteiro seguinte: desafios/desafios.md
+```
+
+O que cada linha quer dizer:
+
+* **painel no ar e respondendo** — o container do Streamlit está de pé e a
+  página abre;
+* **o painel inteiro executa sem exceção** — é o teste headless da seção
+  acima, rodado para você: as 7 abas montam sem erro;
+* **bancos no ar e populados** — cada aba consulta o seu banco. Se algum
+  estiver fora do ar, a linha vem como ⚠️ e diz qual aba vai mostrar aviso;
+* **Metabase** e **driver do ClickHouse** — a seção 3. Se você ainda não rodou
+  o `make bi`, a linha vem como ⚠️. Se o Metabase acabou de subir, o comando
+  espera por ele (de 1 a 2 minutos).
+
+Abrir as abas, ver o mapa e montar o primeiro dashboard é com você.
+
+Saiu algum ❌? Ele diz, entre parênteses, qual trecho deste roteiro resolve.
+Corrija e rode o comando de novo: ele só **lê** o ambiente, então pode ser
+repetido quantas vezes você quiser.
 
 ---
 

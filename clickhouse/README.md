@@ -49,6 +49,7 @@ com a diferença de agregar ordens de magnitude mais rápido.
 
 ## Subindo
 
+<!-- rodar: shell -->
 ```bash
 docker compose --profile colunar up -d
 docker compose run --rm seeder python clickhouse/seed_clickhouse.py
@@ -62,6 +63,7 @@ Interface web pronta, sem instalar nada: **http://localhost:8123/play**
 
 ## Os conceitos, um por um
 
+<!-- rodar: shell -->
 ```bash
 make q-clickhouse
 ```
@@ -141,6 +143,49 @@ tamanho de cada coluna, e a demonstração de compressão não funciona.
 Por isso `fato_pedidos` sobe com `min_bytes_for_wide_part = 0`, forçando o
 formato **Wide** (um arquivo por coluna). É didático. **Em produção, deixe o
 padrão.**
+
+## ✔️ Confira a etapa 6
+
+No terminal, na pasta do repositório (fora do shell do banco):
+
+<!-- rodar: shell -->
+```bash
+make conferir e=6
+```
+
+```
+Conferindo a etapa 6 - ClickHouse, colunar (clickhouse/README.md)
+
+  ✅ ClickHouse no ar e saudável
+  Comparando com o gerador (as mesmas conferências do make validar):
+  ✅ fato_pedidos: 5000
+  ✅ fato_itens: 14976
+  ✅ dim_pessoas: 500
+  ✅ fraudes: 235
+  ✅ MV bate com a tabela fato: 5000
+  ✅ fora de SP/MG/RJ e 100% fraude: 0
+
+✅ Etapa 6 conferida. Roteiro seguinte: integracao/README.md
+```
+
+As seis linhas depois da primeira são as conferências do `make validar` para o
+ClickHouse. Duas merecem atenção:
+
+* **MV bate com a tabela fato** — a `MATERIALIZED VIEW` se preencheu sozinha
+  no `INSERT`, e a soma dela é igual ao total de pedidos;
+* **fora de SP/MG/RJ e 100% fraude: 0** — não existe pedido de fora da área
+  atendida que não esteja marcado como fraude (a mesma regra do
+  `jornada_dados`).
+
+Saiu algum ❌? Ele diz, entre parênteses, qual trecho deste roteiro resolve.
+Corrija e rode o comando de novo: ele só **lê** o ambiente, então pode ser
+repetido quantas vezes você quiser.
+
+> **Confira antes dos exercícios.** Alguns exercícios abaixo gravam dados
+> (um documento a mais, uma chave nova). Depois deles a conferência passa a
+> apontar a diferença para o gerador, e isso é esperado: rodar o seed de novo
+> devolve o banco ao estado original.
+
 
 ## Exercícios rápidos
 

@@ -24,14 +24,48 @@ Se algum número divergir, ele diz exatamente qual. As causas mais comuns:
 | contagens divergentes num banco só | o seed não rodou depois de mudar o `.env` |
 | todos divergentes | você mudou a `SEMENTE` e repopulou só parte |
 
+### Uma etapa por vez: `make conferir e=N`
+
+O `make validar` olha os cinco bancos de uma vez. Para olhar **uma etapa** da
+trilha, com a indicação de onde está a solução no roteiro:
+
+```bash
+make status          # os serviços e o resumo de cada etapa (onde eu parei?)
+make conferir e=4    # uma etapa, item por item, de 0 a 8 (fiz certo?)
+```
+
+| Etapa | Roteiro | `make conferir` | Evidência de sucesso |
+|---|---|---|---|
+| 0 | README | `e=0` | `✅ Etapa 0 conferida` |
+| 1 | gerador | `e=1` | `✅ Etapa 1 conferida` |
+| 2 | mongodb | `e=2` | `✅ Etapa 2 conferida`, com o Change Stream em ✅ |
+| 3 | redis | `e=3` | `✅ Etapa 3 conferida` |
+| 4 | neo4j | `e=4` | `✅ Etapa 4 conferida`, com `ANEIS detectados por Cypher: 6` |
+| 5 | cassandra | `e=5` | `✅ Etapa 5 conferida` |
+| 6 | clickhouse | `e=6` | `✅ Etapa 6 conferida` |
+| 7 | integracao (opcional) | `e=7` | `✅ Etapa 7 conferida` (só a Ponte 0) |
+| 8 | viz | `e=8` | `✅ Etapa 8 conferida` |
+
+As regras são as mesmas do `make validar`: o `make conferir` chama as mesmas
+conferências, separadas por banco. Os dois só **leem** o ambiente.
+
+O que eles olham é o **rastro** de cada etapa: o banco no ar, o dado gravado,
+o painel respondendo. O que só você consegue provar continua nas evidências
+abaixo: o `explain` com `IXSCAN`, o erro do `ALLOW FILTERING`, o grafo
+desenhado na tela.
+
 ---
 
 ## 1) Serviços no ar
 
 * **Comando:** `make status`
-* **Evidência:** todos com `Up (healthy)`.
-* **Atenção:** `sudoers_mongo_rs_init` aparece como `Exited (0)` — **isso é
-  correto**. Ele existe só para iniciar o replica set e morrer.
+* **Evidência:** a primeira linha diz `5 de 5 bancos no ar` (ou só o banco do
+  dia, para quem sobe uma aula por vez), com as bolinhas verdes.
+* **Comando:** `make conferir e=0`
+* **Evidência:** `✅ Etapa 0 conferida`.
+* **Atenção:** em `docker ps -a`, o `sudoers_mongo_rs_init` aparece como
+  `Exited (0)` — **isso é correto**. Ele existe só para iniciar o replica set
+  e morrer.
 * **Dica:** se algo reinicia em loop, `make logs s=<serviço>`.
 
 ## 2) MongoDB

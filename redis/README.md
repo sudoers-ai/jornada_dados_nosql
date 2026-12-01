@@ -39,6 +39,7 @@ problema que seria caro em qualquer outro banco:
 
 ## Subindo
 
+<!-- rodar: shell -->
 ```bash
 docker compose --profile chavevalor up -d
 docker compose run --rm seeder python redis/seed_redis.py
@@ -49,6 +50,7 @@ docker compose run --rm seeder python redis/seed_redis.py
 
 ## Explorando
 
+<!-- teste: make q-redis -->
 ```bash
 make q-redis
 
@@ -113,6 +115,7 @@ outros clientes enquanto varre. É um dos incidentes mais clássicos da área.
 Este container sobe com `--appendonly yes`. Ou seja, ele grava em disco e
 sobrevive a um restart. Teste:
 
+<!-- rodar: shell -->
 ```bash
 docker compose --profile chavevalor restart redis
 docker exec sudoers_redis redis-cli -a sudoers --no-auth-warning DBSIZE
@@ -133,6 +136,48 @@ XRANGE stream:fraude - + COUNT 2
 Uma STREAM é uma fila **durável e com consumer groups** — o mesmo modelo do
 Kafka, em escala menor. É daqui que sai a ponte para o pipeline do outro
 repositório. Veja [`integracao/`](../integracao/README.md).
+
+## ✔️ Confira a etapa 3
+
+No terminal, na pasta do repositório (fora do shell do banco):
+
+<!-- rodar: shell -->
+```bash
+make conferir e=3
+```
+
+```
+Conferindo a etapa 3 - Redis, chave-valor (redis/README.md)
+
+  ✅ Redis no ar e saudável
+  Comparando com o gerador (as mesmas conferências do make validar):
+  ✅ ranking de produtos (ZSET): 200
+  ✅ alertas no STREAM de fraude: 235
+  ✅ device atual da pessoa 1: d-5a856750
+  ✅ contador: dispositivo_compartilhado: 112
+  ✅ contador: geolocalizacao: 46
+  ✅ contador: troca_dispositivo: 77
+  ✅ geo:pedidos indexado: 5000
+
+✅ Etapa 3 conferida. Roteiro seguinte: neo4j/README.md
+```
+
+As sete linhas depois da primeira são as conferências do `make validar` para o
+Redis: o ranking tem os 200 produtos, a STREAM tem um alerta por fraude, o
+aparelho da pessoa 1 é o mesmo do gerador, os três contadores por motivo
+batem e todos os pedidos estão no índice geográfico.
+
+(Se você acabou de reiniciar o Redis, o comando espera alguns segundos até
+ele ficar pronto antes de conferir.)
+
+Saiu algum ❌? Ele diz, entre parênteses, qual trecho deste roteiro resolve.
+Corrija e rode o comando de novo: ele só **lê** o ambiente, então pode ser
+repetido quantas vezes você quiser.
+
+> **Confira antes dos exercícios.** Alguns exercícios abaixo gravam dados
+> (um documento a mais, uma chave nova). Depois deles a conferência passa a
+> apontar a diferença para o gerador, e isso é esperado: rodar o seed de novo
+> devolve o banco ao estado original.
 
 ## Exercícios rápidos
 

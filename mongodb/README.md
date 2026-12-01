@@ -40,6 +40,7 @@ ele — e ainda consegue **indexar e consultar dentro** desses campos.
 
 ## Subindo
 
+<!-- rodar: shell -->
 ```bash
 docker compose --profile documento up -d
 docker compose run --rm seeder python mongodb/seed_mongo.py
@@ -65,6 +66,7 @@ BadValue: security.keyFile is required when authorization is enabled with replic
 
 ## Explorando
 
+<!-- teste: make q-mongo -->
 ```bash
 # roda o roteiro completo de consultas comentadas
 make q-mongo
@@ -108,6 +110,10 @@ escolha — não te tira o schema.
 
 ## Change Streams: o CDC nativo
 
+Abra **dois terminais** na pasta do repositório. No primeiro, deixe o banco
+"escutando"; no segundo, provoque uma mudança:
+
+<!-- teste: docker exec sudoers_mongo mongosh --quiet -u sudoers -p sudoers --authenticationDatabase admin liga_sudoers --eval 'db.pedidos.updateOne({_id: 1}, {$set: {valor_total: 99999.99}})' -->
 ```bash
 # terminal 1 — fica escutando
 docker exec -it sudoers_mongo mongosh --quiet -u sudoers -p sudoers \
@@ -117,11 +123,66 @@ docker exec -it sudoers_mongo mongosh --quiet -u sudoers -p sudoers \
 # terminal 2 — provoca uma mudança
 docker exec -it sudoers_mongo mongosh --quiet -u sudoers -p sudoers \
   --authenticationDatabase admin liga_sudoers \
-  --eval 'db.pedidos.updateOne({_id: 1}, {$set: {valor_total: 99999}})'
+  --eval 'db.pedidos.updateOne({_id: 1}, {$set: {valor_total: 99999.99}})'
 ```
 
 O terminal 1 imprime o evento na hora. É exatamente disso que o Debezium se
-alimenta — veja em [`integracao/`](../integracao/README.md).
+alimenta — veja em [`integracao/`](../integracao/README.md). Para sair do
+terminal 1, aperte `Ctrl+C`.
+
+> O valor tem casas decimais de propósito (`99999.99`). O validador da coleção
+> exige que `valor_total` seja um número decimal (`double`): um `99999`
+> "redondo" seria gravado como inteiro e recusado com
+> `Document failed validation`. É a consulta 10, de novo, trabalhando.
+
+## ✔️ Confira a etapa 2
+
+No terminal, na pasta do repositório (fora do shell do banco):
+
+<!-- rodar: shell -->
+```bash
+make conferir e=2
+```
+
+```
+Conferindo a etapa 2 - MongoDB, documento (mongodb/README.md)
+
+  ✅ MongoDB no ar e saudável
+  Comparando com o gerador (as mesmas conferências do make validar):
+  ✅ produtos: 200
+  ✅ pessoas: 500
+  ✅ pedidos: 5000
+  ✅ pedidos fraudulentos: 235
+  ✅ fraude: dispositivo_compartilhado: 112
+  ✅ fraude: geolocalizacao: 46
+  ✅ fraude: troca_dispositivo: 77
+  ✅ nome da pessoa 1: Thomas Camargo
+  ✅ indice TTL em sessoes_checkout: sim
+  ✅ replica set iniciado (o nó é PRIMARY): é o que permite o Change Stream
+  ✅ Change Stream exercitado: o pedido 1 está com o valor_total que o roteiro manda gravar (99999.99)
+
+✅ Etapa 2 conferida. Roteiro seguinte: redis/README.md
+```
+
+O que cada linha quer dizer:
+
+* **no ar e saudável** — o container do MongoDB passou no *healthcheck*;
+* **as nove linhas seguintes** são as conferências do `make validar` para o
+  MongoDB: as contagens e as fraudes batem com o gerador, a pessoa 1 é a
+  mesma dos outros bancos e o índice TTL existe;
+* **replica set iniciado** — o nó é `PRIMARY`, pré-requisito do Change Stream;
+* **Change Stream exercitado** — o pedido 1 está com o valor que você gravou
+  no terminal 2. Se ainda não fez o experimento, a linha vem como ⚠️ (um
+  lembrete, não um erro).
+
+Saiu algum ❌? Ele diz, entre parênteses, qual trecho deste roteiro resolve.
+Corrija e rode o comando de novo: ele só **lê** o ambiente, então pode ser
+repetido quantas vezes você quiser.
+
+> **Confira antes dos exercícios.** Alguns exercícios abaixo gravam dados
+> (um documento a mais, uma chave nova). Depois deles a conferência passa a
+> apontar a diferença para o gerador, e isso é esperado: rodar o seed de novo
+> devolve o banco ao estado original.
 
 ## Exercícios rápidos
 

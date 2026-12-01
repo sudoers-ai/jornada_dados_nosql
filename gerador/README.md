@@ -56,6 +56,7 @@ O gerador injeta fraude de propósito, nas mesmas regras do `jornada_dados`:
 
 Rodando dentro do container (não precisa de Python na sua máquina):
 
+<!-- rodar: shell -->
 ```bash
 # só o resumo do universo
 docker compose run --rm seeder python gerador/liga_sudoers_gen.py --resumo
@@ -74,24 +75,33 @@ Saída esperada do `--resumo`:
 ```json
 {
   "semente": 42,
-  "pessoas": 500,
+  "categorias": 12,
   "produtos": 200,
+  "pessoas": 500,
+  "dispositivos": 506,
   "pedidos": 5000,
+  "itens_pedidos": 14976,
+  "eventos_clickstream": 3210,
+  "reviews": 1497,
   "pedidos_fraudulentos": 235,
   "taxa_fraude_pct": 4.7,
   "fraude_por_motivo": {
     "dispositivo_compartilhado": 112,
-    "troca_dispositivo": 77,
-    "geolocalizacao": 46
+    "geolocalizacao": 46,
+    "troca_dispositivo": 77
   },
   "aneis_fraude": 6
 }
 ```
 
+Os outros dois comandos gravam os arquivos na pasta `saida/` do repositório
+(nove `.json` e um `carga_oltp.sql`).
+
 ## Provando o determinismo
 
 Este é um bom primeiro exercício. Gere duas vezes e compare:
 
+<!-- rodar: shell -->
 ```bash
 docker compose run --rm seeder bash -c "
   python gerador/liga_sudoers_gen.py --saida /tmp/a >/dev/null &&
@@ -131,6 +141,45 @@ Por quê? Sem isso, ~3% dos pedidos legítimos de São Paulo caíam no prefixo
 `6gz` em vez de `6gy`, e seriam classificados como fraude geográfica no outro
 repositório. Falso positivo puro, causado pelo gerador e não pelo pipeline —
 e o aluno passaria horas caçando um bug que não existe no código dele.
+
+---
+
+## ✔️ Confira a etapa 1
+
+Toda etapa desta trilha termina com o mesmo comando: `make conferir e=N`, em
+que `N` é o número da etapa. Ele olha o ambiente e diz o que já está certo.
+
+No terminal, na pasta do repositório:
+
+<!-- rodar: shell -->
+```bash
+make conferir e=1
+```
+
+```
+Conferindo a etapa 1 - Gerador, o universo compartilhado (gerador/README.md)
+
+  ✅ o gerador roda e devolve o universo da semente 42: 500 pessoas, 200 produtos, 5000 pedidos, 235 fraudes, 6 anéis
+  ✅ arquivos JSON gerados em saida/: 9 arquivos
+  ✅ carga para o Postgres gerada: saida/carga_oltp.sql
+
+  O resto desta etapa é leitura e um experimento (gerar duas vezes e comparar): não deixam
+  rastro no ambiente. Se você sabe dizer por que a semente tem de ser a mesma nos cinco
+  bancos, pode seguir.
+
+✅ Etapa 1 conferida. Roteiro seguinte: mongodb/README.md
+```
+
+O que cada linha quer dizer:
+
+* **o gerador roda** — é o mesmo resumo do `--resumo`, com a semente e os
+  tamanhos do seu `.env` (os padrões, se você não mexeu);
+* **arquivos JSON** e **carga para o Postgres** — os dois comandos da seção
+  *Usando* gravaram em `saida/`. Se você ainda não rodou algum deles, a linha
+  vem como ⚠️: é um lembrete, não um erro.
+
+O resto desta etapa é leitura. Não há comando que prove que você entendeu a
+semente: isso é com você.
 
 ---
 
