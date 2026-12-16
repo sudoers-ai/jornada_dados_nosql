@@ -457,6 +457,34 @@ ele olha **uma etapa** e diz **onde, no roteiro**, está a solução.
 
 ---
 
+## 🚨 Chamados do dia a dia
+
+Depois da trilha, vem o trabalho de verdade: alguém da empresa abre um chamado, e o
+problema aparece **no seu ambiente**. São 9 chamados em três níveis: 🟢 Júnior
+(`j1` a `j3`), 🟡 Pleno (`p1` a `p3`) e 🔴 Sênior (`s1` a `s3`). Por enquanto,
+estão prontos os do Júnior, que pedem as etapas 2 a 4 feitas (MongoDB, Redis e Neo4j
+no ar e populados).
+
+| Comando | O que faz |
+|---|---|
+| `make cenarios` | lista os chamados: abertos, resolvidos e as dicas vistas |
+| `make cenario c=j1` | abre o chamado `j1`: cria o problema e mostra o pedido |
+| `make dica c=j1` | a próxima dica (são 3: onde olhar, o que está errado, como resolver) |
+| `make conferir c=j1` | resolveu? sem estragar o resto? |
+| `make cenario c=0` | desfaz os chamados abertos (os seus arquivos ficam) |
+
+Você resolve dentro dos bancos (`mongosh`, `redis-cli`, `cypher-shell`), e o que o chamado
+precisa de você fica em `chamados/`. Recarregar os bancos (`make seed-…`) não resolve
+chamado nenhum, e o `make conferir` percebe quando a correção estraga o resto.
+
+> Quem é da Liga Sudoers (Os escolhidos) abre os chamados pela **Jornada**, na tela
+> **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o preço antes de abrir e
+> cada chamado resolvido vale 🪙 moedas da Liga.
+
+Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
+
+---
+
 ## 🧹 Encerrando
 
 ```bash

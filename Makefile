@@ -21,7 +21,7 @@ DCL   := docker compose -f docker-compose.yml -f docker-compose.lake.yml
 # entao isto e conveniencia (para voce editar), nao obrigacao.
 $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 
-.PHONY: ajuda tudo derruba limpar status conferir logs ferramentas \
+.PHONY: ajuda tudo derruba limpar status conferir logs ferramentas cenario dica cenarios testar-cenarios \
         documento chavevalor grafo widecolumn colunar viz bi bi-driver \
         verificar consertar diagnostico aula \
         seed-mongo seed-redis seed-neo4j seed-cassandra seed-clickhouse seed \
@@ -107,8 +107,8 @@ limpar:      ## para e APAGA os volumes (perde tudo)
 	@SIM=$(SIM) bash scripts/limpar.sh
 status:      ## onde eu parei? os servicos e o que ja foi feito em cada etapa
 	@bash scripts/status.sh
-conferir:    ## fiz certo? confere UMA etapa, item por item (make conferir e=2)
-	@bash scripts/conferir.sh $(e)
+conferir:    ## fiz certo? uma etapa (make conferir e=2) ou um chamado (make conferir c=j1)
+	@if [ -n "$(c)" ]; then bash scripts/cenario.sh conferir "$(c)"; else bash scripts/conferir.sh $(e); fi
 logs:        ## segue os logs (make logs s=neo4j)
 	$(DC) logs -f $(s)
 
@@ -163,3 +163,18 @@ consertar:   ## recria os containers quebrados (NAO apaga os dados)
 
 diagnostico: ## junta tudo que o instrutor precisa para te ajudar
 	@bash scripts/diagnostico.sh
+
+# ---------------------------------------------------------- chamados do dia a dia
+cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
+	@test -n "$(c)" || (echo "uso: make cenario c=j1   (c=0 desfaz os abertos; a lista: make cenarios)" && exit 1)
+	@bash scripts/cenario.sh abrir "$(c)"
+
+dica:        ## a proxima dica de um chamado (make dica c=j1)
+	@test -n "$(c)" || (echo "uso: make dica c=j1" && exit 1)
+	@bash scripts/cenario.sh dica "$(c)"
+
+cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
+	@bash scripts/cenario.sh listar
+
+testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
+	@bash scripts/testar_cenarios.sh $(s)
