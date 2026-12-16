@@ -116,3 +116,10 @@
 * [ ] Na aba Comparativo, entendi **por que o Redis responde 10**
 * [ ] `docker compose run --rm seeder python tests/teste_viz.py` → `exceptions: 0`
 * [ ] `make conferir e=8`: **Etapa 8 conferida**
+
+### 11) Chamados do dia a dia
+
+* [ ] `make cenarios` lista os chamados do Júnior
+* [ ] `make conferir c=j1`: **Chamado j1 resolvido**
+* [ ] `make conferir c=j2`: resolvido
+* [ ] `make conferir c=j3`: resolvido
