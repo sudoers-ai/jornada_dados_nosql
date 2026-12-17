@@ -4,6 +4,7 @@
 > trilha **relacional**: OLTP → CDC → Kafka → Spark → Delta Lake → DW.
 > Aqui você constrói os **satélites**: os bancos que o mundo real coloca em
 > volta desse núcleo, e que servem de **origem** para aquele pipeline.
+> Depois, na [Parte 3 — Modelagem de Dados](https://github.com/sudoers-ai/jornada_dados_modelagem), você dá **forma** ao dado.
 
 Bem-vindo à segunda parte do Mapa do Engenheiro de Dados. Se no primeiro
 repositório o desafio era mover dado de um lado para o outro, aqui o desafio é
@@ -482,6 +483,18 @@ chamado nenhum, e o `make conferir` percebe quando a correção estraga o resto.
 > cada chamado resolvido vale 🪙 moedas da Liga.
 
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
+
+---
+
+## 📐 Próximo passo — Parte 3, Modelagem de Dados
+
+Aqui você escolhe onde o dado mora. Na Parte 3 você dá **forma** a ele.
+
+👉 **[sudoers-ai/jornada_dados_modelagem](https://github.com/sudoers-ai/jornada_dados_modelagem)**
+
+Lá você evolui o modelo transacional (3ª forma normal) e o dimensional (star schema) da Liga Sudoers até
+responder a três demandas da diretoria: antifraude, logística e operações. É **autocontido**: sobe com Docker
+e `make`, nas próprias portas, e não depende deste repositório.
 
 ---
 
