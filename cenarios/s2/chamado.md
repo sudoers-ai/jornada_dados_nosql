@@ -1,6 +1,6 @@
 # Um nó caiu, e sumiram pedidos
 
-**De:** Diego, do Financeiro
+**De:** Rafaela, da Controladoria
 
 > Ontem, perto do meio-dia, o Cassandra caiu de repente e voltou sozinho em poucos minutos.
 > Hoje, na conciliação com o cartão, faltam pedidos em `liga_caixa.pedidos_confirmados`: o

@@ -1,6 +1,6 @@
 # Quem mais usa este aparelho?
 
-**De:** Marcos, do Antifraude
+**De:** Marta, da Prevenção a Fraude
 
 > Um pedido de hoje veio de um aparelho que já apareceu em outras contas. O id do
 > aparelho está no topo de `chamados/j3.txt`. Preciso da lista de **todas** as contas

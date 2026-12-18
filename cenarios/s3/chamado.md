@@ -1,6 +1,6 @@
 # O Redis caiu logo depois da venda
 
-**De:** Júlia, do time de Produto
+**De:** Bruno, de Produto
 
 > Ontem o Redis caiu no meio de uma leva de vendas. O MongoDB gravou todos os pedidos, mas o
 > painel, que lê o Redis, ficou diferente dele: umas vendas não entraram no ranking nem nas

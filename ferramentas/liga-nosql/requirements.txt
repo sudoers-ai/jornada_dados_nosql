@@ -1,0 +1,9 @@
+# Drivers dos 5 paradigmas NoSQL + dataviz, a acrescentar na familia 2027.1
+# (imagem liga-nosql, FROM liga-base). Versoes atuais do curso.
+pymongo==4.10.1
+redis==5.2.1
+neo4j==5.27.0
+cassandra-driver==3.29.2
+clickhouse-connect==0.8.11
+streamlit==1.41.1
+plotly==5.24.1

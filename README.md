@@ -167,11 +167,28 @@ Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva noss
 
 * [ ] **Docker** e **Docker Compose v2** instalados
 * [ ] ~6 GB de RAM livres para a stack completa (ou suba um profile por vez)
-* [ ] ~4 GB de disco para as imagens
+* [ ] ~6 GB de disco para as imagens
 * [ ] `make` (opcional — todo comando tem o equivalente em `docker compose`)
 
 > **Você não precisa instalar Python, nem driver nenhum.** Todos os scripts
-> rodam dentro do container `seeder`, que já vem com os cinco drivers.
+> rodam dentro do container `seeder`, que já vem com os cinco drivers — é a
+> imagem `liga-nosql` da família de ferramentas da Jornada, baixada pronta.
+
+---
+
+## Instalar
+
+Você vai precisar do Docker aberto. Só isso.
+
+1. `make instalar` — baixa as ferramentas prontas da Jornada (só na primeira
+   vez; depois fica guardado no seu computador).
+2. `make subir` — liga tudo e deixa o ambiente pronto com os dados da Liga.
+
+Pronto. Comece pela primeira pasta da trilha.
+
+Dica: se um dia aparecer "há versão nova", é porque a Jornada melhorou as
+ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
+quiser atualizar, feche os desafios abertos e rode `make atualizar`.
 
 ---
 

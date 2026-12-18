@@ -11,6 +11,9 @@ __pycache__/
 # ambiente local (o .env.example e versionado)
 .env
 
+# versao da familia fixada localmente (liga.mk)
+.liga.lock
+
 # editores
 .vscode/
 .idea/
