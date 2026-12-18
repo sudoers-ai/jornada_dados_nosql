@@ -1,5 +1,8 @@
 # 🗄️ Liga Sudoers — o lado NoSQL
 
+> 🗺️ **Na Jornada, este curso é «A informação que ficou velha».** Você escolhe a forma certa de guardar cada dado para que a resposta venha na hora, mesmo com milhões de acessos.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_nosql) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
+
 > Repositório-irmão do [`jornada_dados`](https://github.com/sudoers-ai/jornada_dados). Lá você constrói a
 > trilha **relacional**: OLTP → CDC → Kafka → Spark → Delta Lake → DW.
 > Aqui você constrói os **satélites**: os bancos que o mundo real coloca em
