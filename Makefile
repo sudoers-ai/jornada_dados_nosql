@@ -43,7 +43,7 @@ PROFILES_BANCOS := --profile documento --profile chavevalor --profile grafo --pr
 # entao isto e conveniencia (para voce editar), nao obrigacao.
 $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 
-.PHONY: ajuda subir tudo derruba limpar status conferir logs ferramentas cenario dica cenarios testar-cenarios \
+.PHONY: guarda-apagar ajuda subir tudo derruba limpar status conferir logs ferramentas cenario dica cenarios testar-cenarios \
         testar-docs testar-sem-solucao testar-com-solucao \
         documento chavevalor grafo widecolumn colunar viz bi bi-driver replica \
         verificar consertar diagnostico aula \
@@ -218,7 +218,15 @@ testar-docs: ## (prova) sentinela da familia de imagens (checar_familia.py)
 	@python3 checar_familia.py
 	@$(MAKE) --no-print-directory conferir-videos
 
-testar-sem-solucao: ## (prova publica) sobe, popula, os chamados reprovam sem solucao + sentinela
+# Guarda: a prova publica apaga e refaz o seu trabalho (chamados/ e .cenarios/, e refaz a carga (seed) dos bancos) para testar do zero.
+# So roda no CI (CI=true) ou com SIM=1; sem isso explica e sai sem apagar nada.
+guarda-apagar:
+	@if [ "$${CI:-}" = "true" ] || [ "$(SIM)" = "1" ]; then exit 0; fi; \
+	  echo "Esta prova apaga e refaz chamados/ e .cenarios/, e refaz a carga (seed) dos bancos."; \
+	  echo "Nada foi apagado. Rode só numa cópia de teste, com SIM=1 (make testar-sem-solucao SIM=1)."; \
+	  exit 1
+
+testar-sem-solucao: guarda-apagar ## (prova publica) sobe, popula, os chamados reprovam sem solucao + sentinela
 	@$(MAKE) --no-print-directory testar-docs
 	$(DC) $(PROFILES_BANCOS) up -d
 	@bash scripts/esperar.sh
@@ -227,6 +235,7 @@ testar-sem-solucao: ## (prova publica) sobe, popula, os chamados reprovam sem so
 
 testar-com-solucao: ## (prova privada) aplica as solucoes: aprovam; as erradas reprovam (SOLUCOES=<pasta>)
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
+	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
 	@$(MAKE) --no-print-directory testar-docs
 	$(DC) $(PROFILES_BANCOS) up -d
 	@bash scripts/esperar.sh

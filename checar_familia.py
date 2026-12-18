@@ -13,8 +13,10 @@ padrao (roda em qualquer liga-* e na maquina do aluno).
 O que confere, na pasta do curso:
   1. liga.versao existe e tem FAMILIA e MOMENTO;
   2. todo 'image:' do(s) compose(s) e da familia (ghcr.io/sudoers-ai/liga-*
-     com a tag ${FAMILIA}/${MOMENTO}) ou um terceiro da lista fixada; nunca
-     'latest' nem imagem sem tag;
+     com a tag ${FAMILIA}/${MOMENTO}, ou com padrao ${FAMILIA:-<liga.versao>}/
+     ${MOMENTO:-<liga.versao>}, para subir sem .env) ou um terceiro da lista
+     fixada; nunca 'latest', nem imagem sem tag, nem padrao diferente do
+     liga.versao (em qualquer linha do compose);
   3. nenhum servico usa 'build:' local, exceto os que o curso declarar em
      ferramentas/familia_excecoes.txt (um nome de servico por linha);
   4. a copia fiel em ferramentas/familia/ e o liga.mk batem com os checksums
@@ -182,9 +184,31 @@ def partir_imagem(img):
         repo, digest = img.split("@", 1)
     tag = None
     ultimo = repo.rsplit("/", 1)[-1]
+    # O primeiro ':' do ultimo trecho separa a tag; o ':' de dentro de
+    # ${VAR:-padrao} fica na tag (a tag comeca depois do primeiro ':').
     if ":" in ultimo:
-        repo, tag = repo.rsplit(":", 1)
+        antes = ultimo.split(":", 1)[0]
+        tag = ultimo.split(":", 1)[1]
+        repo = repo[:len(repo) - len(ultimo)] + antes
     return repo, tag, digest
+
+
+PADRAO_VAR = re.compile(r"\$\{(FAMILIA|MOMENTO):-([^}]*)\}")
+
+
+def _conferir_padroes(caminho, nome_arq, familia, momento, problemas):
+    """Todo ${FAMILIA:-x} / ${MOMENTO:-x} do compose (imagem, ambiente,
+    comando) tem de ter o x igual ao do liga.versao; senao o curso subiria sem
+    .env com uma versao e leria dados de outra."""
+    esperado = {"FAMILIA": familia, "MOMENTO": momento}
+    with open(caminho, encoding="utf-8") as f:
+        for n, linha in enumerate(f, 1):
+            if linha.strip().startswith("#"):
+                continue
+            for var, valor in PADRAO_VAR.findall(linha):
+                if valor != esperado[var]:
+                    erro(problemas, "%s: linha %d: padrao de %s diferente do liga.versao"
+                         % (nome_arq, n, var))
 
 
 # ----------------------------------------------------------------- checksums
@@ -222,13 +246,15 @@ def checar(pasta):
         return [err]
     terceiros = ler_terceiros(pasta)
     excecoes = ler_excecoes(pasta)
-    tags_ok = {"${FAMILIA}", "${MOMENTO}", familia, momento}
+    tags_ok = {"${FAMILIA}", "${MOMENTO}", familia, momento,
+               "${FAMILIA:-%s}" % familia, "${MOMENTO:-%s}" % momento}
 
     composes = achar_composes(pasta)
     if not composes:
         erro(problemas, "nenhum docker-compose encontrado")
     for caminho in composes:
         nome_arq = os.path.basename(caminho)
+        _conferir_padroes(caminho, nome_arq, familia, momento, problemas)
         for servico, info in parse_servicos(caminho).items():
             if info["build"] and servico not in excecoes:
                 erro(problemas, "%s: servico '%s' usa build local" % (nome_arq, servico))

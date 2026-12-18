@@ -24,7 +24,7 @@ services:
   # volume nomeado e encerra. Os seeds leem /momento; a conferencia bate os
   # numeros contra o MOMENTO.json. Imutavel, sem porta, sem rede.
   liga-dados:
-    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
     container_name: sudoers_momento
     profiles: ["ferramentas", "tudo"]
     command: ["true"]
@@ -239,7 +239,7 @@ services:
       liga-dados:
         condition: service_completed_successfully
     environment:
-      MOMENTO: ${MOMENTO}
+      MOMENTO: ${MOMENTO:-v1-padrao-2026-09}
       LIGA_MOMENTO_DIR: /momento
       # HOME gravavel: no runner do GitHub o usuario tem UID 1001
       HOME: /tmp

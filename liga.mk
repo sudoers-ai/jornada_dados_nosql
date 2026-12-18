@@ -25,6 +25,9 @@ LIGA_DB_USER              ?= sudoers
 LIGA_DB_NAME              ?= liga_sudoers_dw
 # comando que imprime o momento gravado no banco carregado (so o nome):
 LIGA_CMD_MOMENTO          ?= $(DC) exec -T $(LIGA_SERVICO_BANCO) psql -tAqX -U $(LIGA_DB_USER) -d $(LIGA_DB_NAME) -c "SELECT momento FROM liga.momento LIMIT 1"
+# comando que sai com 0 se o banco esta no ar e responde (mesmo sem a tabela
+# liga.momento); serve para distinguir "banco fora do ar" de "base antiga":
+LIGA_CMD_BANCO_RESPONDE   ?= $(DC) exec -T $(LIGA_SERVICO_BANCO) psql -tAqX -U $(LIGA_DB_USER) -d $(LIGA_DB_NAME) -c "SELECT 1" >/dev/null 2>&1
 # comando opcional que confere tabela por tabela contra o MOMENTO.json
 # (exporta cada tabela ordenada pela chave, compara o sha256); vazio = so
 # confere o nome do momento:
@@ -122,13 +125,17 @@ liga-momento-instalado: ## imprime o momento que o banco carregado guarda
 conferir-momento: ## confere se o banco carregado bate com o momento do curso
 	@inst=$$($(MAKE) --no-print-directory liga-momento-instalado); \
 	if [ -z "$$inst" ]; then \
-	  echo "  Nao consegui ler o momento do banco. Ele esta no ar? (make subir)"; \
+	  if $(LIGA_CMD_BANCO_RESPONDE) >/dev/null 2>&1; then \
+	    echo "  Sua base e de antes do momento: rode make restaurar-momento"; \
+	  else \
+	    echo "  Nao consegui ler o momento do banco. Ele esta no ar? (make subir)"; \
+	  fi; \
 	  exit 1; \
 	fi; \
 	if [ "$$inst" != "$(MOMENTO)" ]; then \
 	  echo "  Este banco e do momento $$inst, o curso esta no $(MOMENTO):"; \
 	  echo "  rode make atualizar ou make restaurar-momento."; \
-	  exit 0; \
+	  exit 1; \
 	fi; \
 	conf='$(LIGA_CMD_CONFERIR)'; \
 	if [ -n "$$conf" ]; then \
@@ -147,7 +154,8 @@ conferir-videos: ## confere que as secoes de video batem com o catalogo (so com 
 	fi
 
 # --- grava FAMILIA e MOMENTO no .env (para o "docker compose" cru dos READMEs)
-# Idempotente: atualiza a linha se ja existe, acrescenta se nao existe, nao
+# Idempotente: reescreve o .env sem a linha antiga e poe a nova no fim (num
+# arquivo temporario + mv; sem "sed -i", que no Mac/BSD pede sufixo), nao
 # duplica e nao mexe nas outras linhas. Cria o .env do .env.example (ou vazio)
 # quando ainda nao ha um. Chamado por instalar, subir e restaurar-momento.
 liga-env: ## grava FAMILIA e MOMENTO no .env para o docker compose cru funcionar
@@ -155,10 +163,7 @@ liga-env: ## grava FAMILIA e MOMENTO no .env para o docker compose cru funcionar
 	  if [ -f .env.example ]; then cp .env.example .env; else : > .env; fi; \
 	fi
 	@for par in 'FAMILIA=$(FAMILIA)' 'MOMENTO=$(MOMENTO)'; do \
-	  chave=$${par%%=*}; \
-	  if grep -q "^$$chave=" .env; then \
-	    sed -i "s|^$$chave=.*|$$par|" .env; \
-	  else \
-	    printf '%s\n' "$$par" >> .env; \
-	  fi; \
+	  chave=$${par%%=*}; tmp=".env.liga.$$$$"; \
+	  { grep -v "^$$chave=" .env || [ $$? -eq 1 ]; printf '%s\n' "$$par"; } > "$$tmp" \
+	    && mv "$$tmp" .env || { rm -f "$$tmp"; exit 1; }; \
 	done
