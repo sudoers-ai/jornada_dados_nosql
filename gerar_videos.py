@@ -12,7 +12,12 @@ comum/ e copie de novo.
 Em modo --conferir sai com 1 se:
   - algum id do videos.yml nao esta no catalogo; ou
   - alguma secao gerada esta diferente do que o gerador produziria agora
-    (alguem editou a mao entre os marcadores, ou os dados mudaram).
+    (alguem editou a mao entre os marcadores, ou os dados mudaram); ou
+  - ha regiao ORFA: um arquivo (etapa de etapas_glob, chamado de chamados_path,
+    secao apoio/aprofundar do README) tem a regiao gerada mas o videos.yml nao
+    lista mais nenhum item para ele. Sem --conferir, o gerador remove essa regiao
+    (marcadores inclusive, sem deixar linhas em branco sobrando; nada fora dos
+    marcadores muda).
 
 Sem videos.yml na pasta, nao faz nada e sai com 0.
 
@@ -52,6 +57,8 @@ fluxo ([..], {..}), ancoras, multilinha nem tipos. Exemplo de videos.yml:
     apoio:
       Tema do dia a dia:
         - YoMq30qhiK8
+    desafio_bilingue:                # artigos em ingles (so ids), no fim de "Para aprofundar"
+      - 66fec7ee8b6f
     aprofundar_titulo: "## Aulas para ir além"  # opcional; padrao: "## Para aprofundar"
     aprofundar_intro: "Texto opcional de aprofundar."  # sem o campo, generico
     aprofundar:
@@ -74,6 +81,11 @@ todo artigo do catalogo vale. Os ids
 vao nas chaves artigos_etapas, artigos_chamados e artigos_aprofundar (a mesma
 forma das chaves sem o prefixo). Id de artigo fora do catalogo do Medium, ou com uso diferente de curso, reprova.
 Este script NAO acessa a rede (o Medium devolve 403 a curl: nao ha teste de link).
+
+Desafio Bilingue: a chave desafio_bilingue (ids de artigo) poe, no fim da secao
+"Para aprofundar" do README do curso (criada se nao houver), o convite do desafio
+e o link de cada artigo em ingles. So aceita artigo com uso=ingles-duplicado, mais
+"Why a Data Mart?" (9fc79c5e6d60, uso=curso, escrito em ingles); outro uso reprova.
 
 Cada chamado recebe a "Dica de apoio (gratis)": o corte do chamado e, quando
 houver, um artigo. Ela explica o conceito, nunca a resposta, e e separada das
@@ -280,6 +292,21 @@ def _secao_temas(titulo, intro, temas, cat, temas_art=None, cmed=None):
     return "\n".join(partes)
 
 
+DESAFIO_BILINGUE_TEXTO = ("🇬🇧 Desafio Bilíngue: leia este artigo em inglês e converse sobre ele com o Cogno, "
+                          "em inglês, para ganhar a insígnia Bilíngue.")
+USO_INGLES = "ingles-duplicado"
+# "Why a Data Mart?" so existe em ingles e tem uso=curso: tambem pode ser desafio.
+DESAFIO_EXTRAS = ("9fc79c5e6d60",)
+
+
+def bloco_desafio_bilingue(ids, cmed):
+    """O texto do desafio e, logo abaixo, o link de cada artigo em ingles
+    (titulo e URL verbatim do catalogo). Nao fala em tokens: e so a insignia."""
+    linhas = [DESAFIO_BILINGUE_TEXTO, ""]
+    linhas += ["- [%s](%s)" % (cmed[a][0], cmed[a][1]) for a in ids]
+    return "\n".join(linhas)
+
+
 def secao_apoio(temas, cat, intro=None, titulo=None):
     return _secao_temas(
         titulo or APOIO_TITULO_PADRAO,
@@ -287,19 +314,40 @@ def secao_apoio(temas, cat, intro=None, titulo=None):
         temas, cat)
 
 
-def secao_aprofundar(temas, cat, intro=None, titulo=None, temas_art=None, cmed=None):
+def secao_aprofundar(temas, cat, intro=None, titulo=None, temas_art=None, cmed=None, desafio=None):
     padrao = APROFUNDAR_INTRO_COM_ARTIGOS if temas_art else APROFUNDAR_INTRO_PADRAO
-    return _secao_temas(
+    if desafio and not temas and not temas_art:
+        # so o desafio: sem introducao generica de aulas (a nao ser a do yml)
+        cab = (titulo or APROFUNDAR_TITULO_PADRAO) + "\n\n"
+        if intro:
+            cab += intro + "\n\n"
+        return cab + bloco_desafio_bilingue(desafio, cmed)
+    corpo = _secao_temas(
         titulo or APROFUNDAR_TITULO_PADRAO,
         intro or padrao,
         temas, cat, temas_art, cmed)
+    if desafio:
+        corpo += "\n\n" + bloco_desafio_bilingue(desafio, cmed)
+    return corpo
 
 
 # ------------------------------------------------------------- marcadores
 def aplicar_regiao(texto, rotulo, body):
+    """body=None remove a regiao gerada (marcadores inclusive), sem deixar linhas
+    em branco sobrando e sem tocar em nada fora dos marcadores."""
     suf = (" " + rotulo) if rotulo else ""
     ini = "<!-- videos:inicio%s -->" % suf
     fim = "<!-- videos:fim%s -->" % suf
+    if body is None:
+        m = re.search(re.escape(ini) + r".*?" + re.escape(fim), texto, flags=re.S)
+        if not m:
+            return texto
+        antes, depois = texto[:m.start()], texto[m.end():]
+        if not antes.strip():
+            return depois.lstrip("\n")
+        if not depois.strip():
+            return antes.rstrip("\n") + "\n"
+        return antes.rstrip("\n") + "\n\n" + depois.lstrip("\n")
     bloco = ini + "\n" + body + "\n" + fim
     if ini in texto and fim in texto:
         padrao = re.escape(ini) + r".*?" + re.escape(fim)
@@ -346,8 +394,11 @@ def processar(pasta, conferir):
     art_etapas = dados.get("artigos_etapas") or {}
     art_chamados = dados.get("artigos_chamados") or {}
     art_aprof = dados.get("artigos_aprofundar") or {}
+    desafio = dados.get("desafio_bilingue") or []
+    if not isinstance(desafio, list):
+        raise ValueError("videos.yml: desafio_bilingue deve ser uma lista de ids de artigo")
     cmed = {}
-    usa_artigos = any(list(_ids_de(dados.get(k))) for k in chaves_art)
+    usa_artigos = any(list(_ids_de(dados.get(k))) for k in chaves_art) or bool(desafio)
     if usa_artigos:
         med_rel = dados.get("catalogo_medium")
         if not med_rel:
@@ -364,10 +415,12 @@ def processar(pasta, conferir):
              + list(_ids_de(dados.get("apoio"))) + list(_ids_de(dados.get("aprofundar"))))
     faltando = [v for v in todos if v not in cat]
     art_todos = [a for k in chaves_art for a in _ids_de(dados.get(k))]
-    art_faltando = [a for a in art_todos if a not in cmed]
+    art_faltando = [a for a in art_todos + desafio if a not in cmed]
     # so artigo com uso=curso entra em curso (quando o catalogo tem a coluna uso)
     art_uso = [a for a in art_todos if a in cmed and cmed[a][2] is not None and cmed[a][2] != USO_CURSO]
-    if faltando or art_faltando or art_uso:
+    # desafio_bilingue: so uso=ingles-duplicado (mais os DESAFIO_EXTRAS)
+    desafio_uso = [a for a in desafio if a in cmed and a not in DESAFIO_EXTRAS and cmed[a][2] != USO_INGLES]
+    if faltando or art_faltando or art_uso or desafio_uso:
         for v in faltando:
             print("  X id fora do catalogo: %s" % v)
         for a in art_faltando:
@@ -375,8 +428,13 @@ def processar(pasta, conferir):
         for a in art_uso:
             print("  X artigo %s tem uso '%s' no catalogo do Medium (so uso=curso entra em curso): %s"
                   % (a, cmed[a][2] or "(vazio)", cmed[a][0]))
-        print("gerar_videos: REPROVADO (%d id(s) fora do catalogo, %d artigo(s) que nao sao de curso)"
-              % (len(faltando) + len(art_faltando), len(art_uso)))
+        for a in desafio_uso:
+            print("  X artigo %s tem uso '%s' no catalogo do Medium (desafio_bilingue so aceita "
+                  "uso=ingles-duplicado, mais 'Why a Data Mart?'): %s"
+                  % (a, cmed[a][2] or "(vazio)", cmed[a][0]))
+        print("gerar_videos: REPROVADO (%d id(s) fora do catalogo, %d artigo(s) que nao sao de curso, "
+              "%d artigo(s) que nao servem ao desafio_bilingue)"
+              % (len(faltando) + len(art_faltando), len(art_uso), len(desafio_uso)))
         return 1
 
     # 2) monta as edicoes: caminho -> [(rotulo, body)]
@@ -423,7 +481,12 @@ def processar(pasta, conferir):
             alvo = arquivos_etapa[n - 1]
         por_alvo.setdefault(alvo, [[], []])[tipo].extend(ids or [])
     for alvo, (ids, arts) in por_alvo.items():
-        edicoes.setdefault(alvo, []).append(("", secao_etapa(ids, cat, arts, cmed)))
+        corpo = secao_etapa(ids, cat, arts, cmed) if (ids or arts) else None
+        edicoes.setdefault(alvo, []).append(("", corpo))
+    # etapa sem itens no videos.yml: a regiao gerada antes (se houver) e removida
+    for alvo in arquivos_etapa:
+        if alvo not in por_alvo:
+            edicoes.setdefault(alvo, []).append(("", None))
 
     cham_path = dados.get("chamados_path", "cenarios/{c}/chamado.md")
     chamados_ids = {str(k): (v, art_chamados.get(k)) for k, v in (dados.get("chamados") or {}).items()}
@@ -432,41 +495,74 @@ def processar(pasta, conferir):
     for chave, (ids, arts) in chamados_ids.items():
         rel = cham_path.replace("{c}", str(chave))
         caminho = os.path.join(pasta, rel)
+        tem_itens = bool(ids or arts)
         if not os.path.isfile(caminho):
+            if not tem_itens:
+                continue  # chave vazia e sem arquivo: nada a gerar nem a remover
             print("  X chamado %s: arquivo nao existe (%s)" % (chave, rel))
             return 1
-        edicoes.setdefault(caminho, []).append(("", secao_dica_apoio(ids, cat, arts, cmed)))
+        corpo = secao_dica_apoio(ids, cat, arts, cmed) if tem_itens else None
+        edicoes.setdefault(caminho, []).append(("", corpo))
+    # chamado que existe no curso mas nao tem itens (ou nem esta no videos.yml):
+    # a regiao gerada antes (se houver) e removida
+    if "{c}" in cham_path:
+        varrer = os.path.join(glob.escape(pasta), cham_path.replace("{c}", "*"))
+        feitos = {os.path.normpath(c) for c in edicoes}
+        for caminho in sorted(glob.glob(varrer)):
+            if os.path.isfile(caminho) and os.path.normpath(caminho) not in feitos:
+                edicoes.setdefault(caminho, []).append(("", None))
 
     curso_readme = os.path.join(pasta, dados.get("curso_readme", "README.md"))
-    if dados.get("apoio"):
+    tem_apoio = bool(dados.get("apoio"))
+    tem_aprof = bool(dados.get("aprofundar") or art_aprof or desafio)
+    if tem_apoio:
         edicoes.setdefault(curso_readme, []).append(
             ("apoio", secao_apoio(dados["apoio"], cat, dados.get("apoio_intro"), dados.get("apoio_titulo"))))
-    if dados.get("aprofundar") or art_aprof:
+    elif os.path.isfile(curso_readme):
+        edicoes.setdefault(curso_readme, []).append(("apoio", None))
+    if tem_aprof:
         edicoes.setdefault(curso_readme, []).append(
             ("aprofundar", secao_aprofundar(dados.get("aprofundar") or {}, cat, dados.get("aprofundar_intro"),
-                                            dados.get("aprofundar_titulo"), art_aprof or None, cmed)))
+                                            dados.get("aprofundar_titulo"), art_aprof or None, cmed,
+                                            desafio or None)))
+    elif os.path.isfile(curso_readme):
+        edicoes.setdefault(curso_readme, []).append(("aprofundar", None))
 
     # 3) aplica (ou confere)
     desatualizados = []
+    orfas = []  # (arquivo, rotulo): regiao gerada que ficou sem itens no videos.yml
     for caminho, regioes in edicoes.items():
         with open(caminho, encoding="utf-8") as f:
             original = f.read()
         novo = original
+        rel = os.path.relpath(caminho, pasta)
+        defasado = False
         for rotulo, body in regioes:
+            antes_da_regiao = novo
             novo = aplicar_regiao(novo, rotulo, body)
+            if novo != antes_da_regiao:
+                if body is None:
+                    orfas.append((rel, rotulo))
+                else:
+                    defasado = True
         if novo == original:
             continue
         if conferir:
-            desatualizados.append(os.path.relpath(caminho, pasta))
+            if defasado:
+                desatualizados.append(rel)
         else:
             with open(caminho, "w", encoding="utf-8") as f:
                 f.write(novo)
 
     if conferir:
-        if desatualizados:
+        if desatualizados or orfas:
             for p in desatualizados:
                 print("  X secao de video desatualizada: %s" % p)
-            print("gerar_videos: REPROVADO (%d arquivo(s); rode 'python3 gerar_videos.py')" % len(desatualizados))
+            for p, rotulo in orfas:
+                print("  X regiao de video orfa em %s%s: o videos.yml nao tem mais itens para ela"
+                      % (p, (" (secao " + rotulo + ")") if rotulo else ""))
+            print("gerar_videos: REPROVADO (%d arquivo(s); rode 'python3 gerar_videos.py')"
+                  % len({p for p in desatualizados} | {p for p, _ in orfas}))
             return 1
         print("gerar_videos: aprovado (secoes de video conferem com o catalogo)")
         return 0
