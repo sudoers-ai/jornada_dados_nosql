@@ -66,10 +66,13 @@ Link por origem no catalogo:
 Um corte dentro de etapa ou chamado aparece marcado como "corte rapido" e um
 artigo como "artigo".
 
-Artigos do Medium: o catalogo (TSV com cabecalho data, titulo, url) fica em
-catalogo_medium; o id de um artigo e o codigo hexadecimal no fim da URL. Os ids
+Artigos do Medium: o catalogo (TSV com cabecalho; colunas lidas pelo NOME: data,
+uso, titulo, url) fica em catalogo_medium; o id de um artigo e o codigo
+hexadecimal no fim da URL. Quando o catalogo tem a coluna uso, so artigo com
+uso=curso pode entrar (liga, fora e ingles-duplicado reprovam); sem a coluna,
+todo artigo do catalogo vale. Os ids
 vao nas chaves artigos_etapas, artigos_chamados e artigos_aprofundar (a mesma
-forma das chaves sem o prefixo). Id de artigo fora do catalogo do Medium reprova.
+forma das chaves sem o prefixo). Id de artigo fora do catalogo do Medium, ou com uso diferente de curso, reprova.
 Este script NAO acessa a rede (o Medium devolve 403 a curl: nao ha teste de link).
 
 Cada chamado recebe a "Dica de apoio (gratis)": o corte do chamado e, quando
@@ -167,22 +170,44 @@ def id_do_artigo(url):
     return m.group(1) if m else None
 
 
-def ler_catalogo_medium(caminho):
-    """id -> (titulo, url). TSV com cabecalho: data, titulo, url. Linhas vazias
-    e linhas sem url com id reconhecivel sao ignoradas."""
+USO_CURSO = "curso"
+
+
+def ler_catalogo_medium_completo(caminho):
+    """id -> (titulo, url, uso). TSV com cabecalho; as colunas sao lidas pelo
+    NOME (titulo, url e, se existir, uso), em qualquer ordem. Sem a coluna uso,
+    o uso e None (catalogo antigo: data, titulo, url). Linhas vazias, curtas ou
+    sem id reconhecivel na url sao ignoradas."""
     cat = {}
+    col = None
     with open(caminho, encoding="utf-8") as f:
         for bruta in f:
             linha = bruta.rstrip("\r\n")
             if not linha.strip():
                 continue
             partes = linha.split("\t")
-            if len(partes) < 3 or partes[0].strip().lower() == "data":
+            if col is None:
+                nomes = [p.strip().lower() for p in partes]
+                if "url" in nomes and "titulo" in nomes:
+                    col = {n: i for i, n in enumerate(nomes)}
+                    continue
+                col = {"titulo": 1, "url": 2}  # sem cabecalho: data, titulo, url
+            ti, ui = col["titulo"], col["url"]
+            if len(partes) <= max(ti, ui):
                 continue
-            aid = id_do_artigo(partes[2])
-            if aid:
-                cat[aid] = (partes[1], partes[2].strip())
+            aid = id_do_artigo(partes[ui])
+            if not aid:
+                continue
+            uso = None
+            if "uso" in col:
+                uso = partes[col["uso"]].strip().lower() if col["uso"] < len(partes) else ""
+            cat[aid] = (partes[ti], partes[ui].strip(), uso)
     return cat
+
+
+def ler_catalogo_medium(caminho):
+    """id -> (titulo, url), ignorando a coluna uso."""
+    return {a: (t, u) for a, (t, u, _) in ler_catalogo_medium_completo(caminho).items()}
 
 
 # ------------------------------------------------------------- renderizacao
@@ -205,7 +230,7 @@ def _item(vid, cat, marcar_corte):
 
 
 def _item_artigo(aid, cmed):
-    titulo, url = cmed[aid]
+    titulo, url = cmed[aid][0], cmed[aid][1]
     return "- [%s](%s) — artigo" % (titulo, url)
 
 
@@ -332,7 +357,7 @@ def processar(pasta, conferir):
         if not os.path.isfile(med_caminho):
             print("  X catalogo do Medium nao encontrado: %s" % med_rel)
             return 1
-        cmed = ler_catalogo_medium(med_caminho)
+        cmed = ler_catalogo_medium_completo(med_caminho)
 
     # 1) todo id tem de estar no catalogo (nunca inventar)
     todos = (list(_ids_de(dados.get("etapas"))) + list(_ids_de(dados.get("chamados")))
@@ -340,12 +365,18 @@ def processar(pasta, conferir):
     faltando = [v for v in todos if v not in cat]
     art_todos = [a for k in chaves_art for a in _ids_de(dados.get(k))]
     art_faltando = [a for a in art_todos if a not in cmed]
-    if faltando or art_faltando:
+    # so artigo com uso=curso entra em curso (quando o catalogo tem a coluna uso)
+    art_uso = [a for a in art_todos if a in cmed and cmed[a][2] is not None and cmed[a][2] != USO_CURSO]
+    if faltando or art_faltando or art_uso:
         for v in faltando:
             print("  X id fora do catalogo: %s" % v)
         for a in art_faltando:
             print("  X artigo fora do catalogo do Medium: %s" % a)
-        print("gerar_videos: REPROVADO (%d id(s) fora do catalogo)" % (len(faltando) + len(art_faltando)))
+        for a in art_uso:
+            print("  X artigo %s tem uso '%s' no catalogo do Medium (so uso=curso entra em curso): %s"
+                  % (a, cmed[a][2] or "(vazio)", cmed[a][0]))
+        print("gerar_videos: REPROVADO (%d id(s) fora do catalogo, %d artigo(s) que nao sao de curso)"
+              % (len(faltando) + len(art_faltando), len(art_uso)))
         return 1
 
     # 2) monta as edicoes: caminho -> [(rotulo, body)]

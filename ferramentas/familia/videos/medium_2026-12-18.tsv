@@ -1,14 +1,49 @@
-data	titulo	url
-14 Dec 2026	Capítulo 11 — A Célula Inteligente: Quando as Máquinas Aprenderam a Evoluir	https://medium.com/@aquino.vale/cap%C3%ADtulo-11-a-c%C3%A9lula-inteligente-quando-as-m%C3%A1quinas-aprenderam-a-evoluir-7c64a1560619
-12 Dec 2026	Capítulo 10 — A Inteligência Distribuída: Quando a Civilização Aprendeu a Pensar	https://medium.com/@aquino.vale/cap%C3%ADtulo-10-a-intelig%C3%AAncia-distribu%C3%ADda-quando-a-civiliza%C3%A7%C3%A3o-aprendeu-a-pensar-172bf7d74f24
-08 Aug 2026	Capítulo 09 — A Era dos Agentes: Quando a Inteligência Aprendeu a Agir	https://medium.com/@aquino.vale/cap%C3%ADtulo-09-a-era-dos-agentes-quando-a-intelig%C3%AAncia-aprendeu-a-agir-57b36771e457
-01 Aug 2026	Capítulo 08 — A Era da Inteligência: Quando os Sistemas Começaram a Decidir	https://medium.com/@aquino.vale/cap%C3%ADtulo-08-a-era-da-intelig%C3%AAncia-quando-os-sistemas-come%C3%A7aram-a-decidir-2d597759678c
-16 Mar 2026	Capítulo 07 — A Era da Previsão: Quando os Dados Aprenderam a Antecipar	https://medium.com/@aquino.vale/cap%C3%ADtulo-07-a-era-da-previs%C3%A3o-quando-os-dados-aprenderam-a-antecipar-419e235acc4f
-24 Jan 2026	Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território	https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e
-22 Nov 2025	Capítulo 05 — A Indústria da Transformação: Do Petróleo ao SQL	https://medium.com/@aquino.vale/cap%C3%ADtulo-05-a-ind%C3%BAstria-da-transforma%C3%A7%C3%A3o-do-petr%C3%B3leo-ao-sql-fce91374c7b0
-25 Oct 2025	Capítulo 4 — A Forma do Conhecimento: Da Tábua de Argila ao Data Vault	https://medium.com/@aquino.vale/cap%C3%ADtulo-4-a-forma-do-conhecimento-da-t%C3%A1bua-de-argila-ao-data-vault-7ab29ea18c50
-21 Sep 2025	Capítulo 3: O Grão, o Dado e a Máquina — A Nova Cadeia Produtiva Digital	https://medium.com/@aquino.vale/cap%C3%ADtulo-3-o-gr%C3%A3o-o-dado-e-a-m%C3%A1quina-a-nova-cadeia-produtiva-digital-8bac3aab6705
-29 Aug 2025	Capítulo 2: As Rotas do Comércio e os Protocolos da Conexão	https://medium.com/@aquino.vale/cap%C3%ADtulo-2-as-rotas-do-com%C3%A9rcio-e-os-protocolos-da-conex%C3%A3o-5638d79707ac
-	Dados e o momento atual	https://medium.com/@aquino.vale/dados-e-o-momento-atual-bd043bff50b0
-	Transformando dados em informação	https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d
-	Um pouco sobre processamento massivo paralelo	https://medium.com/@aquino.vale/um-pouco-sobre-processamento-massivo-paralelo-5111ea82dfce
+data	uso	titulo	url
+2022-03-26	fora	A descoberta da ignorância	https://medium.com/@aquino.vale/a-descoberta-da-ignor%C3%A2ncia-9a9dae2f45ce
+2022-03-26	ingles-duplicado	A little about massive parallel processing	https://medium.com/@aquino.vale/a-little-about-massive-parallel-processing-66fec7ee8b6f
+2022-03-26	ingles-duplicado	A little governance	https://medium.com/@aquino.vale/a-little-governance-f12156cf568e
+2022-03-26	fora	A manipulação da democracia através do Big Data	https://medium.com/@aquino.vale/a-manipula%C3%A7%C3%A3o-da-democracia-atrav%C3%A9s-do-big-data-50811e757b91
+2022-03-26	fora	Conhecereis a verdade, e a verdade vos libertará — João 8:32	https://medium.com/@aquino.vale/conhecereis-a-verdade-e-a-verdade-vos-libertar%C3%A1-jo%C3%A3o-8-32-5990c975d1cc
+2022-03-26	curso	Dados e o momento atual	https://medium.com/@aquino.vale/dados-e-o-momento-atual-bd043bff50b0
+2022-03-26	ingles-duplicado	Data and a little context	https://medium.com/@aquino.vale/data-and-a-little-context-f581d3f12589
+2022-03-26	curso	Engenharia de Dados e sua importância nos dias atuais	https://medium.com/@aquino.vale/engenharia-de-dados-e-sua-import%C3%A2ncia-nos-dias-atuais-8a614d8c9302
+2022-03-26	curso	NoSQL na Era da Informação	https://medium.com/@aquino.vale/nosql-na-era-da-informa%C3%A7%C3%A3o-302c6ac9903f
+2022-03-26	fora	O morador de rua e a exaltação do fracasso	https://medium.com/@aquino.vale/o-morador-de-rua-e-a-exalta%C3%A7%C3%A3o-do-fracasso-8910bbdcee2a
+2022-03-26	curso	Um pouco de governança	https://medium.com/@aquino.vale/um-pouco-de-governan%C3%A7a-dcceb5b874f2
+2022-03-26	curso	Um pouco sobre processamento massivo paralelo	https://medium.com/@aquino.vale/um-pouco-sobre-processamento-massivo-paralelo-5111ea82dfce
+2022-03-28	curso	A alma por trás da inteligência artificial	https://medium.com/@aquino.vale/a-alma-por-tr%C3%A1s-da-intelig%C3%AAncia-artificial-f60e6368161
+2022-03-28	fora	Como ser um líder de forma objetiva	https://medium.com/@aquino.vale/como-ser-um-l%C3%ADder-de-forma-objetiva-95ec11ed0481
+2022-04-18	curso	Evolução: Saindo das cavernas e indo em direção ao futuro	https://medium.com/@aquino.vale/evolu%C3%A7%C3%A3o-saindo-das-cavernas-e-indo-em-dire%C3%A7%C3%A3o-ao-futuro-e3c6d73cd5e4
+2022-05-17	fora	Brasil e a quebra da democracia: A decisão entre o louco e o ladrão	https://medium.com/@aquino.vale/brasil-e-a-quebra-da-democracia-a-decis%C3%A3o-entre-o-louco-e-o-ladr%C3%A3o-8b986e0edeae
+2022-05-17	ingles-duplicado	Evolution: Coming out of the caves and into the future	https://medium.com/@aquino.vale/evolution-coming-out-of-the-caves-and-into-the-future-275762ed39c
+2022-06-03	curso	A importância da modelagem	https://medium.com/@aquino.vale/a-import%C3%A2ncia-da-modelagem-359a7df80d80
+2022-06-06	fora	Fala Fábio, obrigado pelo feedback.	https://medium.com/@aquino.vale/fala-f%C3%A1bio-obrigado-pelo-feedback-89f9558842f6
+2022-06-15	ingles-duplicado	The Importance of Modeling	https://medium.com/@aquino.vale/the-importance-of-modeling-da045d46822
+2022-06-24	curso	Similaridade entre String	https://medium.com/@aquino.vale/similaridade-entre-string-70f8dc2975c6
+2023-08-21	fora	A gratidão do ingrato	https://medium.com/@aquino.vale/a-gratid%C3%A3o-do-ingrato-171b8172c4c1
+2024-04-08	fora	O rei está nu	https://medium.com/@aquino.vale/o-rei-est%C3%A1-nu-fd722e93cd2a
+2024-07-19	curso	A Revolução da Cloud e a Evolução Humana: Um Paralelo Inesperado	https://medium.com/@aquino.vale/a-revolu%C3%A7%C3%A3o-da-cloud-e-a-evolu%C3%A7%C3%A3o-humana-um-paralelo-inesperado-1bb4329a1f5e
+2024-08-26	curso	Sísifo — Como foi desenhado e arquitetado.	https://medium.com/@aquino.vale/s%C3%ADsifo-como-foi-desenhado-e-arquitetado-484fb04ea095
+2024-09-29	fora	A manipulação da democracia através da Inteligência Artificial	https://medium.com/@aquino.vale/a-manipula%C3%A7%C3%A3o-da-democracia-atrav%C3%A9s-da-intelig%C3%AAncia-artificial-8871ed0e3049
+2025-02-08	curso	Transformando dados em informação	https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d
+2025-02-08	ingles-duplicado	Transforming data into information	https://medium.com/@aquino.vale/transforming-data-into-information-a2aa090632d9
+2025-02-09	curso	Why a Data Mart?	https://medium.com/@aquino.vale/why-a-data-mart-9fc79c5e6d60
+2025-04-04	curso	A Revolução Silenciosa: Quando os Agentes de IA Começaram a Substituir os Humanos	https://medium.com/@aquino.vale/a-revolu%C3%A7%C3%A3o-silenciosa-quando-os-agentes-de-ia-come%C3%A7aram-a-substituir-os-humanos-fd6c409e56b8
+2025-04-07	liga	📜 O Pergaminho Sagrado dos Dados	https://medium.com/@aquino.vale/o-pergaminho-sagrado-dos-dados-83563788bb55
+2025-04-08	curso	A Energia da Informação: Da Caverna à Inteligência Artificial	https://medium.com/@aquino.vale/a-energia-da-informa%C3%A7%C3%A3o-da-caverna-%C3%A0-intelig%C3%AAncia-artificial-f2936de1a975
+2025-04-11	liga	Capítulo 1 — A Última Camada	https://medium.com/@aquino.vale/cap%C3%ADtulo-1-a-%C3%BAltima-camada-5a15c8c3da73
+2025-04-11	liga	Capítulo 2 — As Camadas Esquecidas	https://medium.com/@aquino.vale/cap%C3%ADtulo-2-as-camadas-esquecidas-8d3a2ff38174
+2025-04-12	liga	Capítulo 3 — O Despertar Abaixo dos Ecos	https://medium.com/@aquino.vale/cap%C3%ADtulo-3-o-despertar-abaixo-dos-ecos-edc667d8541c
+2025-07-24	curso	RAG: A Revolução da Linguagem que Conecta LLMs ao Conhecimento do Mundo Real	https://medium.com/@aquino.vale/rag-a-revolu%C3%A7%C3%A3o-da-linguagem-que-conecta-llms-ao-conhecimento-do-mundo-real-267acc92c028
+2025-07-25	curso	Capítulo 1: A Energia da Informação e o Alvorecer da Linguagem	https://medium.com/@aquino.vale/cap%C3%ADtulo-1-a-energia-da-informa%C3%A7%C3%A3o-e-o-alvorecer-da-linguagem-7da25ad2c771
+2025-07-27	fora	Tão longe de Deus, tão perto dos EUA: o Brasil e o novo mapa do poder mundial	https://medium.com/@aquino.vale/t%C3%A3o-longe-de-deus-t%C3%A3o-perto-dos-eua-o-brasil-e-o-novo-mapa-do-poder-mundial-9e4b3b804b0f
+2025-08-29	curso	Capítulo 2: As Rotas do Comércio e os Protocolos da Conexão	https://medium.com/@aquino.vale/cap%C3%ADtulo-2-as-rotas-do-com%C3%A9rcio-e-os-protocolos-da-conex%C3%A3o-5638d79707ac
+2025-09-21	curso	Capítulo 3: O Grão, o Dado e a Máquina — A Nova Cadeia Produtiva Digital	https://medium.com/@aquino.vale/cap%C3%ADtulo-3-o-gr%C3%A3o-o-dado-e-a-m%C3%A1quina-a-nova-cadeia-produtiva-digital-8bac3aab6705
+2025-10-25	curso	Capítulo 4 — A Forma do Conhecimento: Da Tábua de Argila ao Data Vault	https://medium.com/@aquino.vale/cap%C3%ADtulo-4-a-forma-do-conhecimento-da-t%C3%A1bua-de-argila-ao-data-vault-7ab29ea18c50
+2025-11-22	curso	Capítulo 05 — A Indústria da Transformação: Do Petróleo ao SQL	https://medium.com/@aquino.vale/cap%C3%ADtulo-05-a-ind%C3%BAstria-da-transforma%C3%A7%C3%A3o-do-petr%C3%B3leo-ao-sql-fce91374c7b0
+2026-01-24	curso	Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território	https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e
+2026-03-16	curso	Capítulo 07 — A Era da Previsão: Quando os Dados Aprenderam a Antecipar	https://medium.com/@aquino.vale/cap%C3%ADtulo-07-a-era-da-previs%C3%A3o-quando-os-dados-aprenderam-a-antecipar-419e235acc4f
+2026-08-01	curso	Capítulo 08 — A Era da Inteligência: Quando os Sistemas Começaram a Decidir	https://medium.com/@aquino.vale/cap%C3%ADtulo-08-a-era-da-intelig%C3%AAncia-quando-os-sistemas-come%C3%A7aram-a-decidir-2d597759678c
+2026-08-08	curso	Capítulo 09 — A Era dos Agentes: Quando a Inteligência Aprendeu a Agir	https://medium.com/@aquino.vale/cap%C3%ADtulo-09-a-era-dos-agentes-quando-a-intelig%C3%AAncia-aprendeu-a-agir-57b36771e457
+2026-12-12	curso	Capítulo 10 — A Inteligência Distribuída: Quando a Civilização Aprendeu a Pensar	https://medium.com/@aquino.vale/cap%C3%ADtulo-10-a-intelig%C3%AAncia-distribu%C3%ADda-quando-a-civiliza%C3%A7%C3%A3o-aprendeu-a-pensar-172bf7d74f24
+2026-12-14	curso	Capítulo 11 — A Célula Inteligente: Quando as Máquinas Aprenderam a Evoluir	https://medium.com/@aquino.vale/cap%C3%ADtulo-11-a-c%C3%A9lula-inteligente-quando-as-m%C3%A1quinas-aprenderam-a-evoluir-7c64a1560619
