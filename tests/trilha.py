@@ -351,6 +351,7 @@ def etapa_banco(e):
 
     if e == 2:
         mudanca_no_mongo()
+    pergunta_do_aluno(e)
 
 
 def mudanca_no_mongo():
@@ -371,6 +372,117 @@ def mudanca_no_mongo():
     else:
         lembrete("o experimento de Change Stream ainda não foi feito: o pedido 1 continua com o valor "
                  "original (seção Change Streams: os dois terminais)")
+
+
+
+def pergunta_do_aluno(e):
+    """A etapa so passa com um resultado que SO o aluno grava.
+
+    Cada banco pede a resposta de uma consulta que o aluno escreve e grava
+    num lugar proprio (uma colecao, uma chave, um no, uma tabela). O valor
+    certo e recalculado aqui, na hora, a partir do universo do gerador - o
+    mesmo que o seed carregou. Assim a etapa nao passa so por o banco estar
+    populado: passa quando o aluno fez a consulta e gravou a resposta certa.
+
+    De proposito, quando a resposta esta errada, NAO mostramos o valor certo:
+    isso e o gabarito, e a graca do exercicio e voce chegar nele.
+    """
+    leitor = {
+        2: _resp_mongo, 3: _resp_redis, 4: _resp_neo4j,
+        5: _resp_cassandra, 6: _resp_clickhouse,
+    }.get(e)
+    if leitor is None:
+        return
+    u, r = universo()
+    try:
+        pergunta, onde, obtido, esperado = leitor(u, r)
+    except Exception:                                   # noqa: BLE001
+        # o banco caiu no meio da leitura da resposta: as conferencias acima
+        # ja apontaram o problema; aqui so nao dizemos nada.
+        return
+    nota("A sua vez (secao «Sua vez: grave a sua resposta» do roteiro):")
+    if obtido is None:
+        falhou("%s: voce ainda nao gravou a sua resposta em %s. Escreva a consulta, "
+               "rode e grave o resultado (secao «Sua vez: grave a sua resposta»)" % (pergunta, onde))
+    elif str(obtido).strip() == str(esperado).strip():
+        passou("%s: a sua resposta (%s) confere" % (pergunta, obtido))
+    else:
+        falhou("%s: a resposta gravada em %s (%s) nao confere. Revise a sua consulta e grave de "
+               "novo (secao «Sua vez: grave a sua resposta»)" % (pergunta, onde, obtido))
+
+
+def _resp_mongo(u, r):
+    """Quantos produtos tem atributos.voltagem = 'Bivolt'? (indice esparso)"""
+    from pymongo import MongoClient
+    db = MongoClient(os.getenv("MONGO_URI"), serverSelectionTimeoutMS=8000)["liga_sudoers"]
+    doc = db.respostas.find_one({"_id": "etapa2"})
+    obtido = doc.get("valor") if doc else None
+    esperado = sum(1 for p in u.produtos if p["atributos"].get("voltagem") == "Bivolt")
+    return ("produtos com voltagem Bivolt", "respostas (_id: etapa2)", obtido, esperado)
+
+
+def _resp_redis(u, r):
+    """Quantas pessoas usaram mais de um dispositivo (device:hist com +1 item)?"""
+    import redis
+    rd = redis.Redis(host=os.getenv("REDIS_HOST", "redis"),
+                     password=os.getenv("REDIS_PASS", "sudoers"),
+                     decode_responses=True, socket_timeout=8)
+    rd.ping()
+    obtido = rd.get("resposta:etapa3")
+    hist = {p["id"]: {p["device_id"]} for p in u.pessoas}
+    for ped in u.pedidos:
+        hist[ped["id_pessoa"]].add(ped["auditoria"]["device_id"])
+    esperado = sum(1 for devs in hist.values() if len(devs) > 1)
+    return ("pessoas que usaram mais de um dispositivo", "resposta:etapa3", obtido, esperado)
+
+
+def _resp_neo4j(u, r):
+    """Quantas pessoas estao ligadas a um dispositivo compartilhado (anel)?"""
+    from neo4j import GraphDatabase
+    drv = GraphDatabase.driver(os.getenv("NEO4J_URI", "bolt://neo4j:7687"),
+                               auth=(os.getenv("NEO4J_USER", "neo4j"),
+                                     os.getenv("NEO4J_PASS", "sudoers123")))
+    with drv.session() as s:
+        reg = s.run("MATCH (r:Resposta {etapa: 4}) RETURN r.valor AS v").single()
+    drv.close()
+    obtido = reg["v"] if reg else None
+    dev_pes = {}
+    for ped in u.pedidos:
+        dev_pes.setdefault(ped["auditoria"]["device_id"], set()).add(ped["id_pessoa"])
+    pessoas = set()
+    for pes in dev_pes.values():
+        if len(pes) > 1:
+            pessoas |= pes
+    esperado = len(pessoas)
+    return ("pessoas ligadas a um dispositivo compartilhado", "no (:Resposta {etapa: 4})", obtido, esperado)
+
+
+def _resp_cassandra(u, r):
+    """Quantos pedidos a pessoa 1 fez? (consulta pela partition key)"""
+    from cassandra.cluster import Cluster
+    cs = Cluster([os.getenv("CASSANDRA_HOST", "cassandra")], connect_timeout=25).connect("liga_sudoers")
+    try:
+        linha = cs.execute("SELECT valor FROM respostas WHERE etapa = 5").one()
+        obtido = linha.valor if linha else None
+    except Exception:                                   # noqa: BLE001
+        obtido = None          # a tabela respostas ainda nao existe
+    esperado = sum(1 for p in u.pedidos if p["id_pessoa"] == 1)
+    return ("pedidos da pessoa 1", "tabela respostas (etapa = 5)", obtido, esperado)
+
+
+def _resp_clickhouse(u, r):
+    """Quantos pedidos sao da UF 'SP'? (agregacao colunar)"""
+    import clickhouse_connect
+    ch = clickhouse_connect.get_client(host=os.getenv("CLICKHOUSE_HOST", "clickhouse"),
+                                       username=os.getenv("CLICKHOUSE_USER", "sudoers"),
+                                       password=os.getenv("CLICKHOUSE_PASS", "sudoers"))
+    try:
+        linhas = ch.query("SELECT valor FROM liga_sudoers.respostas FINAL WHERE etapa = 6").result_rows
+        obtido = linhas[0][0] if linhas else None
+    except Exception:                                   # noqa: BLE001
+        obtido = None          # a tabela respostas ainda nao existe
+    esperado = sum(1 for p in u.pedidos if p["auditoria"]["uf"] == "SP")
+    return ("pedidos da UF SP", "tabela respostas (etapa = 6)", obtido, esperado)
 
 
 def etapa7():

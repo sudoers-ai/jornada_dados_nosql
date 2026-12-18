@@ -38,11 +38,11 @@ make conferir e=4    # uma etapa, item por item, de 0 a 8 (fiz certo?)
 |---|---|---|---|
 | 0 | README | `e=0` | `✅ Etapa 0 conferida` |
 | 1 | gerador | `e=1` | `✅ Etapa 1 conferida` |
-| 2 | mongodb | `e=2` | `✅ Etapa 2 conferida`, com o Change Stream em ✅ |
-| 3 | redis | `e=3` | `✅ Etapa 3 conferida` |
-| 4 | neo4j | `e=4` | `✅ Etapa 4 conferida`, com `ANEIS detectados por Cypher: 6` |
-| 5 | cassandra | `e=5` | `✅ Etapa 5 conferida` |
-| 6 | clickhouse | `e=6` | `✅ Etapa 6 conferida` |
+| 2 | mongodb | `e=2` | `✅ Etapa 2 conferida`, com o Change Stream e a sua resposta em ✅ |
+| 3 | redis | `e=3` | `✅ Etapa 3 conferida`, com a sua resposta em ✅ |
+| 4 | neo4j | `e=4` | `✅ Etapa 4 conferida`, com `ANEIS ...: 6` e a sua resposta em ✅ |
+| 5 | cassandra | `e=5` | `✅ Etapa 5 conferida`, com a sua resposta em ✅ |
+| 6 | clickhouse | `e=6` | `✅ Etapa 6 conferida`, com a sua resposta em ✅ |
 | 7 | integracao (opcional) | `e=7` | `✅ Etapa 7 conferida` (só a Ponte 0) |
 | 8 | viz | `e=8` | `✅ Etapa 8 conferida` |
 
@@ -53,6 +53,12 @@ O que eles olham é o **rastro** de cada etapa: o banco no ar, o dado gravado,
 o painel respondendo. O que só você consegue provar continua nas evidências
 abaixo: o `explain` com `IXSCAN`, o erro do `ALLOW FILTERING`, o grafo
 desenhado na tela.
+
+Nas etapas 2 a 6, uma parte do rastro é **sua**: cada uma pede a resposta de
+uma consulta que você escreve e grava num lugar próprio (seção **Sua vez** do
+roteiro de cada banco). Sem ela, a etapa reprova — o `make tudo` sozinho não
+basta. O `make conferir` recalcula o valor certo na hora e, quando você erra,
+não mostra o número: ele é o gabarito.
 
 ---
 

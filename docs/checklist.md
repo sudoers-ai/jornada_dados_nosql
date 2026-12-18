@@ -40,6 +40,7 @@
 * [ ] Vi `IXSCAN` no `explain` do índice esparso
 * [ ] O insert inválido foi **rejeitado** pelo `$jsonSchema` (código 121)
 * [ ] Abri um Change Stream e vi o evento aparecer
+* [ ] Respondi a pergunta da seção **Sua vez** e gravei o resultado na coleção `respostas`
 * [ ] `make conferir e=2`: **Etapa 2 conferida**, sem ⚠️
 
 ### 4) Redis — chave-valor
@@ -52,6 +53,7 @@
 * [ ] Rodei um `GEOSEARCH` e recebi pedidos próximos
 * [ ] `XLEN stream:fraude` bate com o total de fraudes
 * [ ] Entendi por que **nunca** rodar `KEYS *`
+* [ ] Respondi a pergunta da seção **Sua vez** e gravei em `resposta:etapa3`
 * [ ] `make conferir e=3`: **Etapa 3 conferida**
 
 ### 5) Neo4j — grafo
@@ -64,6 +66,7 @@
 * [ ] Rodei o `shortestPath` e li a rota salto a salto
 * [ ] **Desenhei o anel na tela** do Browser
 * [ ] Entendi por que `Dispositivo` é nó e não coluna
+* [ ] Respondi a pergunta da seção **Sua vez** e gravei no nó `(:Resposta {etapa: 4})`
 * [ ] `make conferir e=4`: **Etapa 4 conferida** (com `ANEIS detectados por Cypher: 6`)
 
 ### 6) Cassandra — wide-column
@@ -76,6 +79,7 @@
 * [ ] Comparei os tempos no `TRACING` (com e sem partition key)
 * [ ] `INSERT` na tabela de `counter` foi recusado
 * [ ] Entendi o que é **hot partition** e para que serve o `hora_bucket`
+* [ ] Respondi a pergunta da seção **Sua vez** e gravei na tabela `respostas`
 * [ ] `make conferir e=5`: **Etapa 5 conferida**
 
 ### 7) ClickHouse — colunar
@@ -87,6 +91,7 @@
 * [ ] Comparei `LowCardinality` x `String` no tamanho em disco
 * [ ] Confirmei que a `MATERIALIZED VIEW` bate com a tabela fato
 * [ ] Sei explicar a diferença entre Cassandra e ClickHouse
+* [ ] Respondi a pergunta da seção **Sua vez** e gravei na tabela `respostas`
 * [ ] `make conferir e=6`: **Etapa 6 conferida**
 
 ### 8) Validação geral

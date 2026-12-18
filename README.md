@@ -472,11 +472,11 @@ O que cada conferência olha:
 |---|---|---|
 | `make conferir e=0` | este README | Docker, a caixa de ferramentas, o gerador e os bancos que estão no ar |
 | `make conferir e=1` | [gerador](./gerador/README.md) | o universo da sua semente e os arquivos gerados em `saida/` |
-| `make conferir e=2` | [mongodb](./mongodb/README.md) | MongoDB no ar, populado e igual ao gerador; replica set; o experimento de Change Stream |
-| `make conferir e=3` | [redis](./redis/README.md) | Redis no ar, populado e igual ao gerador |
-| `make conferir e=4` | [neo4j](./neo4j/README.md) | Neo4j no ar, populado, e os 6 anéis de fraude achados por Cypher |
-| `make conferir e=5` | [cassandra](./cassandra/README.md) | Cassandra no ar, populado, e as duas tabelas de evento com a mesma contagem |
-| `make conferir e=6` | [clickhouse](./clickhouse/README.md) | ClickHouse no ar, populado, e a *materialized view* batendo com a fato |
+| `make conferir e=2` | [mongodb](./mongodb/README.md) | MongoDB no ar, populado e igual ao gerador; replica set; o Change Stream; **a sua resposta** (seção Sua vez) |
+| `make conferir e=3` | [redis](./redis/README.md) | Redis no ar, populado e igual ao gerador; **a sua resposta** (seção Sua vez) |
+| `make conferir e=4` | [neo4j](./neo4j/README.md) | Neo4j no ar, populado, os 6 anéis achados por Cypher; **a sua resposta** (seção Sua vez) |
+| `make conferir e=5` | [cassandra](./cassandra/README.md) | Cassandra no ar, populado, as duas tabelas de evento com a mesma contagem; **a sua resposta** (seção Sua vez) |
+| `make conferir e=6` | [clickhouse](./clickhouse/README.md) | ClickHouse no ar, populado, a *materialized view* batendo com a fato; **a sua resposta** (seção Sua vez) |
 | `make conferir e=7` | [integracao](./integracao/README.md) | **opcional**: os bancos ligados à rede do `jornada_dados` (Ponte 0) |
 | `make conferir e=8` | [viz](./viz/README.md) | o painel no ar e executando sem exceção; o Metabase e o driver do ClickHouse |
 
