@@ -1,0 +1,29 @@
+# Modelo do workflow publico de cada curso.
+# Copie para .github/workflows/provas.yml no curso. Roda nos servidores
+# gratuitos do GitHub (repositorio publico).
+#
+# Contrato que o Makefile do curso implementa:
+#   testar-sem-solucao  = as etapas reprovam sem nada feito + os chamados
+#                         reprovam sem s= + testar-docs (a sentinela).
+#   testar-com-solucao SOLUCOES=<pasta> = com a pasta de solucoes privada,
+#                         as solucoes aprovam e as erradas reprovam.
+#                         (usado SO pelo repositorio privado de provas)
+# Nenhum dos dois imprime solucao, gabarito ou saida de consulta: so o nome
+# do item e aprovado/reprovado.
+name: provas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  provas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: instalar
+        run: make instalar
+      - name: testar sem solucao
+        run: make testar-sem-solucao

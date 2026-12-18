@@ -19,9 +19,21 @@
 
 services:
 
+  # ------------------------------------------------------------- MOMENTO (dados)
+  # Imagem SO de dados: entrega o momento congelado da Liga (universo v1) num
+  # volume nomeado e encerra. Os seeds leem /momento; a conferencia bate os
+  # numeros contra o MOMENTO.json. Imutavel, sem porta, sem rede.
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
+    container_name: sudoers_momento
+    profiles: ["ferramentas", "tudo"]
+    command: ["true"]
+    volumes:
+      - momento:/momento
+
   # ---------------------------------------------------------------- DOCUMENTO
   mongodb:
-    image: mongo:7
+    image: docker.io/mongo:7
     container_name: sudoers_mongo
     profiles: ["documento", "tudo"]
     environment:
@@ -50,7 +62,7 @@ services:
 
   # Sobe, inicia o replica set e morre. Aparece como "Exited (0)" - e o esperado.
   mongo-rs-init:
-    image: mongo:7
+    image: docker.io/mongo:7
     container_name: sudoers_mongo_rs_init
     profiles: ["documento", "tudo"]
     depends_on:
@@ -75,7 +87,7 @@ services:
     networks: [nosql_net]
 
   mongo-express:
-    image: mongo-express:1.0.2
+    image: docker.io/mongo-express:1.0.2
     container_name: sudoers_mongo_ui
     profiles: ["documento", "tudo"]
     environment:
@@ -92,7 +104,7 @@ services:
 
   # -------------------------------------------------------------- CHAVE-VALOR
   redis:
-    image: redis:7-alpine
+    image: docker.io/redis:7-alpine
     container_name: sudoers_redis
     profiles: ["chavevalor", "tudo"]
     # appendonly: durabilidade. Redis nao e "so cache" quando voce quer.
@@ -114,7 +126,7 @@ services:
   # profiles: ["replica"] -> ela NAO sobe no make tudo nem nas etapas 0 a 8;
   # so com --profile replica (make replica). Um container a mais, ~15 MB.
   redis_replica:
-    image: redis:7-alpine
+    image: docker.io/redis:7-alpine
     container_name: sudoers_redis_replica
     profiles: ["replica"]
     # replicaof: vira REPLICA do servico 'redis'. masterauth: a senha do
@@ -135,7 +147,7 @@ services:
 
   # -------------------------------------------------------------------- GRAFO
   neo4j:
-    image: neo4j:5-community
+    image: docker.io/neo4j:5-community
     container_name: sudoers_neo4j
     profiles: ["grafo", "tudo"]
     environment:
@@ -163,7 +175,7 @@ services:
 
   # --------------------------------------------------------------- WIDE-COLUMN
   cassandra:
-    image: cassandra:5.0
+    image: docker.io/cassandra:5.0
     container_name: sudoers_cassandra
     profiles: ["widecolumn", "tudo"]
     environment:
@@ -187,7 +199,7 @@ services:
 
   # ------------------------------------------------------------------ COLUNAR
   clickhouse:
-    image: clickhouse/clickhouse-server:24.8
+    image: docker.io/clickhouse/clickhouse-server:24.8
     container_name: sudoers_clickhouse
     profiles: ["colunar", "viz", "bi", "tudo"]
     environment:
@@ -214,11 +226,23 @@ services:
   # -------------------------------------------------------------- FERRAMENTAS
   # Container com TODOS os drivers. Voce nao instala nada na sua maquina.
   seeder:
-    build: ./ferramentas
-    image: liga_sudoers/seeder:1.0
+    # ate a familia 2027.1 publicar ghcr.io/sudoers-ai/liga-nosql (liga-jupyter
+    # + os 5 drivers NoSQL + dataviz), esta imagem e construida localmente a
+    # partir de ferramentas/liga-nosql/ (excecao declarada em
+    # ferramentas/familia_excecoes.txt). Ver ferramentas/liga-nosql/Dockerfile.
+    build: ./ferramentas/liga-nosql
     container_name: sudoers_seeder
     profiles: ["ferramentas"]
+    # roda com o SEU usuario: o que o seeder escrever em pastas montadas fica seu
+    user: "${UID:-1000}:${GID:-1000}"
+    depends_on:
+      liga-dados:
+        condition: service_completed_successfully
     environment:
+      MOMENTO: ${MOMENTO:-v1-padrao-2026-09}
+      LIGA_MOMENTO_DIR: /momento
+      # HOME gravavel: no runner do GitHub o usuario tem UID 1001
+      HOME: /tmp
       SEMENTE: ${SEMENTE:-42}
       N_PESSOAS: ${N_PESSOAS:-500}
       N_PRODUTOS: ${N_PRODUTOS:-200}
@@ -235,19 +259,23 @@ services:
       CLICKHOUSE_PASS: ${SUDOERS_PASS:-sudoers}
     volumes:
       - ./:/app
+      - momento:/momento:ro
     working_dir: /app
     networks: [nosql_net]
 
   # ------------------------------------------------------------------- DATAVIZ
   streamlit:
-    build: ./ferramentas
-    image: liga_sudoers/seeder:1.0
+    build: ./ferramentas/liga-nosql
     container_name: sudoers_viz
     profiles: ["viz", "tudo"]
+    depends_on:
+      liga-dados:
+        condition: service_completed_successfully
     command: ["streamlit", "run", "/app/viz/painel.py",
               "--server.port=8501", "--server.address=0.0.0.0",
               "--browser.gatherUsageStats=false"]
     environment:
+      HOME: /tmp
       MONGO_URI: mongodb://${SUDOERS_USER:-sudoers}:${SUDOERS_PASS:-sudoers}@mongodb:27017/?authSource=admin&directConnection=true
       REDIS_HOST: redis
       REDIS_PASS: ${SUDOERS_PASS:-sudoers}
@@ -262,10 +290,11 @@ services:
       - "127.0.0.1:${PORTA_STREAMLIT:-8501}:8501"
     volumes:
       - ./:/app
+      - momento:/momento:ro
     networks: [nosql_net]
 
   metabase:
-    image: metabase/metabase:v0.50.21
+    image: docker.io/metabase/metabase:v0.52.6
     container_name: sudoers_metabase
     profiles: ["bi", "tudo"]
     environment:
@@ -289,6 +318,7 @@ services:
     networks: [nosql_net]
 
 volumes:
+  momento:
   mongo_data:
   mongo_config:
   redis_data:

@@ -28,7 +28,7 @@ existe()     { [ -n "$1" ] && [ -f "cenarios/$1/chamado.md" ]; }
 titulo()     { sed -n 's/^# //p' "cenarios/$1/chamado.md" | head -1; }
 agora()      { date +%Y-%m-%dT%H:%M:%S; }
 md() {   # markdown simples, legivel no terminal
-  sed -E -e "s/^#+ (.*)/${NB}\1${NF}/" -e "s/\*\*([^*]+)\*\*/${NB}\1${NF}/g" \
+  sed -E -e '/^[[:space:]]*<!--.*-->[[:space:]]*$/d' -e "s/^#+ (.*)/${NB}\1${NF}/" -e "s/\*\*([^*]+)\*\*/${NB}\1${NF}/g" \
          -e 's/^>/│/' -e 's/^/  /' "$1" | tr -d "$CRASE"
 }
 desconhecido() {

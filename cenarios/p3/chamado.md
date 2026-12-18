@@ -1,6 +1,6 @@
 # Quem comprou isto também comprou o quê?
 
-**De:** Renata, do time de Produto
+**De:** Bruno, de Produto
 
 > O bloco "Quem comprou isto também comprou", na página do produto, está estranho. No
 > produto do chamado, ele recomenda o próprio produto, e a ordem não bate com o que os

@@ -17,11 +17,34 @@ SHELL := /bin/bash
 DC    := docker compose
 DCL   := docker compose -f docker-compose.yml -f docker-compose.lake.yml
 
+# --- pecas comuns da familia 2027.1 (imagens + momento) -------------------
+# Alvos vindos de liga.mk: instalar, atualizar, restaurar-momento,
+# conferir-momento, liga-momento-instalado. Este curso nao tem um banco
+# unico: o momento (universo v1) chega na imagem liga-dados, e entregue num
+# volume e lido pelo seeder, que popula os 5 bancos NoSQL. Por isso o "banco"
+# do liga.mk aponta para o servico de dados e o momento e lido/conferido pelo
+# seeder (tests/conferir_momento.py).
+LIGA_SERVICO_BANCO := liga-dados
+LIGA_VOLUME_BANCO  := momento
+LIGA_CMD_MOMENTO   := $(DC) run --rm -T seeder python tests/conferir_momento.py --nome
+LIGA_CMD_CONFERIR  := $(DC) run --rm -T seeder python tests/conferir_momento.py
+include liga.mk
+
+# os containers que gravam em pasta montada rodam com o SEU usuario
+export UID := $(shell id -u)
+export GID := $(shell id -g)
+
+# os 5 bancos (sem metabase/streamlit). O seeder e o liga-dados nao sobem
+# aqui: o "make seed" roda o seeder com "docker compose run", que ja sobe o
+# liga-dados antes (depends_on) para entregar o momento no volume.
+PROFILES_BANCOS := --profile documento --profile chavevalor --profile grafo --profile widecolumn --profile colunar
+
 # Cria o .env na primeira vez. O compose ja tem valores padrao para tudo,
 # entao isto e conveniencia (para voce editar), nao obrigacao.
 $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 
-.PHONY: ajuda tudo derruba limpar status conferir logs ferramentas cenario dica cenarios testar-cenarios \
+.PHONY: guarda-apagar ajuda subir tudo derruba limpar status conferir logs ferramentas cenario dica cenarios testar-cenarios \
+        testar-docs testar-sem-solucao testar-com-solucao \
         documento chavevalor grafo widecolumn colunar viz bi bi-driver replica \
         verificar consertar diagnostico aula \
         seed-mongo seed-redis seed-neo4j seed-cassandra seed-clickhouse seed \
@@ -32,7 +55,7 @@ ajuda:  ## mostra esta ajuda
 	@echo ""
 	@echo "  Liga Sudoers - o lado NoSQL"
 	@echo "  ---------------------------------------------------------------"
-	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
+	@grep -hE '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 	  | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-18s\033[0m %s\n", $$1, $$2}'
 	@echo ""
 	@echo "  Etapas do make conferir: 0 ambiente, 1 gerador, 2 mongodb, 3 redis, 4 neo4j,"
@@ -83,7 +106,8 @@ bi-driver:   ## baixa o driver ClickHouse do Metabase (nao vem na imagem)
 	  fi; \
 	fi
 
-ferramentas: ## constroi a imagem com os drivers
+ferramentas: ## constroi a caixa de ferramentas (liga-nosql) e baixa os dados do momento
+	$(DC) pull liga-dados
 	$(DC) build seeder
 
 aula:        ## prepara UMA aula: sobe, popula e mostra o roteiro (make aula a=grafo)
@@ -92,7 +116,15 @@ aula:        ## prepara UMA aula: sobe, popula e mostra o roteiro (make aula a=g
 verificar:   ## confere Docker, portas e recursos ANTES de subir
 	@bash scripts/verificar.sh
 
-tudo: verificar ferramentas bi-driver ## sobe TUDO e popula os 5 bancos
+subir: verificar ferramentas ## liga os 5 bancos e popula com os dados da Liga
+	$(DC) $(PROFILES_BANCOS) up -d
+	@bash scripts/esperar.sh
+	@$(MAKE) --no-print-directory seed
+	@echo ""
+	@echo "  Pronto. Comece em gerador/README.md; make status mostra onde voce parou."
+	@echo ""
+
+tudo: verificar ferramentas bi-driver ## sobe TUDO (inclui dataviz e BI) e popula os 5 bancos
 	$(DC) --profile tudo up -d
 	@echo "aguardando os bancos ficarem saudaveis..."
 	@bash scripts/esperar.sh
@@ -180,3 +212,32 @@ cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
 	@bash scripts/testar_cenarios.sh $(s)
+
+# -------------------------------------------------------- provas (publico/privado)
+testar-docs: ## (prova) sentinela da familia de imagens (checar_familia.py)
+	@python3 checar_familia.py
+	@$(MAKE) --no-print-directory conferir-videos
+
+# Guarda: a prova publica apaga e refaz o seu trabalho (chamados/ e .cenarios/, e refaz a carga (seed) dos bancos) para testar do zero.
+# So roda no CI (CI=true) ou com SIM=1; sem isso explica e sai sem apagar nada.
+guarda-apagar:
+	@if [ "$${CI:-}" = "true" ] || [ "$(SIM)" = "1" ]; then exit 0; fi; \
+	  echo "Esta prova apaga e refaz chamados/ e .cenarios/, e refaz a carga (seed) dos bancos."; \
+	  echo "Nada foi apagado. Rode só numa cópia de teste, com SIM=1 (make testar-sem-solucao SIM=1)."; \
+	  exit 1
+
+testar-sem-solucao: guarda-apagar ## (prova publica) sobe, popula, os chamados reprovam sem solucao + sentinela
+	@$(MAKE) --no-print-directory testar-docs
+	$(DC) $(PROFILES_BANCOS) up -d
+	@bash scripts/esperar.sh
+	@$(MAKE) --no-print-directory seed
+	@bash scripts/testar_cenarios.sh
+
+testar-com-solucao: ## (prova privada) aplica as solucoes: aprovam; as erradas reprovam (SOLUCOES=<pasta>)
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
+	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
+	@$(MAKE) --no-print-directory testar-docs
+	$(DC) $(PROFILES_BANCOS) up -d
+	@bash scripts/esperar.sh
+	@$(MAKE) --no-print-directory seed
+	@bash scripts/testar_cenarios.sh "$(SOLUCOES)"

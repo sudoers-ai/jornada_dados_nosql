@@ -6,7 +6,6 @@ V="\033[92m"; A="\033[93m"; R="\033[91m"; C="\033[90m"; N="\033[1m"; F="\033[0m"
 # servicos do docker-compose.yml (o nome usado em `make logs s=NOME`)
 BANCOS="mongodb redis neo4j cassandra clickhouse"
 EXTRAS="streamlit metabase"
-IMAGEM="liga_sudoers/seeder:1.0"
 REDE_LAKE="${REDE_LAKE:-jornada_dados_app_network}"   # a rede do outro repositorio (integracao/)
 
 container() {
@@ -89,10 +88,14 @@ docker_ok() {
 }
 
 imagem_ok() {
-  docker image inspect "$IMAGEM" >/dev/null 2>&1 && return 0
+  local proj
+  proj=$(docker compose config 2>/dev/null | sed -n 's/^name: *//p' | head -1)
+  proj=${proj:-$(basename "$PWD")}
+  docker image inspect "${proj}-seeder" >/dev/null 2>&1 && return 0
+  docker image inspect "${proj}_seeder" >/dev/null 2>&1 && return 0
   echo
-  echo -e "  ${R}❌${F} A caixa de ferramentas ainda não foi construída. Rode ${N}make ferramentas${F} (uma vez só)"
-  echo -e "     ${C}É a imagem com os drivers dos cinco bancos; o make tudo e o make aula também a constroem.${F}"
+  echo -e "  ${R}❌${F} A caixa de ferramentas ainda não foi baixada. Rode ${N}make instalar${F} (uma vez só)"
+  echo -e "     ${C}É a imagem com os drivers dos cinco bancos; o make subir e o make tudo também a baixam.${F}"
   echo
   return 1
 }

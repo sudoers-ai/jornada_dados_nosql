@@ -1,6 +1,6 @@
 # A busca de produtos ficou lenta
 
-**De:** Fábio, do time do site
+**De:** Bruno, de Produto
 
 > Ontem o pessoal de banco fez uma faxina e apagou os índices que pareciam repetidos.
 > Desde então a busca de produtos do site ficou lenta: em produção, com 2 milhões de

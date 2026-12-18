@@ -1,0 +1,38 @@
+# familia-2027.1.lock
+# Trava do ciclo 2027.1: cada imagem da familia com a sua tag e o seu digest.
+# Formato: "<referencia>  <digest>" (duas colunas, separadas por espacos). Uma
+# imagem por linha; linhas comecando com # sao comentario.
+#
+# NOSSAS (ghcr.io/sudoers-ai/...): o digest e vazio aqui e e preenchido pelo
+# workflow de publicacao depois de publicar (.github/gravar-lock.py). Uma tag
+# publicada nunca e sobrescrita.
+#
+# TERCEIROS: digest lido do registro (so leitura), uma versao por servico.
+# A sentinela confere que o curso usa exatamente estes digests.
+
+ghcr.io/sudoers-ai/liga-python:2027.1
+ghcr.io/sudoers-ai/liga-base:2027.1
+ghcr.io/sudoers-ai/liga-jupyter:2027.1
+ghcr.io/sudoers-ai/liga-spark:2027.1
+ghcr.io/sudoers-ai/liga-ia:2027.1
+ghcr.io/sudoers-ai/liga-airflow:2027.1
+ghcr.io/sudoers-ai/liga-linux:2027.1
+ghcr.io/sudoers-ai/liga-ollama:2027.1
+
+# terceiros
+docker.io/pgvector/pgvector:pg16  sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30
+docker.io/pgsty/minio:RELEASE.2026-08-04T00-00-00Z  sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372
+docker.io/apache/kafka:3.9.0  sha256:fbc7d7c428e3755cf36518d4976596002477e4c052d1f80b5b9eafd06d0fff2f
+docker.io/debezium/connect:2.7.3.Final  sha256:997b67feff614549acd20d54bfed398fc73b339881c649d42821c1e55ec9972b
+docker.io/prom/prometheus:v3.1.0  sha256:6559acbd5d770b15bb3c954629ce190ac3cbbdb2b7f1c30f0385c4e05104e218
+docker.io/grafana/grafana:11.4.0  sha256:d8ea37798ccc41061a62ab080f2676dda6bf7815558499f901bdb0f533a456fb
+docker.io/metabase/metabase:v0.52.6  sha256:5405ecff5712e3fdf44e0a8b4803f1f2a3531069cd90c53947b4640ad17acb3a
+docker.io/nginx:1.27-alpine  sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+docker.io/prom/statsd-exporter:v0.26.1  sha256:065c4d566c4ca1f0dacdc4247c2446a2c5514d7c222972445c60d1c08482b005
+docker.io/mongo:7  sha256:2e7d41a1f44c2298ee549ab9be485f1e09fc80864b39d55b2a738d7bd8651208
+docker.io/mongo-express:1.0.2  sha256:1b23d7976f0210dbec74045c209e52fbb26d29b2e873d6c6fa3d3f0ae32c2a64
+docker.io/redis:7-alpine  sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+docker.io/neo4j:5-community  sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+docker.io/cassandra:5.0  sha256:2f273c245a9252da83fae68a926036c4ed7988c69a847c7b6e73e8f802eada31
+docker.io/clickhouse/clickhouse-server:24.8  sha256:1ffa82edee000a42c09313bd9f1293d94c570aee74babc1b3ca9983a35fa597b
+docker.io/ollama/ollama:0.5.4  sha256:18bfb1d605604fd53dcad20d0556df4c781e560ebebcd923454d627c994a0e37

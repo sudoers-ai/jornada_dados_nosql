@@ -1,0 +1,7 @@
+# Servicos com build local declarado (a sentinela os aceita).
+# Ate a familia 2027.1 publicar a imagem liga-nosql (liga-jupyter + os drivers
+# dos 5 bancos NoSQL + Streamlit/Plotly), o seeder e o painel sao construidos
+# de ferramentas/liga-nosql/. Quando a familia publicar liga-nosql, troque o
+# build por image: ghcr.io/sudoers-ai/liga-nosql:${FAMILIA} e apague estas linhas.
+seeder
+streamlit

@@ -1,0 +1,18 @@
+# Imagens de terceiros aceitas pela familia 2027.1 (um repo por linha, sem tag).
+# Quando existir familia-2027.1.lock, ele manda e esta lista e ignorada.
+# A sentinela so aceita estes repos com uma tag fixa (nunca latest).
+pgvector/pgvector
+pgsty/minio
+minio/minio
+apache/kafka
+quay.io/debezium/connect
+prom/prometheus
+grafana/grafana
+metabase/metabase
+nginx
+prom/statsd-exporter
+mongo
+redis
+neo4j
+cassandra
+clickhouse/clickhouse-server

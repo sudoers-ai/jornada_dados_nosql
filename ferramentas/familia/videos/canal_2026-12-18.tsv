@@ -1,0 +1,601 @@
+ydpVUy1QqaM	A Guerra dos Dados começou — Episódio 00: A Jornada Sudoers	videos
+t1CZ05n-Zn0	NoSQL na Prática | Aula 01 – Por que o NoSQL surgiu: limites do banco relacional	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+pRGYzLE3xOw	NoSQL na Prática | Aula 05 – Panorama NoSQL: Redis, Cassandra, Mongo, Elastic, Neo4j, Influx e HBase	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+j-7PMgVh13k	NoSQL na Prática | Aula 04 – Os 4 tipos de bancos NoSQL: documento, colunar, chave-valor e grafo	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+TB8kvDoKSdE	NoSQL na Prática | Aula 03 – O que é NoSQL: características e quando cada modelo faz sentido	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+xrigkTX3XoU	NoSQL na Prática | Aula 09 – Conflitos de leitura e escrita: anomalias e isolamento	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+tyFp53i6Fzw	NoSQL na Prática | Aula 12 – CAP na prática: AP, CP, CA e o PACELC	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+m4eZTzHpdzQ	NoSQL na Prática | Aula 16 – CRUD no MongoDB: insert, find, update, delete e o campo _id	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+_l7NWDOyD5c	NoSQL na Prática | Aula 06 – As regras de Codd e as propriedades ACID	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+W9MIxhzRQSM	NoSQL na Prática | Aula 10 – MongoDB e a abordagem otimista de concorrência	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+Oq7yUnUoK3Y	NoSQL na Prática | Aula 07 – ACID em sistemas distribuídos: isolamento, atomicidade e durabilidade	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+KN8dAH8Me08	NoSQL na Prática | Aula 13 – BASE: o modelo do Cassandra para consistência eventual	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+6-USXehk-xk	NoSQL na Prática | Aula 11 – Teorema CAP: consistência, disponibilidade e tolerância a partições	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+39YQ-Wkyuo4	NoSQL na Prática | Aula 14 – MongoDB x JSON em banco relacional e casos de uso	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+0W9cr8ClNmU	NoSQL na Prática | Aula 15 – MongoDB: JSON, BSON e tipos de dados em bancos de documentos	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+1pZtTBtv4Q4	NoSQL na Prática | Aula 23 – Banco chave-valor: o que é, por que é rápido e para que serve	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+p6kktjFBe48	NoSQL na Prática | Aula 25 – Chave-valor na prática: Redis, DynamoDB, CAP e consistência eventual	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+mzPUaVFdDYs	NoSQL na Prática | Aula 21 – MongoDB: replica set, failover, read concern e réplica x backup	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+mLJ9kMQdZBM	NoSQL na Prática | Aula 24 – Redis em memória: chave, referência e valor em swap (simulação)	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+m80jeWNx6Ms	NoSQL na Prática | Aula 17 – Índices no MongoDB: single, composto, multikey, texto e TTL e o explain	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+kvRi_g3vvfg	NoSQL na Prática | Aula 22 – Sharding no MongoDB: mongos router, config servers, shards e shard key	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+jRneTpNoCb0	NoSQL na Prática | Aula 18 – Replicação e sharding: como escalar leitura e escrita (base do MongoDB)	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+VnRh3x--TZM	NoSQL na Prática | Aula 26 – Chave-valor x relacional, casos de uso e estratégias de cache (TTL)	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+UcCsbtNRsLs	NoSQL na Prática | Aula 28 – Bancos colunares: leitura, compressão e casos de uso	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+ITvrj2GUUS8	NoSQL na Prática | Aula 27 – Banco colunar na prática: linha x coluna em blocos de memória	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+g1Mou63EnYA	NoSQL na Prática | Aula 36 – Trade-offs da modelagem NoSQL: duplicação, governança e versão	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+Hr9iT3RNyLk	NoSQL na Prática | Aula 32 – Grafos x relacional: o dilema da conectividade e casos de uso	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+0LSuSk-l8JY	NoSQL na Prática | Aula 29 – HBase em produção: o caso das brocas da Petrobras (Oracle vs NoSQL)	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+zNRsd2SRyKU	NoSQL na Prática | Aula 31 – Banco de grafos: armazenamento em nós e arestas e a linguagem Cypher	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+lpe2hfytu-4	NoSQL na Prática | Aula 37 – Quando usar e quando evitar NoSQL	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+hZ-YpN28Crs	NoSQL na Prática | Aula 34 – Embedding x referencing em bancos de documentos (MongoDB)	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+eBFInhqqXIM	NoSQL na Prática | Aula 30 – Origem dos grafos: Euler, pontes de Königsberg e nós e arestas	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+c5KaAPBTRoA	NoSQL na Prática | Aula 33 – Mentalidade de modelagem no NoSQL: query-driven design	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+KWl22jJN-5M	NoSQL na Prática | Aula 38 – Relacional e NoSQL juntos: sessão, documentos, colunar e grafos	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+7LnzW4-PKNA	NoSQL na Prática | Aula 35 – Boas práticas de modelagem de coleções no MongoDB	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+mdytptSKyII	Liga Sudoers · Jornada — a apresentação completa	videos
+ocJKaszdTgA	Capítulo 08 — A Era da Inteligência: Quando os Sistemas Começaram a Decidir	playlist:A História do Bit | videos
+jgKQvyZ1Lco	Capítulo 07 — A Era da Previsão: Quando os Dados Aprenderam a Antecipar	playlist:A História do Bit | videos
+TUQ-UUhfkaQ	DBRE com PostgreSQL | Aula 04 – Desafios do DBRE: vários bancos, IaC, CI/CD e teste de backup	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+1NKde0WwIb8	DBRE com PostgreSQL | Aula 02 – Banco ou aplicação: quem leva a culpa e o papel do DBRE	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+xsfj8Ih5hxo	DBRE com PostgreSQL | Aula 05 – MTTD e MTTR: o caso do transaction ID wraparound	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+oD7z6PWY4Hg	DBRE com PostgreSQL | Aula 01 – O que faz um DBRE: evolução do DBA, automação e diagnóstico	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+zUYhogSSo9M	DBRE com PostgreSQL | Aula 07 – Blocos limpos e sujos, blocos de 4 KB e read-ahead	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+ymJpCcFhUKI	DBRE com PostgreSQL | Aula 09 – Troca de contexto: por que muitas conexões derrubam o PostgreSQL	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+obDp3KJgKvg	DBRE com PostgreSQL | Aula 14 – OOM Killer: caso real de banco que morria	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+nP6ylmgAZSY	DBRE com PostgreSQL | Aula 12 – Swappiness e swap em servidor de banco dedicado	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+fSEBE86KADQ	DBRE com PostgreSQL | Aula 08 – Processos x threads: MySQL x PostgreSQL	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+XvyXWeNqWJY	DBRE com PostgreSQL | Aula 13 – Huge Pages e o TLB	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+XG-pjlDZ468	DBRE com PostgreSQL | Aula 06 – Hierarquia de memória e o papel do kernel	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+VX1jQGBBee0	DBRE com PostgreSQL | Aula 10 – Memória virtual, swap e page fault	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+UJb3nFhQ34s	DBRE com PostgreSQL | Aula 03 – Confiabilidade, monitoramento e observabilidade	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+P70copCOPFQ	DBRE com PostgreSQL | Aula 15 – HD, SSD e NVMe: IOPS e escolha de disco para banco de dados	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+umBf9bjdCJs	DBRE com PostgreSQL | Aula 22 – Tamanho de bloco do banco: OLTP x analítico e impacto na performance	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+t2dxHMyiiL8	DBRE com PostgreSQL | Aula 16 – Read-ahead, NVMe e desgaste do SSD	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+qovHVFaTbT8	DBRE com PostgreSQL | Aula 21 – Caso real: tuning de Linux e 18 milhões de transações por dia	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+lddXcbE1zPs	DBRE com PostgreSQL | Aula 23 – Durabilidade, WAL e streaming: ler o log para fazer CDC	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+fsIcTXfH8CI	DBRE com PostgreSQL | Aula 20 – LVM a quente e snapshots	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+aBJkBz5hxUI	DBRE com PostgreSQL | Aula 17 – Dirty pages e algoritmo de elevador para disco	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+VvEnX9NGGvA	DBRE com PostgreSQL | Aula 18 – Partições, file systems e inodes: o caso Cassandra	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+SF9HAYY5hLE	DBRE com PostgreSQL | Aula 24 – Bloat em índices, VACUUM e autovacuum: manutenção no PostgreSQL	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+AFsDXzVvMzM	DBRE com PostgreSQL | Aula 19 – RAID 0, 1, 5 e 10 para bancos de dados	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+7GVTNMD6Vk8	DBRE com PostgreSQL | Aula 25 – Isolamento e lock na prática: achando a transação travada	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+xquybL1RtCc	DBRE com PostgreSQL | Aula 33 – Métricas de banco: latência, QPS, CPU, memória, conexões e cache	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+WlzrI0-Kv38	DBRE com PostgreSQL | Aula 29 – EXPLAIN na prática: do Seq Scan ao índice	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+TWfvG4-kQvg	DBRE com PostgreSQL | Aula 34 – Estatísticas do PostgreSQL: uso de índices, cache e pg_stat_database	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+Pf3tWHhqqBM	DBRE com PostgreSQL | Aula 31 – Índices têm custo: impacto na escrita, ordem crescente e quem cria	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+NB-Ta5_ryH0	DBRE com PostgreSQL | Aula 32 – Sinais vitais do banco: saúde, performance, capacidade e segurança	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+6j0YqUpngEA	DBRE com PostgreSQL | Aula 36 – Arquitetura de observabilidade e 3 pilares: logs, métricas e traces	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+vVrb0l3zqU8	DBRE com PostgreSQL | Aula 27 – Lost update: por que o saldo some no modelo otimista	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+_sRusdTE9Eo	DBRE com PostgreSQL | Aula 28 – Índices: B-tree, BRIN, GIN, parcial, composto e por função	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+HTYj2ZpK438	DBRE com PostgreSQL | Aula 35 – Alertas e dashboards: informativo, advertência, crítico e fadiga	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+BGEDnnxpUS0	DBRE com PostgreSQL | Aula 26 – Lock e deadlock ao vivo: como acontecem e como resolver	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+wvbYRaL7_10	DBRE com PostgreSQL | Aula 51 – Réplica fora do ar e réplica síncrona: o que acontece com o primário	playlist:Curso PostgreSQL Replicação | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+tRf2_bHggu8	DBRE com PostgreSQL | Aula 39 – Data Observability: métricas, linhagem e ferramentas	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+nl3nCJ2iUKg	DBRE com PostgreSQL | Aula 48 – Log shipping x streaming: latência, RPO, failover e failback	playlist:Curso PostgreSQL Replicação | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+lCC64iXoq74	DBRE com PostgreSQL | Aula 38 – Zabbix x New Relic x Datadog x Prometheus: comparação e integração	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+fySnGuh1IAc	DBRE com PostgreSQL | Aula 44 – PITR na prática: XID, WAL arquivado e ponto de parada	playlist:Curso PostgreSQL Backup/Restore | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+dyolaeOgOP8	DBRE com PostgreSQL | Aula 40 – Observabilidade na prática: acessos anormais de madrugada no JBoss	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+XwDYcuta8DQ	DBRE com PostgreSQL | Aula 49 – Criando uma réplica com pg_basebackup: provando que é só leitura	playlist:Curso PostgreSQL Replicação | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+QLINiGzj5cY	DBRE com PostgreSQL | Aula 47 – Replicação por dentro: WAL, backup full, incrementais e split-brain	playlist:Curso PostgreSQL Replicação | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+Cbjol63F6EQ	DBRE com PostgreSQL | Aula 37 – Ferramentas de observabilidade: ELK, Zabbix, New Relic e Datadog	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+AwkQCTZyyXU	DBRE com PostgreSQL | Aula 52 – Alta disponibilidade: janela de inconsistência, DNS e failover	playlist:Curso PostgreSQL Replicação | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+rVtx3upHjWY	DBRE com PostgreSQL | Aula 61 – Tabelas particionadas por lista: o custo dos índices	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+nAXIxMJbE8U	DBRE com PostgreSQL | Aula 60 – Particionamento: tablespace e partição por hash, lista e intervalo	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+gOi6fsEUoFU	DBRE com PostgreSQL | Aula 55 – Pool de conexões e pgpool: trocar o banco sem derrubar a aplicação	playlist:Curso PostgreSQL Replicação | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+c7_klZschnw	DBRE com PostgreSQL | Aula 53 – Failover manual: promover a réplica, timeline e que ficou para trás	playlist:Curso PostgreSQL Replicação | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+bd6j0-8U9nE	DBRE com PostgreSQL | Aula 65 – O futuro do DBRE: tendências, livros e certificações	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+Ym4PphgMjCE	DBRE com PostgreSQL | Aula 54 – Split brain: dois masters ao mesmo tempo e por que usar testemunha	playlist:Curso PostgreSQL Replicação | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+Cda9bu9hlSM	DBRE com PostgreSQL | Aula 63 – Banco na nuvem e FinOps: latência e custo	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+BvWvrZrSaNQ	DBRE com PostgreSQL | Aula 64 – Banco de dados e CI/CD: versionar a estrutura	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+6QLbhnJ7U70	DBRE com PostgreSQL | Aula 59 – Como escalar um banco: scale up, scale out, partição e réplica	playlist:Curso PostgreSQL Administração | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+2nMMmqMHS04	DBRE com PostgreSQL | Aula 62 – Multi-tenancy em banco de dados: banco, schema ou partição	playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+UDI1iL6KMgQ	Aula 19 - Pipeline de Machine Learning para Classificação (Titanic)	playlist:Curso do Data Science até o Machine Learning | playlist:Machine Learning — do zero ao pipeline | TalkSudoers | videos
+wfpKvMMDjvQ	Aula 18 - Threshold	playlist:Curso do Data Science até o Machine Learning | playlist:Machine Learning — do zero ao pipeline | TalkSudoers | videos
+yz82wIKvYn4	Aula 17 - Modelos para Classificação	playlist:Curso do Data Science até o Machine Learning | playlist:Machine Learning — do zero ao pipeline | TalkSudoers | videos
+5AKkCUHwn64	Aula 16 - Validação Cruzada	playlist:Curso do Data Science até o Machine Learning | playlist:Machine Learning — do zero ao pipeline | TalkSudoers | videos
+HVCHbuFFGH8	Aula 15 - Codificação	playlist:Curso do Data Science até o Machine Learning | playlist:Machine Learning — do zero ao pipeline | TalkSudoers | videos
+pQHh4jxFTbs	Aula 14 - Escalonamento e Normalização	playlist:Curso do Data Science até o Machine Learning | playlist:Machine Learning — do zero ao pipeline | TalkSudoers | videos
+vG9AvjKCO5w	Aula 13 - Feature Engineering	playlist:Curso do Data Science até o Machine Learning | playlist:Machine Learning — do zero ao pipeline | TalkSudoers | videos
+xj4fYhWtxAk	Aula 12 - Imputação	playlist:Curso do Data Science até o Machine Learning | playlist:Machine Learning — do zero ao pipeline | TalkSudoers | videos
+h1tiPPxNIj4	Aula 11 - Introdução ao pipeline de Machine Learning	playlist:Curso do Data Science até o Machine Learning | playlist:Machine Learning — do zero ao pipeline | TalkSudoers | videos
+60SCiVw-p8s	Aula 10 - Um exemplo de como usar  Machine Learning	playlist:Curso do Data Science até o Machine Learning | playlist:Machine Learning — do zero ao pipeline | TalkSudoers | videos
+7H4eg46n2qo	Aula 09 - O que é um pipeline de Machine Learning	playlist:Curso do Data Science até o Machine Learning | videos
+fnhTXwmEBhM	Aula 08 - Sistemas de recomendação	playlist:Curso do Data Science até o Machine Learning | videos
+wXS2qouc3_s	Aula 07 - Paradigmas de Aprendizado	playlist:Curso do Data Science até o Machine Learning | videos
+_OwnSEzR_6M	Aula 05 - Modelos baseados em regras	playlist:Curso do Data Science até o Machine Learning | videos
+jPF8I0gDteY	Aula 04 - O que são modelos ensemble?	playlist:Curso do Data Science até o Machine Learning | videos
+gs-KBy03NlI	Aula 03 - Instance-Model vs Model-Based	playlist:Curso do Data Science até o Machine Learning | videos
+OqajKJcZ8II	Aula 02 - Libs para Machine Learning	playlist:Curso do Data Science até o Machine Learning | videos
+xDhakhbbuks	Aula 01 - Tipos de IA	playlist:Curso do Data Science até o Machine Learning | videos
+8L0hqH0yGOw	Aula 15 - Conclusão do módulo	playlist:Curso do Data Science até o Machine Learning | videos
+_0CxkzVyFBM	Aula 13 - Validação Cruzada	playlist:Curso do Data Science até o Machine Learning | videos
+P6CL2bVlg98	Aula 12 - Interpretabilidade Hands-on	playlist:Curso do Data Science até o Machine Learning | videos
+lQ6IwXyVeA4	Aula 11 - Interpretabilidade	playlist:Curso do Data Science até o Machine Learning | videos
+xO8PKn6Qidk	Aula 10 - Regularização (L1/L2)	playlist:Curso do Data Science até o Machine Learning | videos
+phKYA4R_j88	Aula 09 - O que é Undefitting?	playlist:Curso do Data Science até o Machine Learning | videos
+Pixx1TFsshg	Aula 08 - O que é Overfitting?	playlist:Curso do Data Science até o Machine Learning | videos
+Wc5XE9vNK2o	Aula 07 - Viês e Variância	playlist:Curso do Data Science até o Machine Learning | videos
+kQ7GWtphJyY	Aula 06 - Modelagem não supervisionada	playlist:Curso do Data Science até o Machine Learning | videos
+Td-1KXaLD88	Aula 05 - Curva ROC	playlist:Curso do Data Science até o Machine Learning | videos
+nLCIvI3KPtw	Aula 04 - Avaliação de Modelos	playlist:Curso do Data Science até o Machine Learning | videos
+3Ssae0I67YA	Aula 03 - Matrix de Confusão para Classificaçãoconfusao	playlist:Curso do Data Science até o Machine Learning | videos
+iOxAR-nNzsw	Aula 02 - Modelagem Supervisionada - Classificação	playlist:Curso do Data Science até o Machine Learning | videos
+eKaOJot51bM	Aula 01 - Modelagem Supervisionada - Regressão	playlist:Curso do Data Science até o Machine Learning | videos
+gNVmpx-tSvg	Aula 14 - Fazendo EDA Avançado no Tintanic (Classificação)	playlist:Curso do Data Science até o Machine Learning | videos
+j9yq2QYYdpA	Aula 11 - Fazendo EDA Kaggle (parte 2) - Regressão (opcional)	playlist:Curso do Data Science até o Machine Learning | videos
+e3quRZ7mLQ8	Aula 10 - Fazendo EDA Kaggle (parte 1) - Regressão (opcional)	playlist:Curso do Data Science até o Machine Learning | videos
+YSgRP76UBq8	Aula 09 - Fazendo EDA no Tintanic (Classificação)	playlist:Curso do Data Science até o Machine Learning | videos
+lMcTlxLwEkA	Aula 08 - Fluxo de Trabalho em Ciência de Dados	playlist:Curso do Data Science até o Machine Learning | videos
+FJBTYt93YR4	Aula 07 - O que são Outliers?	playlist:Curso do Data Science até o Machine Learning | videos
+gAdAnDHBcaA	Aula 06 - Correlação: Relação entre variáveis	playlist:Curso do Data Science até o Machine Learning | videos
+RhfRHeSh-7Q	Aula 01 - Por que Estatística é essencial na Ciência de Dados	playlist:Curso do Data Science até o Machine Learning | videos
+OQwU-hSo3kw	Aula 05 - Medidas de dispersão	playlist:Curso do Data Science até o Machine Learning | videos
+j1DBGjyPVZ4	Aula 04 - Amostragem e população	playlist:Curso do Data Science até o Machine Learning | videos
+TOvULYGOGes	Aula 03 - A importância de saber usar os tipos de dados	playlist:Curso do Data Science até o Machine Learning | videos
+vr0Ku2Bzgqg	Aula 02 - Tipos de Dados	playlist:Curso do Data Science até o Machine Learning | videos
+BsXxfegCdBA	Aula 13 - Estudo de Casos	playlist:Curso do Data Science até o Machine Learning | videos
+kmfpmDpcOuY	Aula 12 - Viés e Responsabilidade do Data Science	playlist:Curso do Data Science até o Machine Learning | videos
+V9pl4i03O5w	Aula 11 - Ética de um Data Science	playlist:Curso do Data Science até o Machine Learning | videos
+TaaVzt0zuqM	Aula 10 - Fluxo de Trabalho do Data Science	playlist:Curso do Data Science até o Machine Learning | videos
+WaRAl1ix00U	Aula 09 - Papel da Equipe de Dados	playlist:Curso do Data Science até o Machine Learning | videos
+blE14BGlMhk	Aula 08 - Ciclo de Vida do Data Science	playlist:Curso do Data Science até o Machine Learning | videos
+lYmb30gK3DU	Aula 07 - Metodologia CRISP-DM	playlist:Curso do Data Science até o Machine Learning | videos
+xxafVAQxHro	Aula 06 - Analise de Dados	playlist:Curso do Data Science até o Machine Learning | videos
+rOvdepjSvvg	Aula 05 - Um pouco de história	playlist:Curso do Data Science até o Machine Learning | videos
+P5ma0mzMVgU	Aula 04 - Diferença entre Data Science e Machine Learning	playlist:Curso do Data Science até o Machine Learning | videos
+hjhMhx9cqEM	Aula 03 - Diferenças entre BI e Data Science	playlist:Curso do Data Science até o Machine Learning | videos
+f8xyo7QKkwE	Aula 02 - Papel do Data Science	playlist:Curso do Data Science até o Machine Learning | videos
+OXYIyYiO1Dw	Aula 01 - O que é Data Science	playlist:Curso do Data Science até o Machine Learning | videos
+IIWcsmJIFgw	Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território	playlist:A História do Bit | videos
+LEXKfVSdZ2c	Capítulo 05 — A Indústria da Transformação: Do Petróleo ao SQL	playlist:A História do Bit | videos
+N4nfVag-UWY	Capítulo 04 — A Forma do Conhecimento: Da Tábua de Argila ao Data Vault	playlist:A História do Bit | videos
+G5k9r8bG_yQ	Capítulo 03: O Grão, o Dado e a Máquina — A Nova Cadeia Produtiva Digital	playlist:A História do Bit | videos
+GS_rhAobD1E	Capítulo 02 - As Rotas do Comércio e os Protocolos da Conexão	playlist:A História do Bit | videos
+mLJqlp5fVeM	Capítulo 01 — A Energia da Informação e o Alvorecer da Linguagem	playlist:A História do Bit | videos
+VRCMEM_8PVQ	O Despertar do Bit - Capítulo 01	playlist:O Despertar do Bit | videos
+12IF4meoeu8	Aula 05 - Tendências	playlist:Curso do Transacional ao Big Data | videos
+NbyxUyfEU-w	Aula 04 - Data Mesh	playlist:Curso do Transacional ao Big Data | videos
+p-1COTAHoS4	Aula 03 - Ferramentas e metodologia para governança	playlist:Curso do Transacional ao Big Data | videos
+SaSXiymcBUE	Aula 02 - Governança de Dados	playlist:Curso do Transacional ao Big Data | videos
+FdxxQfWHMeQ	Aula 01 - Qualidade em Dados	playlist:Curso do Transacional ao Big Data | videos
+yTZyATYkNj8	Aula 21 - DataOps	playlist:Curso do Transacional ao Big Data | videos
+teOaGidr4a8	Aula 20 - Introdução ao Airflow	playlist:Curso do Transacional ao Big Data | videos
+8FlTcSvS_gU	Aula 19 - Entendendo DBT	playlist:Curso do Transacional ao Big Data | videos
+PHh2s2NsfoQ	Aula 18 -  Ferramentas para Realtime	playlist:Curso do Transacional ao Big Data | videos
+fypYvwFgwNQ	Aula 17 -  Data Lake vs  DW vs Lake House	playlist:Curso do Transacional ao Big Data | videos
+PjfHY-EWuZs	Aula 16 - Airflow	playlist:Curso do Transacional ao Big Data | videos
+EK2eNzZT6lk	Aula 15 - Fundamento Dados	playlist:Curso do Transacional ao Big Data | videos
+EOar4HHU7wM	Aula 14 - DBT	playlist:Curso do Transacional ao Big Data | videos
+gnHJrsGMIQc	Aula 13 - Streaming	playlist:Curso do Transacional ao Big Data | videos
+uqm6x2mjJuA	Aula 12 - Formatos de Arquivos (Hudi, Delta, Iceberg)	playlist:Curso do Transacional ao Big Data | videos
+oZlhQDpP2o0	Aula 11 - Delta parquet	playlist:Curso do Transacional ao Big Data | videos
+BQwbPlHTvFk	Aula 10 - DeltaLake	playlist:Curso do Transacional ao Big Data | videos
+ErSE1YH3oOk	Aula 09 -  Simulando Delta	playlist:Curso do Transacional ao Big Data | videos
+U2IR65IFoRo	Aula 08 -  Zonas  e Camada Medalhão	playlist:Curso do Transacional ao Big Data | videos
+MPjxIrXJB6E	Aula 07 -  Zonas	playlist:Curso do Transacional ao Big Data | videos
+vztJ0ni4oY8	Aula 06 -  Zona Raw	playlist:Curso do Transacional ao Big Data | videos
+Zf_tqpZoC0w	Aula 05 - Ingestão Processamento	playlist:Curso do Transacional ao Big Data | videos
+zKQw_96fhd8	Aula 04 -  SQL	playlist:Curso do Transacional ao Big Data | videos
+3qxYuwKE2FQ	Aula 03 -  Iniciando New game	playlist:Curso do Transacional ao Big Data | videos
+FGNX5V7Ug-8	Aula 02 -  Git New Game	playlist:Curso do Transacional ao Big Data | videos
+eMlWeO_bOyI	Aula 01 -  Mapa Engenharia de Dados 02   Olhando para o presente	playlist:Curso do Transacional ao Big Data | videos
+abdkaZMI46U	Aula 10-  Dashboard	playlist:Curso do Transacional ao Big Data | videos
+gELwHl7hJEM	Aula 09 -  OLTP vs OLAP	playlist:Curso do Transacional ao Big Data | videos
+2sKr_Ok6o-M	Aula 08 - HOP	playlist:Curso do Transacional ao Big Data | videos
+YvG3cfjZTPo	Aula 07 -  Dw Externo	playlist:Curso do Transacional ao Big Data | videos
+VWcZICFUXks	Aula 06 -  Dw Local	playlist:Curso do Transacional ao Big Data | videos
+xNRn1fO6GHY	Aula 05 -  Dimensional	playlist:Curso do Transacional ao Big Data | videos
+0jdFniqu-pE	Aula 04 -  Limitação Transacional	playlist:Curso do Transacional ao Big Data | videos
+e5jm15ui1T0	Aula 02 - Transacional	playlist:Curso do Transacional ao Big Data | videos
+GXz5BNzqZlQ	Aula 11 - O dia a dia do engenheiro de dados	playlist:Curso do Transacional ao Big Data | videos
+jYb3bO_-6sA	Aula 10 - Uso da Cloud	playlist:Curso do Transacional ao Big Data | videos
+Bkkk_ykCvTA	Aula 09 -  Perfil Engenheiro de Dados	playlist:Curso do Transacional ao Big Data | videos
+ACSPII_4x1k	Aula 08 - O  Papel Engenheiro de Dados	playlist:Curso do Transacional ao Big Data | videos
+4GNSD_ycyh8	Aula 07 - Evolução do Engenheiro de Dados	playlist:Curso do Transacional ao Big Data | videos
+JjW6LEd0ExM	Aula 03 -  Rodando Docker	playlist:Curso do Transacional ao Big Data | videos
+wpVAiUiqTFQ	Aula 02  - Usando o repositório Git	playlist:Curso do Transacional ao Big Data | videos
+ynrL9EMXX5A	Aula 01 - do Transacional ao Big Data - Introdução	playlist:Curso do Transacional ao Big Data | videos
+xuJ1Izuq81Y	O que dá pra fazer com OpenClaw no dia a dia? Um uso real	videos
+CUXjOlbPkvY	Curso de SQL Básico - Preparando o Ambiente o curso	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+fPJu9pHw4P8	Texto para SQL usando Inteligência Artificial (LLM)	videos
+pW93kToeiUE	Data Modeling 10 - Fazendo Dashboards Analíticos	playlist:Curso Data Modeling - Jornada Engenheiro de Dados | videos
+BgMohyMNDxo	Data Modeling 09 - Brincando com as ferramentas de BI	playlist:Curso Data Modeling - Jornada Engenheiro de Dados | videos
+QoO1Q0JsrBs	Data Modeling 08 - Movendo Dados com ETL	playlist:Curso Data Modeling - Jornada Engenheiro de Dados | videos
+DHinno_tFmc	Data Modeling 07 - O Poder do ETL e do SQL para manipular os dados.	playlist:Curso Data Modeling - Jornada Engenheiro de Dados | videos
+7iB8tvWbVpw	Data Modeling 06 - Construindo meu Data Warehouse (DW)	playlist:Curso Data Modeling - Jornada Engenheiro de Dados | videos
+DZi_7rLBguk	Data Modeling 05 - Avançando para uma modelagem dimensional	playlist:Curso Data Modeling - Jornada Engenheiro de Dados | videos
+ZLtfLNKB3l4	Data Modeling 04 - Dashboards Operacionais	playlist:Curso Data Modeling - Jornada Engenheiro de Dados | videos
+5o1Dxz91rKY	Data Modeling 03 - Entendendo o transacional e suas limitações na modelagem analítica	playlist:Curso Data Modeling - Jornada Engenheiro de Dados | playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+_fgJFmmQVaU	Data Modeling 02 - DER e ambiente transacional	playlist:Curso Data Modeling - Jornada Engenheiro de Dados | videos
+5kRAXMmogT4	Mapa Engenharia de Dados 01 - Roadmap de aprendizado	playlist:Curso Data Modeling - Jornada Engenheiro de Dados | playlist:Curso do Transacional ao Big Data | videos
+LJdHouHPpVM	Mapa Engenharia de Dados 02 - Olhando para o presente	videos
+Kc-mmy8eMcA	Data Modeling 01 - Introdução ao ambiente	playlist:Curso Data Modeling - Jornada Engenheiro de Dados | videos
+FThS6l5Q270	Estudo de Caso e História de Projetos Reais	playlist:Curso do Transacional ao Big Data | playlist:Jornada Engenheiro de Dados | videos
+z9XmbYXEZR8	Mitos e verdades no mundo dos dados	playlist:Curso Big Data para Engenheiro de Dados | playlist:Curso do Transacional ao Big Data | playlist:Jornada Engenheiro de Dados | videos
+SbPvboEf5lE	Jornada Engenheiro de Dados 06 - A importância da Durabilidade	playlist:Curso do Transacional ao Big Data | playlist:Jornada Engenheiro de Dados | videos
+RJDlf1eJiKk	Durabilidade mão na massa	playlist:Curso do Transacional ao Big Data | videos
+3GlHqI0LP9w	Jornada Engenheiro de Dados 05 - A importância da ACID	playlist:Curso do Transacional ao Big Data | playlist:Jornada Engenheiro de Dados | videos
+9YFCfzlEEHc	Python (1.29) - Introdução, manipulação e visualização de Dados no Pandas - Parte 4	playlist:Curso Python para Engenheiro de Dados | videos
+2H38IZA3jd8	Python (1.28) - Introdução, manipulação e visualização de Dados no Pandas - Parte 3	playlist:Curso Python para Engenheiro de Dados | videos
+K6NO40vcl_k	Python (1.27) - Introdução, manipulação e visualização de Dados no Pandas - Parte 2	playlist:Curso Python para Engenheiro de Dados | videos
+DMOymoucCLc	Python (1.26) - Introdução, manipulação e visualização de dados no Pandas	playlist:Curso Python para Engenheiro de Dados | videos
+dd0xaaw7bW0	Python (1.25) - Módulos e Pacotes	playlist:Curso Python para Engenheiro de Dados | videos
+oDRxmSYw0Zo	Python (1.24) - Exceções	playlist:Curso Python para Engenheiro de Dados | videos
+gC1aINXOHoo	Python (1.23) - Manipulação de Arquivos	playlist:Curso Python para Engenheiro de Dados | videos
+ef5vDFjsFkI	Python (1.22) - Laços e repetições	playlist:Curso Python para Engenheiro de Dados | videos
+1tKtRBDBU04	Python (1.21) - Instruções e condicionais	playlist:Curso Python para Engenheiro de Dados | videos
+xvpxZWWON4w	Python (1.20) - Classes e Objetos	playlist:Curso Python para Engenheiro de Dados | videos
+aEy_AahvQD0	Python (1.19) - Manipulação de Strings	playlist:Curso Python para Engenheiro de Dados | videos
+mtrfnjeBCoU	Python (1.18) - Manipulação de Strings	playlist:Curso Python para Engenheiro de Dados | videos
+ep43Y_KtHiY	Python (1.17) Funções - parte 3	playlist:Curso Python para Engenheiro de Dados | videos
+o_pZgKb33O4	Python (1.16) - Funções parte 2	playlist:Curso Python para Engenheiro de Dados | videos
+n_qDriajd1M	Python (1.15) - Funções	playlist:Curso Python para Engenheiro de Dados | videos
+O2inXBvcvrQ	Python (1,14) - Listas, tuplas, sets e dicionários	playlist:Curso Python para Engenheiro de Dados | videos
+IXY5UTl9W5s	Python (1.09) - IDE Jupyter	playlist:Curso Python para Engenheiro de Dados | videos
+LVdG3_aZvIk	Python (1.13) - Operadores	playlist:Curso Python para Engenheiro de Dados | videos
+AXJEvDkK6EY	Python (1.12) - Tipos de dados	playlist:Curso Python para Engenheiro de Dados | videos
+ejx9GIEYm7Y	Python (1.11) - Comandos e funções importantes (parte 2)	playlist:Curso Python para Engenheiro de Dados | videos
+M9a9kLTjtw4	Python (1.10) - Comandos e funções importantes	playlist:Curso Python para Engenheiro de Dados | videos
+eJo3sgCv7aY	Linux (4.44) - Analisando processos e recursos	playlist:Curso Linux para Engenheiro de Dados | videos
+xa_hb4Mew6A	Linux (4.41) - Fazendo SWAP	playlist:Curso Linux para Engenheiro de Dados | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+euVDg-o0pjQ	Linux (4.39) - Fazendo LVM em servidores Linux	playlist:Curso Linux para Engenheiro de Dados | videos
+uYtk-Xs164A	Linux (4.37) - Criando filesystem no terminal	playlist:Curso Linux para Engenheiro de Dados | videos
+74bIdiCAgiU	Linux (4.35) - Criando partições no Linux	playlist:Curso Linux para Engenheiro de Dados | videos
+6_cvY6R9YHA	Linux (4.31) - Usando o SSH no Terminal	playlist:Curso Linux para Engenheiro de Dados | videos
+u2w2TZBu9YY	Linux (3.28) - Um pouco de redes no terminal	playlist:Curso Linux para Engenheiro de Dados | videos
+t_HiDC4IDT8	Linux (3.22) - Brincando com o Gerenciador de Pacotes	playlist:Curso Linux para Engenheiro de Dados | videos
+QCXl7D6_G30	Linux (3.18) - Um pouco mais sobre diretórios e permissões	playlist:Curso Linux para Engenheiro de Dados | videos
+-wbqOLnwEiE	Linux (3.25) - Usando o terminal como um Hacker	playlist:Curso Linux para Engenheiro de Dados | videos
+NQ6qoKZ_JA4	Linux (2.16) - Saída Padrão e de Erro	playlist:Curso Linux para Engenheiro de Dados | videos
+TbcabQmCXY8	Linux (2.13) - Usando o VIM	playlist:Curso Linux para Engenheiro de Dados | videos
+LZ24qnjmzFE	Linux (2.11) - Mostrando comandos básicos	playlist:Curso Linux para Engenheiro de Dados | videos
+wplGVwqM7QY	Linux (1.05) - Instalando Linux no VIrtual Box	playlist:Curso Linux para Engenheiro de Dados | videos
+r6GgKKp7pfs	Linux (1.04) - Instalando o Linux na Nuvem	playlist:Curso Linux para Engenheiro de Dados | videos
+dazW1_hesoU	Linux (2.14) - Comandos para o dia a dia	playlist:Curso Linux para Engenheiro de Dados | videos
+zNR_ozpKyjs	Linux (4.32)  - Tunelamento	playlist:Curso Linux para Engenheiro de Dados | videos
+3pznlvdPDis	Databricks Ingestion - MLOps	videos
+RlaFzdT26eE	Import e Export - MLFlow	videos
+0_pCw54WT90	Apresentação Prêmio Referência em Dados 2022 - Desafios de montar um DataWarehouse 2.0	videos
+K60J-nMP028	Lançamento Jornada Engenheiro de Dados	videos
+mqGvqTOYmkI	Curso Data Lake para engenheiro de Dados	videos
+fgjyUlirDUs	Curso PostgreSQL Replicação e Repmgr	videos
+M7qrpfIg-3c	Curso PostreSQL Backup	videos
+E-IWizc4sDM	Curso PostgreSQL Administração Básico	videos
+OzZkJnbjMe8	Curso SQL Básico completo para engenheiro de dados.	videos
+bSazDsEtwS4	Curso de PostgreSQL Replicação 22 - Simulando Failover	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | videos
+InkMxVbeuAs	Curso de PostgreSQL Replicação 21 - Daemon Repmgrd	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+Q7_njbOzam4	Curso de PostgreSQL Replicação 20 - Configurações Repmgr	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | videos
+Yo_BKYsYhJQ	Curso de PostgreSQL Replicação 19 - Usando o Switchover	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+4vOelusDkr4	Curso de PostgreSQL Replicação 18 - Promover uma réplica	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | videos
+3wE1ZEtHbFw	Curso de PostgreSQL Replicação 17 - Preparando RepMgr Slave	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | videos
+80mwqXD4cNI	Curso de PostgreSQL Replicação 16 - Preparando RepMgr Master	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | videos
+rh3PVR5-x90	Curso de PostgreSQL Replicação 15 - Preparação pg hba conf	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | videos
+K3m1lYPohbw	Curso de PostgreSQL Replicação 14 - Preparação Postgresql	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | videos
+yz6REEcK9qk	Curso de PostgreSQL Replicação 13 -  Instalação RepMgr	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | videos
+O0IeswOF5Jg	Curso de PostgreSQL Replicação 12 - Fazendo o Failback	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | videos
+d0LBfmaY3Jo	Curso de PostgreSQL Replicação 11 - Usando o pg rewind	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+kMZB_4-ZfrM	Curso de PostgreSQL Replicação 10 - Preparando o postgresql conf	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | videos
+k0vlmfpno-w	Curso de PostgreSQL Replicação 09 - Disparando o gatilho	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | videos
+AZEWcfLz0j8	Curso de PostgreSQL Replicação 08 - pg ctlcluster promote	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | videos
+1jf5DgiL9A8	Curso de PostgreSQL Replicação 07 -  Catálogo pg stat replication	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+0fg6fyX8BNs	Curso de PostgreSQL Replicação 06 - Réplica Síncrona	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+fxmtiXOv-Sg	Curso de PostgreSQL Replicação 05 -  Log Shipping e Streaming Replication	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+fohlg-LVLas	Curso de PostgreSQL Replicação 04 - Replicação Streaming Replication	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | videos
+aUxHMOcQihc	Curso de PostgreSQL Replicação 03 - Replicação Log Shipping	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | videos
+bj20ET7izEQ	Curso de PostgreSQL Replicação 02 - Preparando Slave	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | videos
+JnyguFPPQM0	Curso de PostgreSQL Replicação 01 - Preparando Master	playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | videos
+-hg7wsva1Js	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 21	playlist:Curso Big Data para Engenheiro de Dados | videos
+k-0Wo7eEgAM	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 20	playlist:Curso Big Data para Engenheiro de Dados | videos
+hlUKj-TuXHU	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 19	playlist:Curso Big Data para Engenheiro de Dados | videos
+Re_U2asitWQ	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 18	playlist:Curso Big Data para Engenheiro de Dados | videos
+GXsWT92G8fg	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 17	playlist:Curso Big Data para Engenheiro de Dados | videos
+ClgYPXFYdck	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 16	playlist:Curso Big Data para Engenheiro de Dados | videos
+SGNX5FsPbzI	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 15	playlist:Curso Big Data para Engenheiro de Dados | videos
+LMWDILV1AM4	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 14	playlist:Curso Big Data para Engenheiro de Dados | videos
+07H5Cj1tGjE	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 13	playlist:Curso Big Data para Engenheiro de Dados | videos
+rnVV1tMTI1Y	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 12	playlist:Curso Big Data para Engenheiro de Dados | videos
+we4r5EWq2x8	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 11	playlist:Curso Big Data para Engenheiro de Dados | videos
+tIWMNeka2c8	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 10	playlist:Curso Big Data para Engenheiro de Dados | videos
+yNyDOEs46qg	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 09	playlist:Curso Big Data para Engenheiro de Dados | videos
+IKtiJAjcOqk	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 08	playlist:Curso Big Data para Engenheiro de Dados | videos
+im74pLxVO0c	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 07 (parte2)	playlist:Curso Big Data para Engenheiro de Dados | videos
+UQCQS6sOs-E	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 07	playlist:Curso Big Data para Engenheiro de Dados | videos
+zNiCK-MfhqY	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 06	playlist:Curso Big Data para Engenheiro de Dados | videos
+9ai31n5SIZc	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 05	playlist:Curso Big Data para Engenheiro de Dados | videos
+xr13G7xZiO4	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 04	playlist:Curso Big Data para Engenheiro de Dados | videos
+Ebq_B-5XDts	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 03	playlist:Curso Big Data para Engenheiro de Dados | videos
+cvO_C7H42SQ	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 02	playlist:Curso Big Data para Engenheiro de Dados | videos
+UhSOvKt2BrA	Curso Montando Data Lake para Engenheiro de Dados (Big Data) - Aula 01	playlist:Curso Big Data para Engenheiro de Dados | videos
+F51mxg222ZA	Cloudera QuickStart	playlist:Curso Big Data para Engenheiro de Dados | videos
+logVMBYziL0	Locks em banco de dados relacionais	playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+OjiA93o94a8	Mente e Tecnologia - Bate Papo	playlist:Engenheiro de Dados Bate Papo | videos
+NFVhP04wlUU	Jornada Engenheiro de Dados 04 - Tipos Estruturados de Dados	playlist:Jornada Engenheiro de Dados | videos
+x1MEa5urVZ8	Jornada Engenheiro de Dados 03 - Tipagem de Dados	playlist:Jornada Engenheiro de Dados | videos
+bhr1B32v0YI	Curso de PostgreSQL Backup/Restore 21 - Comandos Administrativos	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+zT3wEUIz9uQ	Curso de PostgreSQL Backup/Restore 20 - Restauração PITR	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+hGBex5pCHAw	Curso de PostgreSQL Backup/Restore 19 - Restauração Completa	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+VgJZkfZ7H8A	Curso de PostgreSQL Backup/Restore 18 - Backup Completo	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+w-KKrt5KsHA	Curso de PostgreSQL Backup/Restore 17 - Preparando Barman	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+tD5qyyHCXq0	Jornada Engenheiro de Dados 02 - Os bits e os bytes	playlist:Jornada Engenheiro de Dados | videos
+yzFO3Kqqs3k	Curso de PostgreSQL Backup/Restore 16 - Preparando PostgreSQL	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+RycPRab8vTE	Curso de PostgreSQL Backup/Restore 15 - Troca de Chaves SSH	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+v7_97rta--0	Curso de PostgreSQL Backup/Restore 14 - Instalação Barman	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+nn4TpCPr4oY	Curso de PostgreSQL Backup/Restore 13 - Usando o pg archivecleanup	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+iGf3Qy2oAME	Curso de PostgreSQL Backup/Restore 12 - Backup PITR pelo Cron	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+aQd5_vcn18U	Do SQL ao Machine Learning: sua Jornada em Dados começa aqui | TalkSudoers	playlist:Curso Big Data para Engenheiro de Dados | playlist:Curso Data Modeling - Jornada Engenheiro de Dados | playlist:Curso Linux para Engenheiro de Dados | playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:Curso PostgreSQL Replicação | playlist:Curso Python para Engenheiro de Dados | playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | playlist:Curso do Data Science até o Machine Learning | playlist:Curso do Transacional ao Big Data | playlist:DBRE — Database Reliability Engineering com PostgreSQL | playlist:Engenheiro de Dados Bate Papo | playlist:Jornada Engenheiro de Dados | playlist:Machine Learning — do zero ao pipeline | TalkSudoers | playlist:NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase | videos
+OWI3H_FAoJg	Curso de PostgreSQL Backup/Restore 11 - Testando um Backup	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+hbyi3h6MnMA	Curso de PostgreSQL Backup/Restore 10 - Recovery Done	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+nQej5GD2u_0	Curso de Postgresql Backup/Restore 09   Restaurando o Cluster (parte 02)	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+AXk_OtuqO8E	Jornada Engenheiro de Dados 01 - Um pouco de história dos dados	playlist:Curso do Transacional ao Big Data | playlist:Jornada Engenheiro de Dados | videos
+O5knybvQKss	Curso de PostgreSQL Backup/Restore 09 - Restaurando o Cluster (parte 01)	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+qojUzObTgRc	Curso de PostgreSQL Backup/Restore 08 - Copiando o Cluster	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+hXJ6WFIgvkY	Curso de PostgreSQL Backup/Restore 07 - Preparação Backup PITR	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+tcaaAbtQ6bw	Curso de PostgreSQL Backup/Restore 06 - Backup pelo Cron	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+6r1nzXiFN7I	Curso de PostgreSQL Backup/Restore 05 -  Restauração com pg_restore	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+4bUeRGuGDVI	Curso de PostgreSQL Backup/Restore 04 - Restauração de Cluster	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+g5kaWHK_bGg	Curso de PostgreSQL Backup/Restore 03 -  Restauração de Databases	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+Om-15zGDuzA	Curso de PostgreSQL Backup/Restore 02 - Backup de Cluster	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+aCvAFbOzfLY	Curso de PostgreSQL Backup/Restore 01 - Backup de Databases	playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+X6UGBRcoQ4I	Curso de PostgreSQL Administração 22 - Kill	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+HNRBtl0ERU0	Curso de PostgreSQL Administração 21 - Parada Immediate	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+riiSGQLoVpI	Curso de PostgreSQL Administração 20 - Parada Fast	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+7FLWFepmjek	Curso de PostgreSQL Administração 19 - Parada Smart	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+mlnPRZO2Eww	Curso de PostgreSQL Administração 18 -  Reload	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+CquRN_pMhUM	Curso de PostgreSQL Administração 17 - Métodos de Autenticação	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+syc1McI2Mcc	Curso de PostgreSQL Administração 16 -  Regras e Privilégios	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+h4ItkK634Hs	Curso de PostgreSQL Administração 15 -  pg_hba.conf (parte 2)	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+D3U5xL1RHLc	Curso de PostgreSQL Administração 15 -  pg_hba.conf (parte 1)	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+V4ANqij-jns	Curso de PostgreSQL Administração 13 -  Usuários e Superusuários	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+FgxLi49E0Ow	Curso de PostgreSQL Administração 14 - Acesso externo	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+s9QfbPbSmSo	Curso de PostgreSQL Administração 12 - Carga de Dados	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+SxnGayoD3_4	Curso de PostgreSQL Administração 11 - Criando Índices	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | playlist:DBRE — Database Reliability Engineering com PostgreSQL | videos
+jn5IqIDeja8	Curso de PostgreSQL Administração 10 - Gerindo Tablespaces parte 02	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+ipQYOF3sh6g	Curso de PostgreSQL Administração 09 - Gerindo Tablespaces parte 01	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+DUwUq_qyuyQ	Curso de PostgreSQL Administração 08 -  Databases e schemas	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+poWgX1tXcsM	Curso de PostgreSQL Administração 07 - Arquivos e diretórios	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+95xmw1za0dE	Curso de PostgreSQL Administração 06 - Manipulando diversos clusters	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+ObrNI8RSHwA	Curso de PostgreSQL Administração 05 - Criando um novo cluster	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+GvIyRyupEy4	Curso de PostgreSQL Administração 04 - Databases postgres, template0 e template1	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+WhmZmI-ixs4	Curso de PostgreSQL Administração 03 - Instalação PostgreSQL no CentOS	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+3AOmdjNF_ho	Curso de PostgreSQL Administração 02 - Ferramentas Ubuntu	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+-8b6tO6YVK4	Curso de PostgreSQL Administração 01 - Instalação PostgreSQL Ubuntu	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+nlnNJX8WS8o	Curso de SQL Básico 24 - Usando Blob's no MySQL	videos
+kJd-jZ_akw0	Curso de SQL Básico 23 - Usando Blob's no PostgreSQL	videos
+Crspo97jZno	Curso de SQL Básico 22 - Window Function	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+OqJ2-qvVWQk	Curso de SQL Básico 21 - Usando GROUP BY e HAVING	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+QPctU8Cu-M8	Curso de SQL Básico 20 - Usando funções	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+HuS5hTzjzTI	Curso de SQL Básico 19 - Fazendo Join's	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+Y7SjN4LljfI	Curso de SQL Básico 18 - Usando sub consultas	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+5Eu1-3-GqdM	Curso de SQL Básico 17 - Usando SEQUENCES	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+bCsTWI1luyc	Curso de SQL Básico 16 - Criando Visões e Esquemas	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+BRz-hU7FLr0	Curso de SQL Básico 15 - Fazendo DDL's	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+IjQGM_DVEyE	Curso de SQL Básico 14 - Usando COPY	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+29w-Y5MdEdM	Curso de SQL Básico 13 - Movimentação Avançada de Dados	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+qQ4PyIbYOnk	Curso de SQL Básico 12 - Remoção de Dados	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+u8C4WDZ1y5s	Curso de SQL Básico 11 - Atualização de Dados	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+Hj2rkoiW8WY	Curso de SQL Básico 10 - Inserção de Dados	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+Fc2p-uj7W4c	Curso de SQL Básico 09 - ORDER BY	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+ZNzAN_MbaNw	Curso de SQL Básico 08 - Usando WHERE e o ORDER BY	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+L2yPSbdaODw	Curso de SQL Básico 07 - Usando os Operadores	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+YEskDoibdBQ	Curso de SQL Básico 06 - Teoria de Conjuntos	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+Kf0NUbhKmjI	Curso de SQL Básico 05 - Acessando tabelas com FROM	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+Y6LnIujlbhc	Curso de SQL Básico 04 - Leitura Otimizada com SELECT	playlist:Curso SQL do Básico ao Avançado, uso de PostgreSQL ou MySQL | videos
+CZ8COpp33tQ	Curso de Curso de SQL Básico  03 - Acessando o PostgreSQL	videos
+hC1-R7fB5xk	Curso de SQL Básico 02 - Acessando o MySQL	videos
+PqJqZN7YP8E	Aula VM - Download da ISO	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+FHs6L1sfvZg	Aula VM - Criando VM para o CentOS	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+BAWar_iO1VU	Aula VM - Criando VM para o Ubuntu	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+XwMvgw1U6IM	Aula VM - Criando a VM	playlist:Curso PostgreSQL Administração | playlist:Curso PostgreSQL Backup/Restore | playlist:Curso PostgreSQL Completo - Passa pela parte Administração, Backup e Replicação. | videos
+pUsRwZIRjPk	Curso de SQL Básico 01 - Instalando o MySQL	videos
+oc21GOYPa5E	Usando SCP para enviar e receber arquivos	videos
+achp-54F2dU	Apresentação Sudoers	videos
+rFof_tMdmJM	OpenCV e Pytesseract	videos
+aXzrdpuCdWI	Fazendo Big Data  no Chile	playlist:Engenheiro de Dados Bate Papo | videos
+3HPwjbMkqA8	Preparando o ambiente para o treinamento	playlist:Curso Big Data para Engenheiro de Dados | videos
+g5sm5-fv_-c	Acessando o HDFS pelo HUE	videos
+sk0euF0_c3E	Apresentação curso montando seu Data Lake	playlist:Curso Big Data para Engenheiro de Dados | videos
+LepiBOeFaIk	Zonas Data Lake	playlist:Curso Big Data para Engenheiro de Dados | videos
+qBBiMEYIW4k	Ferramentas para Pipelines - Airflow, Nifi e Streamsets	playlist:Engenheiro de Dados Bate Papo | videos
+KUecjxoa4AQ	04 - Falando sobre Cloud - Sudoers	playlist:Curso Big Data para Engenheiro de Dados | playlist:Engenheiro de Dados Bate Papo | videos
+POWd8nSVXt0	03 - Ecossistema Hadoop - Sudoers	playlist:Curso Big Data para Engenheiro de Dados | playlist:Engenheiro de Dados Bate Papo | videos
+QnKoXtrKfgs	02 - DataLake - Sudoers	playlist:Curso Big Data para Engenheiro de Dados | playlist:Engenheiro de Dados Bate Papo | videos
+_gsOhpSoBwQ	01 - O dia a dia do engenheiro de dados	playlist:Curso Big Data para Engenheiro de Dados | playlist:Engenheiro de Dados Bate Papo | videos
+snAc_FiOMwE	A Rota da Seda era uma rede	shorts
+phW8kudmbnI	Especificidade: os negativos que o modelo acerta	shorts
+2gMdevq6ILc	Modelagem Supervisionada: o que você vai dominar	shorts
+NIags87SazU	Regressão Linear: e se os dados não forem lineares?	shorts
+Nwk3vWexvsw	O inimigo que a escrita derrotou	shorts
+R8uMKFJXIh8	A fórmula do Recall: VP ÷ (VP + FN)	shorts
+UxMuyAxudLo	Episódio 00: a Marina entrou pra Liga ⚔️ #GuerraDosDados	shorts
+MfEMoZmev1g	Você tem coragem de descer até a última camada? ⚔️ Liga Sudoers	shorts
+rF3FS_5lBWg	House Prices: entendendo a distribuição dos dados	shorts
+iffnypx46Lo	Ajuste do Modelo Linear: RMSE e R²	shorts
+VbYEnyKhR5g	Recall: a métrica que não deixa caso escapar	shorts
+3nsip2lLkR4	Regressão na prática: consumo de energia (código)	shorts
+ROlHHzoNxzU	Quando a Regressão Linear NÃO funciona	shorts
+tTtq4vYoOTU	Falso Positivo: quando o modelo acusa um inocente	shorts
+--VqBkeOmCg	Correlação: quanto mais próximo de 1, mais forte	shorts
+v5_YwGYgZyw	Mínimos Quadrados: a reta que minimiza o erro	shorts
+lNCa-eJJVy0	A fórmula da Precisão: VP ÷ (VP + FP)	shorts
+1LEuo8YfkqQ	Modelagem Supervisionada em 30 segundos	shorts
+ED_7JidBIZg	Regressão Linear: 3 Limitações que Quebram o seu Modelo	shorts
+0dFPqOGJH5M	Precisão: das previsões positivas, quantas acertam?	shorts
+AcSMmpcDZQA	Regressão Linear na prática: prevendo custos médicos	shorts
+KgAh7O0o8WE	Mínimos Quadrados: como o Modelo Linear aprende	shorts
+R64VmSkL-jg	Falso Positivo x Falso Negativo: entenda a diferença	shorts
+X1v16FyS6ZM	LIME: modelos interpretáveis localmente	shorts
+yuvMQiV84wg	Regressão Linear no dia a dia: preço, vendas e consumo	shorts
+BJUpDDMw948	Matriz de Confusão: o que a Precisão e o Recall NÃO te contam	shorts
+Xr8maR6dN74	Regressão Linear: o modelo mais simples de todos	shorts
+qAgx8YLSyNQ	Sensibilidade: quantos doentes seu modelo encontra?	shorts
+5gNOQGZpNLY	O que é Modelagem Supervisionada?	shorts
+TSBcVqBQwX0	Ciência de Dados Vale a Pena em 2026? Salários e Mercado Real	shorts
+lvsWUj6fK7Y	Como identificar padrões nos dados (com exemplo)	shorts
+bCnhEoy9ZgM	O que é Data Science, afinal?	shorts
+mIHZFXpcxhc	2 mitos sobre dados e IA que você precisa parar de acreditar	shorts
+oSGeL1_u6aE	Exploração  Do Desconhecido à Interpretação	shorts
+33Y10tyw05I	A Era da Previsão  Como os Dados Moldam Nosso Futuro	shorts
+HFWOvWpJG7I	Análise Estatística  Reduzindo Ignorância, Revelando o Futuro	shorts
+c2ND7kEgPBE	Análise de Dados  Explorando o Território Estratégico	shorts
+O4cfyY_6yo0	Dados  Conecte Contextos e Revele Padrões Ocultos	shorts
+y7O33CAnNAw	Dados  Transformação Essencial para Valor e Decisão1	shorts
+bsXnOU8YJAs	Dados  De Petróleo Bruto a Respostas Claras e Valiosas	shorts
+cmjny7f_Z3Q	A História do Bit  Do Petróleo ao SQL	shorts
+6l27NePGZCY	A Evolução da Busca por Dados  Servidores, Consultas e Ordem	shorts
+_1uDjmBxckg	Do Caos à Memória  A Evolução do Registro de Dados	shorts
+vBQ42MvH-Tg	Organize Conhecimento  O Poder da Informação Revelada	shorts
+bJdVl6LhqNI	Inteligência Artificial  O Dilema da Organização na Rede	shorts
+Pa35qsl8qfw	Modelagem Dimensional  Contexto e Evolução dos Dados	shorts
+Mih933R15Qc	Engenharia de Dados  Domine o Armazenamento Distribuído!	shorts
+fvLcETEyRyE	Grandes Dados  O Gargalo da Sua Máquina Explicado	shorts
+Hg0D4-jEIWA	Qualidade de Dados  Negócio Define, Você Executa!	shorts
+-9fWGyLAz_I	Cloud  A Revolução Tecnológica para Negócios	shorts
+0MiaV2wY-gg	Como Spark Processa Dados  Particionamento é Essencial!	shorts
+4_xWeCiYYB0	Cloud Computing  A Revolução da Infraestrutura como Serviço	shorts
+MPMSHpQQ2EI	Descubra 'O DESPERTAR DO BIT'  O Futuro Chegou!	shorts
+eoNOCNRgxjU	Data Centers e Computação Distribuída  Nova Era	shorts
+ijiN8jnudZo	Inteligência Artificial  O Fluxo Que Transforma Tudo!	shorts
+0UpuMBhJvbg	Processamento de Dados  A Revolução Inesperada!	shorts
+vgyOYsLIjG0	Tesla, Web II O  Transformando Informação em Tempo Real!	shorts
+o0Tqy5DgRT0	Processamento Distribuído  A Nova Locomotiva da Humanidade	shorts
+eZw-Nhctwzk	A Revolução da Informação  Do Silêncio à Conexão Global	shorts
+BHZKU7glXS4	Web 2 0 e Processamento Distribuído  A Nova Era da Informação	shorts
+Q2FmPxwPE88	O Futuro da Informação  Da Limitação à Inteligência	shorts
+mykdl6gDdU8	Redes Antigas e Computadores  Uma Conexão Surpreendente	shorts
+81xnhcby1pE	Conexões Globais  Da Rota da Seda à Infraestrutura Moderna	shorts
+K-5G3SfIVlc	Redes Digitais  O Fim das Barreiras na Comunicação	shorts
+nj1BVwo4taU	A História do Comércio  Da Troca à Confiança	shorts
+9dSGvCKKSgg	Comércio e Conexão  Da Seda ao TCP IP	shorts
+rmK3gbu-ymk	Paradigmas de Programação  Imperativo, OO e Funcional	shorts
+KqLuSJtyWAw	Evolução das Linguagens de Programação  De Binário a Python	shorts
+UHe1lMz8j1c	A História da Escrita  Revolucionando o Conhecimento Humano	shorts
+fLYaOSMTjXg	Python  Programar Virou Quase uma Conversa	shorts
+VvH90ldeW_s	Esquecimento  O Inimigo Silencioso das Civilizações	shorts
+e98izH1LUXU	IA  Ensinando Máquinas a Compreender Nossas Intenções	shorts
+8AnMDw5w-b0	Mundo Ancestral  Vida Sem Registros, Pura Presença	shorts
+7oW3USfUbwQ	A Guerra Futurista Explode!	shorts
+lAbdeQqB8Ss	A Criação e Sombra  O Início de um Novo Mundo Digital!	shorts
+8x3_01OsGCQ	Defenda se  Lógica, Memória e Integridade Criam um Escudo Digital!	shorts
+L0o-g9RcUt4	O Juramento dos Guardiões  Poder, Luta e Nova Ordem!	shorts
+iur0sidXNCI	O Guardião Determinado  Protegendo o Artefato Dourado e a Mulher	shorts
+0f-I-YORI_k	Desvendando os 12 Códigos da Existência  Sua Revolução Começa Agora!	shorts
+YxHg60kjgbY	Guardiões da Verdade  A Luta Contra a Fragmentação Digital!	shorts
+f4tj4AL-_nU	12 Códigos da Existência  A Verdade é Atacada!	shorts
+34VocKcma38	Contrato de Dados  Evite Problemas e Colabore Melhor	shorts
+iPfuRb3Yhcg	Tecnologia e Negócios  A Evolução para uma Única Entidade	shorts
+4WPYA2O6S5M	Engenharia de Dados  Seu Guia Essencial e Diário	shorts
+3r9wYDDgKZs	Big Data  O Boom da Contratação na Pandemia	shorts
+3NsRk4yxjJo	Python vs Scala  Qual Linguagem Aprender em 2026	shorts
+vkT-5_urmaM	Jornada da Sabedoria	shorts
+gYvzlQv1xv0	Vivendo no limite	shorts
+YpO6cflcj8Q	Conheça nossa mentoria e evolua na carreira. wwwwsudoers.com.br/mentoria	shorts
+lTdoTdIwx9c	Conheça nossa mentoria. www.sudoers.com.br/mentoria	shorts
+Fo6Ei6631nU	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+U5UaytKhHU0	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+DcoKnJ2SzCs	Escalar não é só vencer a rocha.É decifrar o caminho, como a gente faz com os dados.Cada erro ensina	shorts
+kGYlSYI62uc	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+7vt_A7fLVq8	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+wUB_UGH2Fyo	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+dlQA-kJUR5c	Introdução ao Data Science, um pouco da jornada. #datascience #bigdata	shorts
+hcOXwX8Sqp8	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+Pw0mirIdY6Q	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+ix8vSvls6Ws	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+htz1en6rx2U	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+ASzHWFKv_ZE	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+SkG5PkYJkOY	April 22, 2025	shorts
+JgjA_Vv0j6Y	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+sb3syCPI8PU	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+vCjjPMYj5R8	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+aEqcD41poU8	Venha para nossa comunidade https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+My_29QK5N4w	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+Xk4RO2H602Q	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+3JDsIIiotaU	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+3uPvhBV8d50	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+C7ygRVTjRo8	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+Dpnff8_RIg0	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0.	shorts
+Mlk6CcVOSxA	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+0XIsNIVqQX8	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+pTKOAPcnToY	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+6nPcnW7vQz4	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+RwQhzwjSP98	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+QNq7YSC4hXc	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+JT-XVSVQHDM	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+xqE8mIiYSFM	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+fxfF_sjuxbk	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+guaxxeCue8c	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0 #IA #data	shorts
+6aMef6S_0AM	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+MXkZmLFMtiU	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+z-ofEBHKb-I	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+SiIkx5a-zsE	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+2YPAXRfTal4	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+EpfcAXHs-g0	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+pebmGiD1O-g	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+k1gygZyxdgI	Venha para nossa comunidade: https://chat.whatsapp.com/J6gFkDF56rH1ARZIx3Rwj0	shorts
+bZu_DDTV0B0	IA e o Futuro da Educação #EdTech #AIInEducation #ArtificialIntelligence	shorts
+gIidQBO3baY	Generative AI: Criando o Futuro com Algoritmos #GenerativeAI #ArtificialIntelligence #CreativeTech	shorts
+NAjdhxbUc1g	IA e Personalização: Experiências Sob Medida  #PersonalizedAI  #ArtificialIntelligence	shorts
+LWqRaj0vytg	IA em Saúde: Salvando Vidas com Dados #AIInHealthcare #DataDrivenMedicine #ArtificialIntelligence	shorts
+Vo7yEkeOvC8	Machine Learning vs Inteligência Artificial: Qual é a diferença?	shorts
+_YTHivk305o	O Poder da IA em Pequenas Empresas #SmallBusinessAI #ArtificialIntelligence #BusinessGrowth	shorts
+Wox_MnY4oMI	IA e o Impacto no Mercado de Trabalho	shorts
+iVVYSlzRfgQ	Ética na IA: Um Desafio Necessário	shorts
+lGa34DGHGlg	IA: A Nova Energia que Move o Mundo	shorts
+kWVAAT_fgEs	A importância do versionamento de dados	shorts
+jC7NVm31doc	Feature Store está mudando o jogo no Machine Learning	shorts
+tRqdzuiGugA	Governança de Machine Learning importa!	shorts
+wAEfPiUsmBk	Cloud-Hybrid é o novo normal	shorts
+dyS5cCTjBJE	Dados sintéticos são o futuro do teste de IA	shorts
+mx1U1QcI9pk	ETL ou ELT? A escolha certa faz diferença!	shorts
+NBCD5AgqPBs	Data Mesh não é só uma moda	shorts
+Vi6kzSpgGiU	Não confunda Data Science com Data Engineering	shorts
+xqwtyWzLCPk	Dado não estruturado também tem valor	shorts
+4Sd3pMO16Ak	Streaming de Dados	shorts
+H_NRCXpXFMM	Ciência de dados é apenas para estatísticos?	shorts
+Ps6pYTzwkXc	Relatórios ou Dashboards  A Verdade Sobre Dados!	shorts
+CPv_AbmDd5k	Por que mais GPUs NÃO garantem melhores modelos	shorts
+SzYp7v8MonU	A Importância do Contexto nos Negócios e Modelos Simples	shorts
+KQkx6nQ5IAk	Como os Vieses Afetam Modelos Previsivos	shorts
+YoMq30qhiK8	O que REALMENTE fazem os Engenheiros de Dados	shorts
+KFOzX4FDQ5M	A Verdade sobre Ciência de Dados e Relatórios!	shorts
+8GQnKjAV8bM	A IA É ESSENCIAL PARA TODAS AS EMPRESAS	shorts
+ewjuzvpufPY	A VERDADE sobre Visualizações e Modelos de Dados!	shorts
+0Ap9EV_Freg	Mitos e Verdades	shorts
+A-XH70n_Dow	Mitos e Verdades	shorts
+iBBD6wOHdUU	Mitos e Verdades	shorts
+OPPrNe8KXNk	Mitos e Verdades	shorts
+d7qrsS4bkj0	Mitos e Verdades	shorts
+ijmpUrnDyls	Mitos e Verdades	shorts
+PMGapo77X00	Mitos e Verdades	shorts
+-3jL2mCWt-U	Mitos 09	shorts
+mQrAfwPW2Vw	Falando sobre o lançamento do vídeo novo para o canal.	shorts
+lMkrh1r76YE	Estruturas e processos de dados na era da internet das coisas	shorts
+APn3exscQRI	Como usar dados para tomar decisões eficazes   Guia Completo de Análise de Dados	shorts
+-82LhyygFYw	Como utilizar o Enterprise Data para impulsionar o crescimento do seu negócio	shorts
+JIPqjsX86lw	A Importância do Social Data na Definição de Padrões de Comportamento	shorts
+eTZ0a0qvSmQ	Dados na Tomada de Decisões  Como obter insights e direcionar sua empresa	shorts
+W7It7PTzA2o	Os melhores tipos de dados para armazenar textos e documentos no seu projeto	shorts
+VahaSybxQcs	Transformação de Dados  Como Converter Small Int em Int e Vice Versa	shorts
+pyyE-6BX-rw	Engenheiro de Dados  Tudo sobre Tipagem de Dados	shorts
+1warxpRVLe8	Sistema Hexadecimal  Entenda como funciona e suas aplicações	shorts
+t5ynF5pY3To	Como o sistema operacional agrupa os bytes em blocos   Dados e Estruturas de Dados	shorts
+ObbSBFb2eds	As Leis do Pensamento  A Obra Prima de Bull de 1854	shorts
+HOSOjOKmuDo	Entenda como funciona o sistema numérico binário para computadores	shorts
+XOjZlB9-_Bw	Evolução dos Dados  A Transição do Sistema Binário	shorts
+pIEHzG0lrYk	George Boo  O Pai da Tecnologia da Informação Moderna	shorts
+UF45aXUTRaM	Os Números  Da Contabilidade Árabe aos Computadores Modernos	shorts
+KCPpmbrZh3Q	O aumento exponencial dos Zettabytes  O que isso significa para o futuro	shorts
+SkqrVaauJ2I	Do KB ao Zettabyte: a Escala do Armazenamento de Dados Explicada	shorts
+fAVSGd-krfk	Desvendando os Tipos de Dados  Guia Completo para Iniciantes	shorts
+QeGKUF3UvHM	Evolução da Linguagem SQL  História, Adeptos e Novos Comandos	shorts
+I2GFWTVzZ6s	Programa Livre  Conhecimento Aberto para o Futuro	shorts
+nYT1oPAyUbY	A Evolução da Linguagem SQL  Do ANSI à ISO em 1986 e 1987	shorts
+3brraRtdZS4	Por que o Movimento de Software Livre é essencial para o futuro dos usuários de programas	shorts
+tb7imbLdBqc	Os Futuros Passos da Evolução  A Capacidade de Inteligência Artificial nos Bancos de Dados	shorts
+2jGeOC6k08I	A evolução dos dados  da operação à informação e a era do Big Data	shorts
+fdaLBW1Mcv8	Revolucionando o mundo dos bancos de dados A evolução do modelo relacional	shorts
+5RAxQiVBPfY	A Revolução dos Dados  O Modelo Relacional de Edgar Francod	shorts
+Xy94QbpG9dA	O Surgimento da Computação com Armazenamento por Disco  Uma Década Revolucionária	shorts
+i3xo8Evhtjc	A Jornada do Engenheiro de Dados Desvendando a História dos Dados	shorts
+pVMM3L5VVHU	A evolução dos bancos de dados relacionais do Ingress ao SQL Server	shorts
+Db7JLa_inN0	NA	playlist:Curso do Data Science até o Machine Learning

@@ -1,6 +1,6 @@
 # A consulta por dia derruba o Cassandra
 
-**De:** Sandra, da Logística
+**De:** Paulo, da Logística
 
 > Toda manhã o painel da expedição lista as entregas do dia, na ordem do horário da venda.
 > A consulta é esta, e o painel não vai mudar:

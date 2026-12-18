@@ -1,6 +1,6 @@
 # Tem carrinho abandonado há meses
 
-**De:** Paula, da Infraestrutura
+**De:** Mariana, da Plataforma de Dados
 
 > O Redis não para de crescer. Achei carrinhos de clientes que não voltam há meses.
 > Carrinho sempre sumiu sozinho depois de **1 hora** sem uso, mas a versão nova do site

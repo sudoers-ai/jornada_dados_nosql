@@ -1,6 +1,6 @@
 # A página do campeão de vendas não abre
 
-**De:** Juliana, do Atendimento
+**De:** Carla, do Atendimento
 
 > A página do produto mais vendido da loja não abre: o aplicativo fica rodando e desiste.
 > E quem tenta deixar uma avaliação nele recebe um erro. O produto está em

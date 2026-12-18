@@ -101,63 +101,69 @@ O curso **NoSQL na Prática**, do canal da Sudoers, cobre os cinco bancos deste
 repositório — MongoDB, Redis, Cassandra, Neo4j e HBase — do porquê do NoSQL à
 modelagem de cada paradigma. São as aulas para assistir junto com o passo a passo.
 
-**🎥 Curso NoSQL na Prática — [playlist completa](https://www.youtube.com/playlist?list=PLN9iC1ZkuDpk)**
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
 
-- [Aula 01 – Por que o NoSQL surgiu: limites do banco relacional](https://www.youtube.com/watch?v=t1CZ05n-Zn0&list=PLN9iC1ZkuDpk)
-- [Aula 03 – O que é NoSQL: características e quando cada modelo faz sentido](https://www.youtube.com/watch?v=TB8kvDoKSdE&list=PLN9iC1ZkuDpk)
-- [Aula 04 – Os 4 tipos de bancos NoSQL: documento, colunar, chave-valor e grafo](https://www.youtube.com/watch?v=j-7PMgVh13k&list=PLN9iC1ZkuDpk)
-- [Aula 05 – Panorama NoSQL: Redis, Cassandra, Mongo, Elastic, Neo4j, Influx e HBase](https://www.youtube.com/watch?v=pRGYzLE3xOw&list=PLN9iC1ZkuDpk)
-- [Aula 06 – As regras de Codd e as propriedades ACID](https://www.youtube.com/watch?v=_l7NWDOyD5c&list=PLN9iC1ZkuDpk)
-- [Aula 07 – ACID em sistemas distribuídos: isolamento, atomicidade e durabilidade](https://www.youtube.com/watch?v=Oq7yUnUoK3Y&list=PLN9iC1ZkuDpk)
-- [Aula 09 – Conflitos de leitura e escrita: anomalias e isolamento](https://www.youtube.com/watch?v=xrigkTX3XoU&list=PLN9iC1ZkuDpk)
-- [Aula 10 – MongoDB e a abordagem otimista de concorrência](https://www.youtube.com/watch?v=W9MIxhzRQSM&list=PLN9iC1ZkuDpk)
-- [Aula 11 – Teorema CAP: consistência, disponibilidade e tolerância a partições](https://www.youtube.com/watch?v=6-USXehk-xk&list=PLN9iC1ZkuDpk)
-- [Aula 12 – CAP na prática: AP, CP, CA e o PACELC](https://www.youtube.com/watch?v=tyFp53i6Fzw&list=PLN9iC1ZkuDpk)
-- [Aula 13 – BASE: o modelo do Cassandra para consistência eventual](https://www.youtube.com/watch?v=KN8dAH8Me08&list=PLN9iC1ZkuDpk)
-- [Aula 14 – MongoDB x JSON em banco relacional e casos de uso](https://www.youtube.com/watch?v=39YQ-Wkyuo4&list=PLN9iC1ZkuDpk)
-- [Aula 15 – MongoDB: JSON, BSON e tipos de dados em bancos de documentos](https://www.youtube.com/watch?v=0W9cr8ClNmU&list=PLN9iC1ZkuDpk)
-- [Aula 16 – CRUD no MongoDB: insert, find, update, delete e o campo _id](https://www.youtube.com/watch?v=m4eZTzHpdzQ&list=PLN9iC1ZkuDpk)
-- [Aula 17 – Índices no MongoDB: single, composto, multikey, texto e TTL e o explain](https://www.youtube.com/watch?v=m80jeWNx6Ms&list=PLN9iC1ZkuDpk)
-- [Aula 18 – Replicação e sharding: como escalar leitura e escrita (base do MongoDB)](https://www.youtube.com/watch?v=jRneTpNoCb0&list=PLN9iC1ZkuDpk)
-- [Aula 21 – MongoDB: replica set, failover, read concern e réplica x backup](https://www.youtube.com/watch?v=mzPUaVFdDYs&list=PLN9iC1ZkuDpk)
-- [Aula 22 – Sharding no MongoDB: mongos router, config servers, shards e shard key](https://www.youtube.com/watch?v=kvRi_g3vvfg&list=PLN9iC1ZkuDpk)
-- [Aula 23 – Banco chave-valor: o que é, por que é rápido e para que serve](https://www.youtube.com/watch?v=1pZtTBtv4Q4&list=PLN9iC1ZkuDpk)
-- [Aula 24 – Redis em memória: chave, referência e valor em swap (simulação)](https://www.youtube.com/watch?v=mLJ9kMQdZBM&list=PLN9iC1ZkuDpk)
-- [Aula 25 – Chave-valor na prática: Redis, DynamoDB, CAP e consistência eventual](https://www.youtube.com/watch?v=p6kktjFBe48&list=PLN9iC1ZkuDpk)
-- [Aula 26 – Chave-valor x relacional, casos de uso e estratégias de cache (TTL)](https://www.youtube.com/watch?v=VnRh3x--TZM&list=PLN9iC1ZkuDpk)
-- [Aula 27 – Banco colunar na prática: linha x coluna em blocos de memória](https://www.youtube.com/watch?v=ITvrj2GUUS8&list=PLN9iC1ZkuDpk)
-- [Aula 28 – Bancos colunares: leitura, compressão e casos de uso](https://www.youtube.com/watch?v=UcCsbtNRsLs&list=PLN9iC1ZkuDpk)
-- [Aula 29 – HBase em produção: o caso das brocas da Petrobras (Oracle vs NoSQL)](https://www.youtube.com/watch?v=0LSuSk-l8JY&list=PLN9iC1ZkuDpk)
-- [Aula 30 – Origem dos grafos: Euler, pontes de Königsberg e nós e arestas](https://www.youtube.com/watch?v=eBFInhqqXIM&list=PLN9iC1ZkuDpk)
-- [Aula 31 – Banco de grafos: armazenamento em nós e arestas e a linguagem Cypher](https://www.youtube.com/watch?v=zNRsd2SRyKU&list=PLN9iC1ZkuDpk)
-- [Aula 32 – Grafos x relacional: o dilema da conectividade e casos de uso](https://www.youtube.com/watch?v=Hr9iT3RNyLk&list=PLN9iC1ZkuDpk)
-- [Aula 33 – Mentalidade de modelagem no NoSQL: query-driven design](https://www.youtube.com/watch?v=c5KaAPBTRoA&list=PLN9iC1ZkuDpk)
-- [Aula 34 – Embedding x referencing em bancos de documentos (MongoDB)](https://www.youtube.com/watch?v=hZ-YpN28Crs&list=PLN9iC1ZkuDpk)
-- [Aula 35 – Boas práticas de modelagem de coleções no MongoDB](https://www.youtube.com/watch?v=7LnzW4-PKNA&list=PLN9iC1ZkuDpk)
-- [Aula 36 – Trade-offs da modelagem NoSQL: duplicação, governança e versão](https://www.youtube.com/watch?v=g1Mou63EnYA&list=PLN9iC1ZkuDpk)
-- [Aula 37 – Quando usar e quando evitar NoSQL](https://www.youtube.com/watch?v=lpe2hfytu-4&list=PLN9iC1ZkuDpk)
-- [Aula 38 – Relacional e NoSQL juntos: sessão, documentos, colunar e grafos](https://www.youtube.com/watch?v=KWl22jJN-5M&list=PLN9iC1ZkuDpk)
+Aulas e artigos mais longos, para quem quer ir além da trilha.
 
-Os vídeos abaixo são de **fundamentos**: assista para entender o problema que
-cada banco resolve antes de subir o primeiro container.
+**Curso NoSQL na Prática**
 
-**Antes de começar: o dado e as garantias do banco relacional**
-- [Jornada Engenheiro de Dados 04 - Tipos Estruturados de Dados](https://www.youtube.com/watch?v=NFVhP04wlUU&list=PLD3-a_5KsN3kAtHZeYwgKTC_Axn1Hl-Sk&index=5) — estruturado, semiestruturado e não estruturado: a base do modelo de documento (MongoDB)  
-- [Jornada Engenheiro de Dados 05 - A importância da ACID](https://www.youtube.com/watch?v=3GlHqI0LP9w&list=PLD3-a_5KsN3kAtHZeYwgKTC_Axn1Hl-Sk&index=6) — o que o PostgreSQL garante e cada NoSQL troca por outra coisa (veja o [comparativo](./docs/comparativo.md))  
+- [NoSQL na Prática | Aula 01 – Por que o NoSQL surgiu: limites do banco relacional](https://www.youtube.com/watch?v=t1CZ05n-Zn0)
+- [NoSQL na Prática | Aula 03 – O que é NoSQL: características e quando cada modelo faz sentido](https://www.youtube.com/watch?v=TB8kvDoKSdE)
+- [NoSQL na Prática | Aula 04 – Os 4 tipos de bancos NoSQL: documento, colunar, chave-valor e grafo](https://www.youtube.com/watch?v=j-7PMgVh13k)
+- [NoSQL na Prática | Aula 05 – Panorama NoSQL: Redis, Cassandra, Mongo, Elastic, Neo4j, Influx e HBase](https://www.youtube.com/watch?v=pRGYzLE3xOw)
+- [NoSQL na Prática | Aula 06 – As regras de Codd e as propriedades ACID](https://www.youtube.com/watch?v=_l7NWDOyD5c)
+- [NoSQL na Prática | Aula 07 – ACID em sistemas distribuídos: isolamento, atomicidade e durabilidade](https://www.youtube.com/watch?v=Oq7yUnUoK3Y)
+- [NoSQL na Prática | Aula 09 – Conflitos de leitura e escrita: anomalias e isolamento](https://www.youtube.com/watch?v=xrigkTX3XoU)
+- [NoSQL na Prática | Aula 10 – MongoDB e a abordagem otimista de concorrência](https://www.youtube.com/watch?v=W9MIxhzRQSM)
+- [NoSQL na Prática | Aula 11 – Teorema CAP: consistência, disponibilidade e tolerância a partições](https://www.youtube.com/watch?v=6-USXehk-xk)
+- [NoSQL na Prática | Aula 12 – CAP na prática: AP, CP, CA e o PACELC](https://www.youtube.com/watch?v=tyFp53i6Fzw)
+- [NoSQL na Prática | Aula 13 – BASE: o modelo do Cassandra para consistência eventual](https://www.youtube.com/watch?v=KN8dAH8Me08)
+- [NoSQL na Prática | Aula 14 – MongoDB x JSON em banco relacional e casos de uso](https://www.youtube.com/watch?v=39YQ-Wkyuo4)
+- [NoSQL na Prática | Aula 15 – MongoDB: JSON, BSON e tipos de dados em bancos de documentos](https://www.youtube.com/watch?v=0W9cr8ClNmU)
+- [NoSQL na Prática | Aula 16 – CRUD no MongoDB: insert, find, update, delete e o campo _id](https://www.youtube.com/watch?v=m4eZTzHpdzQ)
+- [NoSQL na Prática | Aula 17 – Índices no MongoDB: single, composto, multikey, texto e TTL e o explain](https://www.youtube.com/watch?v=m80jeWNx6Ms)
+- [NoSQL na Prática | Aula 18 – Replicação e sharding: como escalar leitura e escrita (base do MongoDB)](https://www.youtube.com/watch?v=jRneTpNoCb0)
+- [NoSQL na Prática | Aula 21 – MongoDB: replica set, failover, read concern e réplica x backup](https://www.youtube.com/watch?v=mzPUaVFdDYs)
+- [NoSQL na Prática | Aula 22 – Sharding no MongoDB: mongos router, config servers, shards e shard key](https://www.youtube.com/watch?v=kvRi_g3vvfg)
+- [NoSQL na Prática | Aula 23 – Banco chave-valor: o que é, por que é rápido e para que serve](https://www.youtube.com/watch?v=1pZtTBtv4Q4)
+- [NoSQL na Prática | Aula 24 – Redis em memória: chave, referência e valor em swap (simulação)](https://www.youtube.com/watch?v=mLJ9kMQdZBM)
+- [NoSQL na Prática | Aula 25 – Chave-valor na prática: Redis, DynamoDB, CAP e consistência eventual](https://www.youtube.com/watch?v=p6kktjFBe48)
+- [NoSQL na Prática | Aula 26 – Chave-valor x relacional, casos de uso e estratégias de cache (TTL)](https://www.youtube.com/watch?v=VnRh3x--TZM)
+- [NoSQL na Prática | Aula 27 – Banco colunar na prática: linha x coluna em blocos de memória](https://www.youtube.com/watch?v=ITvrj2GUUS8)
+- [NoSQL na Prática | Aula 28 – Bancos colunares: leitura, compressão e casos de uso](https://www.youtube.com/watch?v=UcCsbtNRsLs)
+- [NoSQL na Prática | Aula 29 – HBase em produção: o caso das brocas da Petrobras (Oracle vs NoSQL)](https://www.youtube.com/watch?v=0LSuSk-l8JY)
+- [NoSQL na Prática | Aula 30 – Origem dos grafos: Euler, pontes de Königsberg e nós e arestas](https://www.youtube.com/watch?v=eBFInhqqXIM)
+- [NoSQL na Prática | Aula 31 – Banco de grafos: armazenamento em nós e arestas e a linguagem Cypher](https://www.youtube.com/watch?v=zNRsd2SRyKU)
+- [NoSQL na Prática | Aula 32 – Grafos x relacional: o dilema da conectividade e casos de uso](https://www.youtube.com/watch?v=Hr9iT3RNyLk)
+- [NoSQL na Prática | Aula 33 – Mentalidade de modelagem no NoSQL: query-driven design](https://www.youtube.com/watch?v=c5KaAPBTRoA)
+- [NoSQL na Prática | Aula 34 – Embedding x referencing em bancos de documentos (MongoDB)](https://www.youtube.com/watch?v=hZ-YpN28Crs)
+- [NoSQL na Prática | Aula 35 – Boas práticas de modelagem de coleções no MongoDB](https://www.youtube.com/watch?v=7LnzW4-PKNA)
+- [NoSQL na Prática | Aula 36 – Trade-offs da modelagem NoSQL: duplicação, governança e versão](https://www.youtube.com/watch?v=g1Mou63EnYA)
+- [NoSQL na Prática | Aula 37 – Quando usar e quando evitar NoSQL](https://www.youtube.com/watch?v=lpe2hfytu-4)
+- [NoSQL na Prática | Aula 38 – Relacional e NoSQL juntos: sessão, documentos, colunar e grafos](https://www.youtube.com/watch?v=KWl22jJN-5M)
+
+**Antes de começar — o dado e as garantias do banco relacional**
+
+- [Jornada Engenheiro de Dados 04 - Tipos Estruturados de Dados](https://www.youtube.com/watch?v=NFVhP04wlUU)
+- [Jornada Engenheiro de Dados 05 - A importância da ACID](https://www.youtube.com/watch?v=3GlHqI0LP9w)
 
 **Tempo real e analítico**
-- [Aula 18 - Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=36) — o cenário de tempo real em que o Redis e o Cassandra trabalham  
-- [Aula 13 - Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=39) — o fluxo que a [integração](./integracao/README.md) usa para levar o MongoDB ao Kafka  
+
+- [Aula 18 -  Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ)
+- [Aula 13 - Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc)
 
 **A ponte com o Data Lake**
-- [Aula 17 - Data Lake vs DW vs Lake House](https://www.youtube.com/watch?v=fypYvwFgwNQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=35) — o cenário analítico do ClickHouse  
-- [Aula 12 - Formatos de Arquivos (Hudi, Delta, Iceberg)](https://www.youtube.com/watch?v=uqm6x2mjJuA&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT&index=33) — por que a exportação para o lake usa Parquet  
 
-**📖 Artigos**
+- [Aula 17 -  Data Lake vs  DW vs Lake House](https://www.youtube.com/watch?v=fypYvwFgwNQ)
+- [Aula 12 - Formatos de Arquivos (Hudi, Delta, Iceberg)](https://www.youtube.com/watch?v=uqm6x2mjJuA)
 
-Para ler com calma, no Medium (opcional):
+**Dados distribuídos**
 
-- [NoSQL na Era da Informação](https://medium.com/@aquino.vale/nosql-na-era-da-informa%C3%A7%C3%A3o-302c6ac9903f): os tipos de banco NoSQL
+- [Capítulo 10 — A Inteligência Distribuída: Quando a Civilização Aprendeu a Pensar](https://medium.com/@aquino.vale/cap%C3%ADtulo-10-a-intelig%C3%AAncia-distribu%C3%ADda-quando-a-civiliza%C3%A7%C3%A3o-aprendeu-a-pensar-172bf7d74f24) — artigo
+- [Um pouco sobre processamento massivo paralelo](https://medium.com/@aquino.vale/um-pouco-sobre-processamento-massivo-paralelo-5111ea82dfce) — artigo
+- [NoSQL na Era da Informação](https://medium.com/@aquino.vale/nosql-na-era-da-informa%C3%A7%C3%A3o-302c6ac9903f) — artigo
+<!-- videos:fim aprofundar -->
 
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
 
@@ -167,11 +173,28 @@ Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva noss
 
 * [ ] **Docker** e **Docker Compose v2** instalados
 * [ ] ~6 GB de RAM livres para a stack completa (ou suba um profile por vez)
-* [ ] ~4 GB de disco para as imagens
+* [ ] ~6 GB de disco para as imagens
 * [ ] `make` (opcional — todo comando tem o equivalente em `docker compose`)
 
 > **Você não precisa instalar Python, nem driver nenhum.** Todos os scripts
-> rodam dentro do container `seeder`, que já vem com os cinco drivers.
+> rodam dentro do container `seeder`, que já vem com os cinco drivers — é a
+> imagem `liga-nosql` da família de ferramentas da Jornada, baixada pronta.
+
+---
+
+## Instalar
+
+Você vai precisar do Docker aberto. Só isso.
+
+1. `make instalar` — baixa as ferramentas prontas da Jornada (só na primeira
+   vez; depois fica guardado no seu computador).
+2. `make subir` — liga tudo e deixa o ambiente pronto com os dados da Liga.
+
+Pronto. Comece pela primeira pasta da trilha.
+
+Dica: se um dia aparecer "há versão nova", é porque a Jornada melhorou as
+ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
+quiser atualizar, feche os desafios abertos e rode `make atualizar`.
 
 ---
 
@@ -536,7 +559,7 @@ chamado nenhum, e o `make conferir` percebe quando a correção estraga o resto.
 
 > Quem é da Liga Sudoers (Os escolhidos) abre os chamados pela **Jornada**, na tela
 > **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o preço antes de abrir e
-> cada chamado resolvido vale 🪙 moedas da Liga.
+> cada chamado resolvido vale tokens de conhecimento da Liga.
 
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
 
