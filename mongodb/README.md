@@ -148,7 +148,6 @@ A Consulta 2 acima mostra o caminho (`countDocuments` dentro de `atributos`,
 usando o índice esparso): troque `"220V"` por `"Bivolt"`. Depois grave o número
 numa coleção sua, a `respostas` — troque `<SEU_NUMERO>` pelo valor que achou:
 
-<!-- teste: docker exec sudoers_mongo mongosh --quiet -u sudoers -p sudoers --authenticationDatabase admin liga_sudoers --eval 'db.respostas.replaceOne({_id:"etapa2"},{_id:"etapa2",valor:db.produtos.countDocuments({"atributos.voltagem":"Bivolt"})},{upsert:true})' -->
 ```bash
 docker exec -it sudoers_mongo mongosh --quiet -u sudoers -p sudoers \
   --authenticationDatabase admin liga_sudoers \

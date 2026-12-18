@@ -175,7 +175,6 @@ Parta da consulta que justifica o banco existir (a do `MATCH` com
 `count(DISTINCT ...)`. Grave o número num nó seu, o `(:Resposta {etapa: 4})` —
 troque `<SEU_NUMERO>` pelo valor que achou:
 
-<!-- teste: docker exec sudoers_neo4j cypher-shell -u neo4j -p sudoers123 "MATCH (d:Dispositivo)<-[:USOU]-(:Pedido)<-[:FEZ]-(p:Pessoa) WITH d, count(DISTINCT p) AS q WHERE q > 1 MATCH (d)<-[:USOU]-(:Pedido)<-[:FEZ]-(pp:Pessoa) WITH count(DISTINCT pp) AS v MERGE (r:Resposta {etapa: 4}) SET r.valor = v" -->
 ```bash
 docker exec -it sudoers_neo4j cypher-shell -u neo4j -p sudoers123 \
   "MERGE (r:Resposta {etapa: 4}) SET r.valor = <SEU_NUMERO>"

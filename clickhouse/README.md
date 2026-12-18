@@ -161,7 +161,6 @@ SELECT count() FROM liga_sudoers.fato_pedidos WHERE uf = 'SP';
 Como o ClickHouse é o **destino** que responde perguntas de negócio, grave a
 resposta numa tabela sua. Troque `<SEU_NUMERO>` pelo valor que achou:
 
-<!-- teste: docker compose run --rm seeder python -c "import os, clickhouse_connect as c; ch=c.get_client(host=os.getenv('CLICKHOUSE_HOST','clickhouse'),username=os.getenv('CLICKHOUSE_USER','sudoers'),password=os.getenv('CLICKHOUSE_PASS','sudoers')); ch.command('CREATE TABLE IF NOT EXISTS liga_sudoers.respostas (etapa UInt8, valor Int64) ENGINE=ReplacingMergeTree ORDER BY etapa'); n=ch.query('SELECT count() FROM liga_sudoers.fato_pedidos WHERE uf=' + chr(39)+'SP'+chr(39)).result_rows[0][0]; ch.command('INSERT INTO liga_sudoers.respostas VALUES (6, %d)' % n)" -->
 ```sql
 -- no http://localhost:8123/play, ou via clickhouse-client:
 CREATE TABLE IF NOT EXISTS liga_sudoers.respostas (etapa UInt8, valor Int64)

@@ -142,7 +142,6 @@ backlog; senão, uma cópia completa). Em segundos, `master_link_status` volta a
 queda **aparece na réplica** — inclusive o `etapa9:contador`. É o que volta
 quando o nó retorna.
 
-<!-- teste: for i in $(seq 1 15); do A=$(docker exec sudoers_redis redis-cli -a sudoers --no-auth-warning WAIT 1 500); [ "$A" = "1" ] && break; sleep 1; done; docker exec sudoers_redis redis-cli -a sudoers --no-auth-warning SET etapa9:prova replicada >/dev/null; docker stop sudoers_redis_replica >/dev/null; docker exec sudoers_redis redis-cli -a sudoers --no-auth-warning SET etapa9:queda:1 vivo >/dev/null; B=$(docker exec sudoers_redis redis-cli -a sudoers --no-auth-warning WAIT 1 300); docker start sudoers_redis_replica >/dev/null; for i in $(seq 1 15); do C=$(docker exec sudoers_redis redis-cli -a sudoers --no-auth-warning WAIT 1 500); [ "$C" = "1" ] && break; sleep 1; done; docker exec sudoers_redis redis-cli -a sudoers --no-auth-warning HSET resposta:etapa9 acks_no_ar "$A" acks_na_queda "$B" chave_voltou sim >/dev/null -->
 
 ## Sua vez: grave a conclusão
 

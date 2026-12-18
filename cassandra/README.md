@@ -164,7 +164,6 @@ SELECT count(*) FROM pedidos_por_pessoa WHERE id_pessoa = 1;
 Como no Cassandra se modela **uma tabela por pergunta**, grave a resposta numa
 tabela sua. Troque `<SEU_NUMERO>` pelo valor que achou:
 
-<!-- teste: docker compose run --rm seeder python -c "import os; from cassandra.cluster import Cluster; s=Cluster([os.getenv('CASSANDRA_HOST','cassandra')],connect_timeout=25).connect('liga_sudoers'); s.execute('CREATE TABLE IF NOT EXISTS respostas (etapa int PRIMARY KEY, valor int)'); n=s.execute('SELECT count(*) AS n FROM pedidos_por_pessoa WHERE id_pessoa=1').one().n; s.execute('INSERT INTO respostas (etapa, valor) VALUES (5, %s)' % n)" -->
 ```sql
 -- dentro do cqlsh: docker exec -it sudoers_cassandra cqlsh -k liga_sudoers
 CREATE TABLE IF NOT EXISTS respostas (etapa int PRIMARY KEY, valor int);

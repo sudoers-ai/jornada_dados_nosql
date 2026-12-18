@@ -253,7 +253,7 @@ Depois da Opção A (`make tudo`), a resposta é esta:
    ● mongodb   ● redis   ● neo4j   ● cassandra   ● clickhouse   |   ● streamlit   ● metabase
 
   0 ambiente    leitura ✅ Docker   ✅ caixa de ferramentas   ✅ gerador (semente 42)
-  1 gerador     leitura leitura e experimentos: confira pelo roteiro (e por make conferir e=1)
+  1 gerador     leitura e experimentos: confira pelo roteiro (e por make conferir e=1)
   2 mongodb     conta   ✅ no ar   ✅ populado, igual ao gerador (9 conferências)
   3 redis       conta   ✅ no ar   ✅ populado, igual ao gerador (7 conferências)
   4 neo4j       conta   ✅ no ar   ✅ populado, igual ao gerador (6 conferências)
@@ -411,7 +411,7 @@ vez**: fez a do MongoDB ontem, derrubou no fim, e hoje subiu a do Redis
    ● no ar   ○ fora do ar (é o normal para quem sobe uma aula por vez: make aula a=...)
 
   0 ambiente    leitura ✅ Docker   ✅ caixa de ferramentas   ✅ gerador (semente 42)
-  1 gerador     leitura leitura e experimentos: confira pelo roteiro (e por make conferir e=1)
+  1 gerador     leitura e experimentos: confira pelo roteiro (e por make conferir e=1)
   2 mongodb     conta   fora do ar agora; os dados estão guardados (para ver: make aula a=documento)
   3 redis       conta   ✅ no ar   ✅ populado, igual ao gerador (7 conferências)
   4 neo4j       conta   ⬜ ainda não subiu   (para subir só este banco: make aula a=grafo)

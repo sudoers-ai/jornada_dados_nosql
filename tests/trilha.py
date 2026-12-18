@@ -204,8 +204,9 @@ def olhar_banco(e):
 
 def olhar_replica():
     """Estado da etapa 9 (replica) para o placar. So le. Devolve a situacao:
-    "feita" (replica no ar e sincronizada), "pendente" (no ar, ainda nao
-    sincronizou) ou "nova" (a replica nem subiu)."""
+    "feita" (replica no ar, sincronizada, a queda provada e a conclusao gravada),
+    "pendente" (no ar, mas falta sincronizar, provar a queda ou gravar a resposta)
+    ou "nova" (a replica nem subiu)."""
     import redis
     if not no_ar(BANCOS[3]["servico"]):          # sem o Redis primario nao ha replica
         return "nova"
@@ -219,8 +220,23 @@ def olhar_replica():
         info_rep = rep.info("replication")
     except Exception:                            # noqa: BLE001
         return "nova"                            # a replica ainda nao subiu
-    if (info_rep.get("role") == "slave" and info_rep.get("master_link_status") == "up"
-            and info_prim.get("connected_slaves", 0) >= 1):
+    sincronizada = (info_rep.get("role") == "slave" and info_rep.get("master_link_status") == "up"
+                    and info_prim.get("connected_slaves", 0) >= 1)
+    if not sincronizada:
+        return "pendente"
+    # a etapa so esta "feita" com a mesma prova do make conferir e=9: a queda e a
+    # volta (sync_full + sync_partial_ok >= 2), o contador gravado na queda na
+    # replica, e a conclusao do aluno (resposta:etapa9) conferindo.
+    try:
+        stats = prim.info("stats")
+        syncs = int(stats.get("sync_full", 0)) + int(stats.get("sync_partial_ok", 0))
+        contador = int(rep.get("etapa9:contador") or 0)
+        resp = prim.hgetall("resposta:etapa9")
+    except Exception:                            # noqa: BLE001
+        return "pendente"
+    conclusao_ok = (str(resp.get("acks_no_ar", "")).strip() == "1"
+                    and str(resp.get("acks_na_queda", "")).strip() == "0")
+    if syncs >= 2 and contador > 0 and conclusao_ok:
         return "feita"
     return "pendente"
 
@@ -418,6 +434,49 @@ def mudanca_no_mongo():
 
 
 
+ONDE_RESPOSTA = {
+    2: "respostas (_id: etapa2)",
+    3: "resposta:etapa3",
+    4: "no (:Resposta {etapa: 4})",
+    5: "tabela respostas (etapa = 5)",
+    6: "tabela respostas (etapa = 6)",
+}
+
+
+def _mesma_resposta(obtido, esperado):
+    """Compara a resposta do aluno com a esperada TOLERANDO o tipo numerico:
+    o mongosh grava numero como double (9 vira 9.0), o cqlsh como int. Assim
+    9, 9.0 e "9" conferem entre si; fora de numero, compara texto."""
+    def num(x):
+        try:
+            f = float(x)
+        except (TypeError, ValueError):
+            return None
+        return int(f) if f == int(f) else f
+    a, b = num(obtido), num(esperado)
+    if a is not None and b is not None:
+        return a == b
+    return str(obtido).strip() == str(esperado).strip()
+
+
+def resposta_confere(e):
+    """Le, EM SILENCIO, a resposta que SO o aluno grava (o mesmo leitor do
+    pergunta_do_aluno) para o make status. True = conferiu; False = falta,
+    nao bate, ou nao deu para ler. Etapa sem resposta propria conta como OK."""
+    leitor = {
+        2: _resp_mongo, 3: _resp_redis, 4: _resp_neo4j,
+        5: _resp_cassandra, 6: _resp_clickhouse,
+    }.get(e)
+    if leitor is None:
+        return True
+    u, r = universo()
+    try:
+        _pergunta, _onde, obtido, esperado = leitor(u, r)
+    except Exception:                                   # noqa: BLE001
+        return False
+    return obtido is not None and _mesma_resposta(obtido, esperado)
+
+
 def pergunta_do_aluno(e):
     """A etapa so passa com um resultado que SO o aluno grava.
 
@@ -436,18 +495,20 @@ def pergunta_do_aluno(e):
     }.get(e)
     if leitor is None:
         return
+    onde = ONDE_RESPOSTA.get(e, "o lugar da sua resposta")
     u, r = universo()
     try:
         pergunta, onde, obtido, esperado = leitor(u, r)
-    except Exception:                                   # noqa: BLE001
-        # o banco caiu no meio da leitura da resposta: as conferencias acima
-        # ja apontaram o problema; aqui so nao dizemos nada.
+    except Exception as exc:                            # noqa: BLE001
+        # ler a resposta falhou (banco caiu, tabela sumiu): isso REPROVA a
+        # etapa - sem ler nao da para dizer que o aluno respondeu certo.
+        falhou("não consegui ler a sua resposta em %s: %s" % (onde, str(exc)[:80]))
         return
     nota("A sua vez (secao «Sua vez: grave a sua resposta» do roteiro):")
     if obtido is None:
         falhou("%s: voce ainda nao gravou a sua resposta em %s. Escreva a consulta, "
                "rode e grave o resultado (secao «Sua vez: grave a sua resposta»)" % (pergunta, onde))
-    elif str(obtido).strip() == str(esperado).strip():
+    elif _mesma_resposta(obtido, esperado):
         passou("%s: a sua resposta (%s) confere" % (pergunta, obtido))
     else:
         falhou("%s: a resposta gravada em %s (%s) nao confere. Revise a sua consulta e grave de "
@@ -472,10 +533,11 @@ def _resp_redis(u, r):
                      decode_responses=True, socket_timeout=8)
     rd.ping()
     obtido = rd.get("resposta:etapa3")
-    hist = {p["id"]: {p["device_id"]} for p in u.pessoas}
-    for ped in u.pedidos:
-        hist[ped["id_pessoa"]].add(ped["auditoria"]["device_id"])
-    esperado = sum(1 for devs in hist.values() if len(devs) > 1)
+    # o esperado vem do PROPRIO Redis (SCAN + SCARD), como o roteiro manda contar.
+    # Assim quem resolveu o chamado j1 - que acerta um device:hist no Redis - nao
+    # e reprovado por uma diferenca que vive no Redis e nao no universo do gerador.
+    esperado = sum(1 for k in rd.scan_iter(match="device:hist:*", count=500)
+                   if rd.scard(k) > 1)
     return ("pessoas que usaram mais de um dispositivo", "resposta:etapa3", obtido, esperado)
 
 
@@ -659,6 +721,27 @@ def etapa9():
         falhou("a chave etapa9:prova não está igual nos dois nós (2. Replicação em ação: escreva etapa9:prova "
                "no primário e confira na réplica)")
 
+    # prova de que a réplica REALMENTE caiu e voltou. Cada (re)sincronização
+    # conta em sync_full/sync_partial_ok no primário: só a inicial dá 1, a volta
+    # depois da queda leva o total a >= 2. E o que foi gravado durante a queda
+    # (o INCR etapa9:contador) tem de aparecer na réplica quando ela ressincroniza.
+    stats = prim.info("stats")
+    syncs = int(stats.get("sync_full", 0)) + int(stats.get("sync_partial_ok", 0))
+    if syncs >= 2:
+        passou("a réplica caiu e ressincronizou: sync_full + sync_partial_ok = %d no primário" % syncs)
+    else:
+        falhou("não há prova da queda: sync_full + sync_partial_ok = %d no primário (esperado ≥ 2). Derrube "
+               "a réplica e religue-a (3. A réplica cai no meio da gravação)" % syncs)
+    try:
+        contador = int(rep.get("etapa9:contador") or 0)
+    except Exception:                                   # noqa: BLE001
+        contador = 0
+    if contador > 0:
+        passou("o que foi gravado durante a queda chegou à réplica quando ela voltou: etapa9:contador = %d" % contador)
+    else:
+        falhou("etapa9:contador não chegou à réplica (3. A réplica cai: deixe o INCR etapa9:contador rodando "
+               "durante a queda e religue a réplica)")
+
     # a conclusão do aluno sobre o nível de consistência quando a réplica cai
     nota("A sua vez (seção «Sua vez: grave a conclusão» do roteiro):")
     resp = prim.hgetall("resposta:etapa9")
@@ -735,7 +818,7 @@ def cmd_status():
     u, r = universo()
     linhas[0] = "   ".join([item(True, "Docker"), item(True, "caixa de ferramentas"),
                             item(True, "gerador (semente %s)" % u.semente)])
-    linhas[1] = "%sleitura e experimentos: confira pelo roteiro (e por make conferir e=1)%s" % (C, F)
+    linhas[1] = "%se experimentos: confira pelo roteiro (e por make conferir e=1)%s" % (C, F)
 
     for e in sorted(BANCOS):
         b = BANCOS[e]
@@ -744,9 +827,16 @@ def cmd_status():
         if est == "healthy" and s not in SEM_REDE:
             olhado = olhar_banco(e)
             n = len(olhado["itens"])
-            if olhado["certo"]:
+            if olhado["certo"] and resposta_confere(e):
                 situacao[e] = "feita"
-                linhas[e] = "   ".join([item(True, "no ar"), item(True, "populado, igual ao gerador (%d conferências)" % n)])
+                linhas[e] = "   ".join([item(True, "no ar"),
+                                        item(True, "populado, igual ao gerador (%d conferências)" % n),
+                                        item(True, "sua resposta (seção Sua vez)")])
+            elif olhado["certo"]:
+                situacao[e] = "pendente"
+                linhas[e] = "   ".join([item(True, "no ar"),
+                                        item(True, "populado, igual ao gerador (%d conferências)" % n),
+                                        item(False, "falta a sua resposta (seção Sua vez)")])
             elif olhado["populado"]:
                 situacao[e] = "pendente"
                 ruins = sum(1 for i in olhado["itens"] if not i[1]) + (1 if olhado["erro"] else 0)
@@ -787,10 +877,11 @@ def cmd_status():
     rep = olhar_replica()
     situacao[9] = rep
     if rep == "feita":
-        linhas[9] = "   ".join([item(True, "réplica no ar"), item(True, "sincronizada com o primário")])
+        linhas[9] = "   ".join([item(True, "réplica no ar"),
+                                item(True, "sincronizada; queda provada e conclusão gravada")])
     elif rep == "pendente":
         linhas[9] = "   ".join([item(True, "réplica no ar"),
-                                item(False, "ainda sincronizando com o primário (make logs s=redis_replica)")])
+                                item(False, "falta sincronizar, provar a queda ou a sua resposta (seção Sua vez)")])
     else:
         linhas[9] = "%sréplica e consistência: suba a réplica (make replica) e confira (make conferir e=9)%s" % (C, F)
 

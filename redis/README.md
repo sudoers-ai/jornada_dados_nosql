@@ -154,7 +154,6 @@ Varra as chaves `device:hist:*` com `SCAN` (nunca `KEYS *`), conte com `SCARD`
 quantas têm mais de um item e grave o total numa chave sua, a
 `resposta:etapa3` — troque `<SEU_NUMERO>` pelo valor que achou:
 
-<!-- teste: docker exec sudoers_redis sh -c 'n=0; for k in $(redis-cli -a sudoers --no-auth-warning --scan --pattern "device:hist:*"); do c=$(redis-cli -a sudoers --no-auth-warning SCARD "$k"); [ "$c" -gt 1 ] && n=$((n+1)); done; redis-cli -a sudoers --no-auth-warning SET resposta:etapa3 "$n"' -->
 ```bash
 docker exec -it sudoers_redis redis-cli -a sudoers SET resposta:etapa3 <SEU_NUMERO>
 ```
