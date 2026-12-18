@@ -464,7 +464,9 @@ Depois da trilha, vem o trabalho de verdade: alguém da empresa abre um chamado,
 problema aparece **no seu ambiente**. São 9 chamados em três níveis: 🟢 Júnior
 (`j1` a `j3`), 🟡 Pleno (`p1` a `p3`) e 🔴 Sênior (`s1` a `s3`). Por enquanto,
 estão prontos os do Júnior, que pedem as etapas 2 a 4 feitas (MongoDB, Redis e Neo4j
-no ar e populados).
+no ar e populados), e os do Sênior, que pedem também a etapa 5 (Cassandra) e a caixa de
+ferramentas (`make ferramentas`). No Sênior, a correção é uma decisão sua, e a conferência
+pode levar alguns minutos: a do `s2` derruba o Cassandra de propósito.
 
 | Comando | O que faz |
 |---|---|
@@ -474,7 +476,7 @@ no ar e populados).
 | `make conferir c=j1` | resolveu? sem estragar o resto? |
 | `make cenario c=0` | desfaz os chamados abertos (os seus arquivos ficam) |
 
-Você resolve dentro dos bancos (`mongosh`, `redis-cli`, `cypher-shell`), e o que o chamado
+Você resolve dentro dos bancos (`mongosh`, `redis-cli`, `cypher-shell`, `cqlsh`), e o que o chamado
 precisa de você fica em `chamados/`. Recarregar os bancos (`make seed-…`) não resolve
 chamado nenhum, e o `make conferir` percebe quando a correção estraga o resto.
 

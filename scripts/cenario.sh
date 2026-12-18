@@ -41,7 +41,7 @@ FALHAS=""
 passou() { echo -e "  ${V}✅${F} $*"; }
 falhou() { echo -e "  ${R}❌${F} $*"; [ -n "$FALHAS" ] || FALHAS="$*"; }
 recusa() { echo; echo -e "${R}❌ $*${F}"; exit 1; }          # falta um pre-requisito
-perfil() { case "$1" in mongodb) echo documento ;; redis) echo chavevalor ;; neo4j) echo grafo ;; *) echo tudo ;; esac; }
+perfil() { case "$1" in mongodb) echo documento ;; redis) echo chavevalor ;; neo4j) echo grafo ;; cassandra) echo widecolumn ;; *) echo tudo ;; esac; }
 precisa_no_ar() {   # servicos do comum.sh: mongodb, redis, neo4j...
   local s e fora="" subir=""
   for s in "$@"; do
@@ -54,6 +54,18 @@ SENHA="${SUDOERS_PASS:-sudoers}"; NEO="${NEO4J_AUTH:-neo4j/sudoers123}"
 redis_cmd() { docker exec sudoers_redis redis-cli -a "$SENHA" --no-auth-warning "$@" 2>/dev/null; }
 mongo_js()  { docker exec sudoers_mongo mongosh --quiet -u "${SUDOERS_USER:-sudoers}" -p "$SENHA" --authenticationDatabase admin liga_sudoers --eval "$1" 2>/dev/null; }
 cypher()    { docker exec sudoers_neo4j cypher-shell -u "${NEO%%/*}" -p "${NEO#*/}" --format plain "$1" 2>/dev/null | tail -n +2 | tr -d '"'; }
+# o Cassandra (Senior): cql devolve a saida do cqlsh, com o erro; cql_json, as linhas de um SELECT JSON;
+# cql_csv "ks.tabela (col1, col2)", a tabela inteira em CSV (o COPY do cqlsh, sem cabecalho)
+cql()       { docker exec sudoers_cassandra cqlsh -e "$1" 2>&1; }
+cql_json()  { cql "$1" | sed -n 's/^ *\({.*}\) *$/\1/p'; }
+cql_csv()   { docker exec sudoers_cassandra sh -c "cqlsh -e \"COPY $1 TO '/tmp/cenario.csv'\" >/dev/null 2>&1 && cat /tmp/cenario.csv; rm -f /tmp/cenario.csv" | tr -d '\r'; }
+cql_trilha() {   # as contagens das tabelas da etapa 5, para conferir que o chamado nao estragou a trilha
+  local t n
+  for t in pedidos_por_pessoa eventos_por_pessoa eventos_por_dia; do
+    n=$(cql_json "SELECT JSON count(*) AS n FROM liga_sudoers.$t" | grep -oE '[0-9]+')
+    printf '%s=%s ' "$t" "${n:-?}"
+  done
+}
 # um arquivo do aluno em chamados/: guarda a versao anterior, se for diferente
 entregar() {   # entregar <arquivo> <conteudo>
   mkdir -p chamados

@@ -15,8 +15,9 @@ Para quem mantém o repositório. O aluno usa só os comandos do README.
 | `conferir.sh` | chama `passou "…"` e `falhou "…"` para cada coisa que precisa estar certa |
 
 Os três `.sh` rodam dentro do motor, `scripts/cenario.sh` (bash puro, como o do `jornada_dados`),
-com as funções `precisa_no_ar`, `redis_cmd`, `mongo_js`, `cypher` e `entregar` (escreve um arquivo
-em `chamados/` guardando a versão anterior do aluno). O estado fica em `.cenarios/` e `chamados/`,
+com as funções `precisa_no_ar`, `redis_cmd`, `mongo_js`, `cypher`, `cql` (e `cql_json`, `cql_csv`,
+`cql_trilha`, para o Cassandra) e `entregar` (escreve um arquivo em `chamados/` guardando a versão
+anterior do aluno). O estado fica em `.cenarios/` e `chamados/`,
 os dois fora do git.
 
 ## As regras
@@ -42,6 +43,33 @@ A conferência reprova também quem resolve estragando: apagar o histórico (`j1
 outra pessoa (`j1`), apagar os carrinhos ou dar prazo maior que 1 hora (`j2`), pôr conta a mais na
 lista (`j3`).
 
+## Os três do Sênior
+
+O chamado conta o sintoma; a causa e a correção são decisão do aluno. As dicas orientam, apontam o
+lugar e quase entregam, sem a resposta pronta. Pedem também a etapa 5 (Cassandra no ar e populado), e o
+`s3`, a caixa de ferramentas (`make ferramentas`).
+
+| | O defeito | O que o `abrir.sh` faz |
+|---|---|---|
+| `s1` | a tabela tem a chave de partição errada para a consulta do dia | cria `liga_sudoers.entregas` com partição por `id_pedido`: uma entrega por pedido da trilha, com transportadora e status sorteados (só existem nela) |
+| `s2` | o keyspace grava sem commitlog (`durable_writes = false`) | cria `liga_caixa.pedidos_confirmados` com os 400 pedidos mais recentes e uma autorização sorteada, descarrega em disco todos menos os 15 últimos, escreve o registro do caixa em `chamados/s2.log` e derruba o Cassandra (`docker kill`, como queda de energia) |
+| `s3` | o Redis ficou diferente do MongoDB depois de uma queda | guarda o ranking e as métricas do dia, desfaz no Redis metade de 10 vendas recentes e conta a outra metade duas vezes, apaga uma chave de faturamento e um produto do ranking, e entrega o esqueleto da rotina em `chamados/s3.py` |
+
+Nenhum atalho resolve: o `make seed-cassandra` não toca em `entregas` nem em `liga_caixa`, o `make
+limpar` apaga o que o chamado criou (a conferência manda abrir de novo), e o `make seed-redis` não
+escreve a rotina do `s3`. A conferência do `s1` roda a consulta do painel, sem `ALLOW FILTERING`, em
+quatro dias, e confere a ordem, as colunas, a falta de índice e cada entrega (por um hash da linha). A
+do `s2` compara a tabela com o registro, exige `durable_writes` e, se o resto passou, grava 5 pedidos de
+teste, espera 15 segundos (o `commitlog_sync` periódico grava no disco a cada 10), derruba o Cassandra
+e confere que eles e os confirmados continuam lá (de 1 a 3 minutos). A do `s3` provoca uma queda nova,
+sorteada, planta carrinhos vivos, roda a rotina duas vezes (`docker compose run --rm seeder python
+chamados/s3.py`) e compara o Redis com o MongoDB, chave por chave. Os três conferem também que as tabelas da trilha (ou o resto do Redis) não mudaram.
+
+Também reprovam: índice em `dia`, chave que perde a ordem do horário ou que junta entregas, recriar
+a tabela sem guardar as linhas (`s1`); regravar os pedidos sem corrigir a causa, ou antes dela,
+corrigir sem trazer os pedidos de volta (`s2`); rotina que soma de novo na segunda vez, que só repõe o
+que falta, que esquece uma das chaves ou que recarrega o Redis do zero (`s3`).
+
 ## Testar
 
 ```bash
@@ -49,4 +77,6 @@ make testar-cenarios            # abre, reprova, pede as 3 dicas e desfaz cada c
 make testar-cenarios s=PASTA    # e roda PASTA/<c>.sh (a solução) e confere que passa
 ```
 
-Se existir `PASTA/<c>.limpar.sh`, ele roda depois da solução. O teste guarda e devolve o estado do aluno.
+Se existir `PASTA/<c>.limpar.sh`, ele roda depois da solução. Cada `PASTA/<c>.errada*.sh` é uma solução
+errada ou pela metade: o teste abre o chamado de novo, roda a errada e confere que ela é recusada.
+O teste guarda e devolve o estado do aluno (`.cenarios/` e `chamados/`).

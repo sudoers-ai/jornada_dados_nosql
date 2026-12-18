@@ -119,7 +119,10 @@
 
 ### 11) Chamados do dia a dia
 
-* [ ] `make cenarios` lista os chamados do Júnior
+* [ ] `make cenarios` lista os chamados do Júnior e do Sênior
 * [ ] `make conferir c=j1`: **Chamado j1 resolvido**
 * [ ] `make conferir c=j2`: resolvido
 * [ ] `make conferir c=j3`: resolvido
+* [ ] `make conferir c=s1`: resolvido
+* [ ] `make conferir c=s2`: resolvido (a conferência derruba o Cassandra e espera ele voltar)
+* [ ] `make conferir c=s3`: resolvido
