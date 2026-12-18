@@ -10,7 +10,10 @@
 # o checksum (veja checar_familia.py).
 #
 # Alvos oferecidos: instalar, atualizar, restaurar-momento, conferir-momento,
-# liga-momento-instalado. O curso continua dono de subir, derruba, etc.
+# liga-momento-instalado, liga-env. O curso continua dono de subir, derruba, etc.
+# O liga-env grava FAMILIA e MOMENTO no .env do curso (de forma idempotente)
+# para o "docker compose" cru, escrito nos READMEs, funcionar num shell limpo;
+# instalar, subir e restaurar-momento ja o chamam.
 # ==========================================================================
 
 # --- o curso pode sobrescrever ANTES do include ---
@@ -49,7 +52,11 @@ export MOMENTO
 # nome do projeto compose (para achar o volume do banco); so e lido quando usado
 LIGA_PROJETO = $(shell $(DC) config 2>/dev/null | sed -n 's/^name: *//p' | head -1)
 
-.PHONY: instalar atualizar restaurar-momento conferir-momento liga-momento-instalado liga-aviso liga-construir
+.PHONY: instalar atualizar restaurar-momento conferir-momento liga-momento-instalado liga-aviso liga-construir conferir-videos liga-env
+
+# O "subir" e do curso, mas acrescentamos liga-env como pre-requisito para que
+# o .env ganhe FAMILIA e MOMENTO antes de qualquer "docker compose" cru.
+subir: liga-env
 
 # --- grava a trava no primeiro uso ---
 .liga.lock:
@@ -63,7 +70,7 @@ liga-aviso:
 	  echo "  Aviso: ha versao nova (familia $(FAMILIA_DECL), momento $(MOMENTO_DECL)). Para trocar: make atualizar"; \
 	fi
 
-instalar: .liga.lock liga-aviso ## baixa as imagens da familia fixada (ou constroi da copia local)
+instalar: .liga.lock liga-aviso liga-env ## baixa as imagens da familia fixada (ou constroi da copia local)
 	@if [ "$(LIGA_CONSTRUIR)" = "1" ]; then \
 	  $(MAKE) --no-print-directory liga-construir; \
 	else \
@@ -97,7 +104,7 @@ atualizar: ## troca para a versao nova do liga.versao (recusa com chamado aberto
 	@FAMILIA='$(FAMILIA_DECL)' MOMENTO='$(MOMENTO_DECL)' $(DC) pull
 	@$(MAKE) --no-print-directory restaurar-momento SIM=1
 
-restaurar-momento: ## recarrega o momento (APAGA o banco; SIM=1 pula a confirmacao)
+restaurar-momento: liga-env ## recarrega o momento (APAGA o banco; SIM=1 pula a confirmacao)
 	@if [ "$(SIM)" != "1" ]; then \
 	  echo "  Isto APAGA o banco e recarrega o momento $(MOMENTO)."; \
 	  printf "  Para confirmar, digite SIM: "; read r; \
@@ -128,3 +135,30 @@ conferir-momento: ## confere se o banco carregado bate com o momento do curso
 	  eval "$$conf" || { echo "  X o banco nao bate com o momento $(MOMENTO)."; exit 1; }; \
 	fi; \
 	echo "  OK banco confere com o momento $(MOMENTO)."
+
+# --- confere as secoes de video (etapas, chamados, apoio, aprofundar) ---
+# roda o gerador em modo conferencia; so faz algo se o curso tiver videos.yml.
+# o testar-docs do curso chama este alvo. Peca comum: nao edite no curso.
+conferir-videos: ## confere que as secoes de video batem com o catalogo (so com videos.yml)
+	@if [ -f videos.yml ]; then \
+	  python3 gerar_videos.py --conferir; \
+	else \
+	  echo "  (sem videos.yml: nada a conferir)"; \
+	fi
+
+# --- grava FAMILIA e MOMENTO no .env (para o "docker compose" cru dos READMEs)
+# Idempotente: atualiza a linha se ja existe, acrescenta se nao existe, nao
+# duplica e nao mexe nas outras linhas. Cria o .env do .env.example (ou vazio)
+# quando ainda nao ha um. Chamado por instalar, subir e restaurar-momento.
+liga-env: ## grava FAMILIA e MOMENTO no .env para o docker compose cru funcionar
+	@if [ ! -f .env ]; then \
+	  if [ -f .env.example ]; then cp .env.example .env; else : > .env; fi; \
+	fi
+	@for par in 'FAMILIA=$(FAMILIA)' 'MOMENTO=$(MOMENTO)'; do \
+	  chave=$${par%%=*}; \
+	  if grep -q "^$$chave=" .env; then \
+	    sed -i "s|^$$chave=.*|$$par|" .env; \
+	  else \
+	    printf '%s\n' "$$par" >> .env; \
+	  fi; \
+	done
