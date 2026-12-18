@@ -71,6 +71,14 @@ BANCOS = {
 }
 ETAPA_VIZ = 8
 
+# Etapas que CONTAM para a disciplina e as EXTRA (opcionais, aprofundam o
+# assunto). As de leitura/preparacao (0 e 1) nao entram nessa conta. Esta e a
+# unica regra de "trilha concluida": basta ter feito as que contam.
+CONTA = {2, 3, 4, 5, 9}
+EXTRA = {6, 7, 8}
+MARCA = {0: "leitura", 1: "leitura", 2: "conta", 3: "conta", 4: "conta",
+         5: "conta", 6: "extra", 7: "extra", 8: "extra", 9: "conta"}
+
 falhas = avisos = 0
 
 
@@ -144,6 +152,17 @@ def subir(b):
     return "docker compose --profile %s up -d; ou a aula inteira, make aula a=%s" % (b["perfil"], b["perfil"])
 
 
+def como_subir(e):
+    """O comando que sobe o banco/serviço da etapa (para o 'faça agora')."""
+    if e in BANCOS:
+        return "make aula a=%s" % BANCOS[e]["perfil"]
+    if e == ETAPA_VIZ:
+        return "docker compose --profile viz up -d"
+    if e == 9:
+        return "make replica"
+    return "make tudo"
+
+
 # --------------------------------------------------------------------------
 # Leitura do ambiente (tudo aqui so le)
 # --------------------------------------------------------------------------
@@ -181,6 +200,29 @@ def olhar_banco(e):
     populado = bool(itens) and itens[0][2] not in (0, None) and not (erro and not any(i[1] for i in itens))
     return dict(itens=itens, erro=erro, populado=populado,
                 certo=populado and erro is None and all(i[1] for i in itens))
+
+
+def olhar_replica():
+    """Estado da etapa 9 (replica) para o placar. So le. Devolve a situacao:
+    "feita" (replica no ar e sincronizada), "pendente" (no ar, ainda nao
+    sincronizou) ou "nova" (a replica nem subiu)."""
+    import redis
+    if not no_ar(BANCOS[3]["servico"]):          # sem o Redis primario nao ha replica
+        return "nova"
+    senha = os.getenv("REDIS_PASS", "sudoers")
+    try:
+        prim = redis.Redis(host=os.getenv("REDIS_HOST", "redis"), password=senha,
+                           decode_responses=True, socket_timeout=5)
+        info_prim = prim.info("replication")
+        rep = redis.Redis(host=os.getenv("REDIS_REPLICA_HOST", "redis_replica"),
+                          password=senha, decode_responses=True, socket_timeout=5)
+        info_rep = rep.info("replication")
+    except Exception:                            # noqa: BLE001
+        return "nova"                            # a replica ainda nao subiu
+    if (info_rep.get("role") == "slave" and info_rep.get("master_link_status") == "up"
+            and info_prim.get("connected_slaves", 0) >= 1):
+        return "feita"
+    return "pendente"
 
 
 def responde(url, esperado=None, limite=5, insistir=0, aviso=None):
@@ -742,10 +784,20 @@ def cmd_status():
     situacao[ETAPA_VIZ] = "feita" if painel else ("nova" if viz == "ausente" else "pendente")
     linhas[ETAPA_VIZ] = "   ".join([item(painel, "painel Streamlit no ar"), item(mb, "Metabase no ar")])
 
-    linhas[9] = "%sréplica e consistência: suba a réplica (make replica) e confira (make conferir e=9)%s" % (C, F)
+    rep = olhar_replica()
+    situacao[9] = rep
+    if rep == "feita":
+        linhas[9] = "   ".join([item(True, "réplica no ar"), item(True, "sincronizada com o primário")])
+    elif rep == "pendente":
+        linhas[9] = "   ".join([item(True, "réplica no ar"),
+                                item(False, "ainda sincronizando com o primário (make logs s=redis_replica)")])
+    else:
+        linhas[9] = "%sréplica e consistência: suba a réplica (make replica) e confira (make conferir e=9)%s" % (C, F)
 
     for e, nome, _, _ in ETAPAS:
-        print("  %s%d %-11s%s  %s" % (N, e, nome, F, linhas[e]))
+        print("  %s%d %-11s%s %s%-7s%s %s" % (N, e, nome, F, C, MARCA[e], F, linhas[e]))
+    print("  %scontam para a disciplina: etapas 2 a 5 e 9.   extra (opcional, aprofunda o assunto): 6, 7 e 8.%s"
+          % (C, F))
     print()
 
     # ------------------------------------------------------------------
@@ -757,10 +809,13 @@ def cmd_status():
         etapas = [str(e) for e in etapas]
         return etapas[0] if len(etapas) == 1 else "%s e %s" % (", ".join(etapas[:-1]), etapas[-1])
 
-    pendentes = [e for e in sorted(situacao) if situacao[e] == "pendente"]
-    prontas = [e for e in sorted(situacao) if situacao[e] == "feita"]
-    novas = [e for e in sorted(situacao) if situacao[e] == "nova"]
-    guardadas = [e for e in sorted(situacao) if situacao[e] == "guardada"]
+    # A conclusao da trilha olha SO as etapas que contam (2 a 5 e 9). As extras
+    # (6, 7 e 8) aparecem marcadas, mas nao prendem a conclusao.
+    conta = {e: situacao[e] for e in situacao if e in CONTA}
+    pendentes = [e for e in sorted(conta) if conta[e] == "pendente"]
+    prontas = [e for e in sorted(conta) if conta[e] == "feita"]
+    novas = [e for e in sorted(conta) if conta[e] == "nova"]
+    guardadas = [e for e in sorted(conta) if conta[e] == "guardada"]
     detalhar = None
 
     if not pendentes and not prontas and not guardadas:
@@ -785,16 +840,20 @@ def cmd_status():
         print("     %so roteiro é quem guia, e cada um termina com o make conferir e=N da etapa.%s" % (C, F))
         if novas:
             e = novas[0]
-            como = "make aula a=%s" % BANCOS[e]["perfil"] if e in BANCOS else "docker compose --profile viz up -d"
+            como = como_subir(e)
             print("     Depois, a próxima a subir é a etapa %d - %s: %s (%s)" % (e, ETAPAS[e][2], roteiro(e), como))
         elif not guardadas:
-            print("     %s🏁 Não falta subir nada.%s Terminou os roteiros? Agora são os desafios: %s" % (V, F, DESAFIOS))
+            print("     %s🏁 Trilha concluída: as etapas que contam para a disciplina (2 a 5 e 9) estão feitas.%s"
+                  % (V, F))
+            print("     %sAs extras (6, 7 e 8) são opcionais e aprofundam o assunto; não prendem a conclusão.%s"
+                  % (C, F))
+            print("     Terminou os roteiros? Agora são os desafios: %s" % DESAFIOS)
         detalhar = prontas[0]
     else:
         print("  %s➡️  Nenhum banco no ar agora.%s" % (N, F))
         if novas:
             e = novas[0]
-            como = "make aula a=%s" % BANCOS[e]["perfil"] if e in BANCOS else "docker compose --profile viz up -d"
+            como = como_subir(e)
             print("     A próxima etapa que ainda não subiu é a %d - %s: %s (%s)" % (e, ETAPAS[e][2], roteiro(e), como))
             detalhar = e
         else:

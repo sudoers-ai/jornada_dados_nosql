@@ -252,21 +252,23 @@ Depois da Opção A (`make tudo`), a resposta é esta:
   serviços  5 de 5 bancos no ar
    ● mongodb   ● redis   ● neo4j   ● cassandra   ● clickhouse   |   ● streamlit   ● metabase
 
-  0 ambiente     ✅ Docker   ✅ caixa de ferramentas   ✅ gerador (semente 42)
-  1 gerador      leitura e experimentos: confira pelo roteiro (e por make conferir e=1)
-  2 mongodb      ✅ no ar   ✅ populado, igual ao gerador (9 conferências)
-  3 redis        ✅ no ar   ✅ populado, igual ao gerador (7 conferências)
-  4 neo4j        ✅ no ar   ✅ populado, igual ao gerador (6 conferências)
-  5 cassandra    ✅ no ar   ✅ populado, igual ao gerador (4 conferências)
-  6 clickhouse   ✅ no ar   ✅ populado, igual ao gerador (6 conferências)
-  7 integração   opcional: precisa do repositório jornada_dados no ar
-  8 dataviz      ✅ painel Streamlit no ar   ✅ Metabase no ar
+  0 ambiente    leitura ✅ Docker   ✅ caixa de ferramentas   ✅ gerador (semente 42)
+  1 gerador     leitura leitura e experimentos: confira pelo roteiro (e por make conferir e=1)
+  2 mongodb     conta   ✅ no ar   ✅ populado, igual ao gerador (9 conferências)
+  3 redis       conta   ✅ no ar   ✅ populado, igual ao gerador (7 conferências)
+  4 neo4j       conta   ✅ no ar   ✅ populado, igual ao gerador (6 conferências)
+  5 cassandra   conta   ✅ no ar   ✅ populado, igual ao gerador (4 conferências)
+  6 clickhouse  extra   ✅ no ar   ✅ populado, igual ao gerador (6 conferências)
+  7 integração  extra   opcional: precisa do repositório jornada_dados no ar
+  8 dataviz     extra   ✅ painel Streamlit no ar   ✅ Metabase no ar
+  9 replica     conta   réplica e consistência: suba a réplica (make replica) e confira (make conferir e=9)
+  contam para a disciplina: etapas 2 a 5 e 9.   extra (opcional, aprofunda o assunto): 6, 7 e 8.
 
-  ➡️  No ar e prontas para estudar: etapas 2, 3, 4, 5, 6 e 8.
+  ➡️  No ar e prontas para estudar: etapas 2, 3, 4 e 5.
      Siga os roteiros na ordem da trilha: gerador/README.md (etapa 1, de leitura), depois mongodb/README.md, e assim por diante.
      O ambiente mostra que o banco está no ar e populado, e não até onde você leu:
      o roteiro é quem guia, e cada um termina com o make conferir e=N da etapa.
-     🏁 Não falta subir nada. Terminou os roteiros? Agora são os desafios: desafios/desafios.md
+     Depois, a próxima a subir é a etapa 9 - Réplica e consistência (Redis): replica/README.md (make replica)
   O detalhe de uma etapa, item por item: make conferir e=2   (de 0 a 9)
 ```
 
@@ -356,17 +358,22 @@ memória e confere cada contagem. Se algo divergir, ele diz exatamente o quê.
 Cada pasta é uma **parada da trilha** e tem o seu próprio README, com a teoria
 e os comandos daquele paradigma. Siga na ordem:
 
-| # | Pasta | O que você faz lá |
-|---|---|---|
-| 1 | [`gerador/`](./gerador/README.md) | Entende a semente e o universo compartilhado |
-| 2 | [`mongodb/`](./mongodb/README.md) | Documento: schema flexível, embedding, Change Streams |
-| 3 | [`redis/`](./redis/README.md) | Chave-valor: 8 estruturas, TTL, Streams |
-| 4 | [`neo4j/`](./neo4j/README.md) | Grafo: acha o anel de fraude |
-| 5 | [`cassandra/`](./cassandra/README.md) | Wide-column: modelagem por consulta |
-| 6 | [`clickhouse/`](./clickhouse/README.md) | Colunar: agregação e compressão |
-| 7 | [`integracao/`](./integracao/README.md) | Vira **origem** do `jornada_dados` |
-| 8 | [`viz/`](./viz/README.md) | Dataviz: o painel comparativo |
-| 9 | [`desafios/`](./desafios/desafios.md) | Desafios Júnior, Pleno e Sênior |
+| # | Pasta | O que você faz lá | Conta para a disciplina? |
+|---|---|---|---|
+| 1 | [`gerador/`](./gerador/README.md) | Entende a semente e o universo compartilhado | leitura/preparação |
+| 2 | [`mongodb/`](./mongodb/README.md) | Documento: schema flexível, embedding, Change Streams | ✅ conta |
+| 3 | [`redis/`](./redis/README.md) | Chave-valor: 8 estruturas, TTL, Streams | ✅ conta |
+| 4 | [`neo4j/`](./neo4j/README.md) | Grafo: acha o anel de fraude | ✅ conta |
+| 5 | [`cassandra/`](./cassandra/README.md) | Wide-column: modelagem por consulta | ✅ conta |
+| 6 | [`clickhouse/`](./clickhouse/README.md) | Colunar: agregação e compressão | 🔹 extra (opcional) |
+| 7 | [`integracao/`](./integracao/README.md) | Vira **origem** do `jornada_dados` | 🔹 extra (opcional) |
+| 8 | [`viz/`](./viz/README.md) | Dataviz: o painel comparativo | 🔹 extra (opcional) |
+| 9 | [`replica/`](./replica/README.md) | Réplica e consistência: réplica do Redis, `WAIT`, consistência eventual | ✅ conta |
+| — | [`desafios/`](./desafios/desafios.md) | Desafios Júnior, Pleno e Sênior (depois da trilha) | — |
+
+> **Contam para a disciplina as etapas 2 a 5 e a 9.** As etapas 6, 7 e 8 são
+> **extras**: continuam na trilha, são **opcionais** e aprofundam o assunto —
+> não é preciso fazê-las para concluir a disciplina.
 
 Material de apoio:
 
@@ -403,15 +410,17 @@ vez**: fez a do MongoDB ontem, derrubou no fim, e hoje subiu a do Redis
    ○ mongodb   ● redis   ○ neo4j   ○ cassandra   ○ clickhouse   |   ○ streamlit   ○ metabase
    ● no ar   ○ fora do ar (é o normal para quem sobe uma aula por vez: make aula a=...)
 
-  0 ambiente     ✅ Docker   ✅ caixa de ferramentas   ✅ gerador (semente 42)
-  1 gerador      leitura e experimentos: confira pelo roteiro (e por make conferir e=1)
-  2 mongodb      fora do ar agora; os dados estão guardados (para ver: make aula a=documento)
-  3 redis        ✅ no ar   ✅ populado, igual ao gerador (7 conferências)
-  4 neo4j        ⬜ ainda não subiu   (para subir só este banco: make aula a=grafo)
-  5 cassandra    ⬜ ainda não subiu   (para subir só este banco: make aula a=widecolumn)
-  6 clickhouse   ⬜ ainda não subiu   (para subir só este banco: make aula a=colunar)
-  7 integração   opcional: precisa do repositório jornada_dados no ar
-  8 dataviz      ⬜ painel Streamlit no ar   ⬜ Metabase no ar
+  0 ambiente    leitura ✅ Docker   ✅ caixa de ferramentas   ✅ gerador (semente 42)
+  1 gerador     leitura leitura e experimentos: confira pelo roteiro (e por make conferir e=1)
+  2 mongodb     conta   fora do ar agora; os dados estão guardados (para ver: make aula a=documento)
+  3 redis       conta   ✅ no ar   ✅ populado, igual ao gerador (7 conferências)
+  4 neo4j       conta   ⬜ ainda não subiu   (para subir só este banco: make aula a=grafo)
+  5 cassandra   conta   ⬜ ainda não subiu   (para subir só este banco: make aula a=widecolumn)
+  6 clickhouse  extra   ⬜ ainda não subiu   (para subir só este banco: make aula a=colunar)
+  7 integração  extra   opcional: precisa do repositório jornada_dados no ar
+  8 dataviz     extra   ⬜ painel Streamlit no ar   ⬜ Metabase no ar
+  9 replica     conta   réplica e consistência: suba a réplica (make replica) e confira (make conferir e=9)
+  contam para a disciplina: etapas 2 a 5 e 9.   extra (opcional, aprofunda o assunto): 6, 7 e 8.
 
   ➡️  No ar e pronta para estudar: etapa 3 - Redis, chave-valor: redis/README.md
      O ambiente mostra que o banco está no ar e populado, e não até onde você leu:
