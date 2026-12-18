@@ -8,6 +8,10 @@
 > está na trilha, e `make conferir e=N` confere a etapa `N`, item por item.
 > (A numeração das seções abaixo é a deste checklist; o `N` de cada etapa está
 > escrito no item.)
+>
+> **Contam para a disciplina as etapas 2 a 5 e a 9.** As etapas 6, 7 e 8 são
+> **extras**: continuam na trilha, são **opcionais** e aprofundam o assunto —
+> não é preciso fazê-las para concluir a disciplina.
 
 ### 1) Preparação
 
@@ -29,7 +33,7 @@
 * [ ] Sei a diferença entre `dispositivo` (modelo) e `device_id` (aparelho)
 * [ ] `make conferir e=1`: **Etapa 1 conferida**
 
-### 3) MongoDB — documento
+### 3) MongoDB — documento (etapa 2 — conta para a disciplina)
 
 * [ ] `docker compose --profile documento up -d` sem erro
 * [ ] `sudoers_mongo` está `healthy`
@@ -40,9 +44,10 @@
 * [ ] Vi `IXSCAN` no `explain` do índice esparso
 * [ ] O insert inválido foi **rejeitado** pelo `$jsonSchema` (código 121)
 * [ ] Abri um Change Stream e vi o evento aparecer
+* [ ] Respondi a pergunta da seção **Sua vez** e gravei o resultado na coleção `respostas`
 * [ ] `make conferir e=2`: **Etapa 2 conferida**, sem ⚠️
 
-### 4) Redis — chave-valor
+### 4) Redis — chave-valor (etapa 3 — conta para a disciplina)
 
 * [ ] `docker compose --profile chavevalor up -d` sem erro
 * [ ] Seed rodou e `DBSIZE` > 3000
@@ -52,9 +57,10 @@
 * [ ] Rodei um `GEOSEARCH` e recebi pedidos próximos
 * [ ] `XLEN stream:fraude` bate com o total de fraudes
 * [ ] Entendi por que **nunca** rodar `KEYS *`
+* [ ] Respondi a pergunta da seção **Sua vez** e gravei em `resposta:etapa3`
 * [ ] `make conferir e=3`: **Etapa 3 conferida**
 
-### 5) Neo4j — grafo
+### 5) Neo4j — grafo (etapa 4 — conta para a disciplina)
 
 * [ ] `docker compose --profile grafo up -d` sem erro
 * [ ] Seed reportou `aneis: 6` = `esperado: 6`
@@ -64,9 +70,10 @@
 * [ ] Rodei o `shortestPath` e li a rota salto a salto
 * [ ] **Desenhei o anel na tela** do Browser
 * [ ] Entendi por que `Dispositivo` é nó e não coluna
+* [ ] Respondi a pergunta da seção **Sua vez** e gravei no nó `(:Resposta {etapa: 4})`
 * [ ] `make conferir e=4`: **Etapa 4 conferida** (com `ANEIS detectados por Cypher: 6`)
 
-### 6) Cassandra — wide-column
+### 6) Cassandra — wide-column (etapa 5 — conta para a disciplina)
 
 * [ ] `docker compose --profile widecolumn up -d` (esperei ~60s até `healthy`)
 * [ ] Seed rodou: `eventos_por_pessoa` e `eventos_por_dia` com a **mesma contagem**
@@ -76,9 +83,10 @@
 * [ ] Comparei os tempos no `TRACING` (com e sem partition key)
 * [ ] `INSERT` na tabela de `counter` foi recusado
 * [ ] Entendi o que é **hot partition** e para que serve o `hora_bucket`
+* [ ] Respondi a pergunta da seção **Sua vez** e gravei na tabela `respostas`
 * [ ] `make conferir e=5`: **Etapa 5 conferida**
 
-### 7) ClickHouse — colunar
+### 7) ClickHouse — colunar (etapa 6 — extra, opcional)
 
 * [ ] `docker compose --profile colunar up -d` sem erro
 * [ ] Seed rodou e reportou o fator de compressão
@@ -87,6 +95,7 @@
 * [ ] Comparei `LowCardinality` x `String` no tamanho em disco
 * [ ] Confirmei que a `MATERIALIZED VIEW` bate com a tabela fato
 * [ ] Sei explicar a diferença entre Cassandra e ClickHouse
+* [ ] Respondi a pergunta da seção **Sua vez** e gravei na tabela `respostas`
 * [ ] `make conferir e=6`: **Etapa 6 conferida**
 
 ### 8) Validação geral
@@ -95,7 +104,7 @@
 * [ ] `make status` mostra **5 de 5 bancos no ar** e ✅ nas etapas 2 a 6
 * [ ] Confirmei que `pessoa 1` é a **mesma** nos cinco bancos
 
-### 9) Integração com o `jornada_dados`
+### 9) Integração com o `jornada_dados` (etapa 7 — extra, opcional)
 
 * [ ] O outro repositório está no ar
 * [ ] `make lake-conectar` rodou e `docker exec debezium getent hosts mongodb` resolve
@@ -108,7 +117,7 @@
 * [ ] Fiz um insert no Mongo e capturei o evento no Kafka
 * [ ] `make conferir e=7`: **Etapa 7 conferida** (a Ponte 0, com o apelido certo)
 
-### 10) Dataviz
+### 10) Dataviz (etapa 8 — extra, opcional)
 
 * [ ] Painel abre em http://localhost:8501
 * [ ] As 7 abas carregam sem erro
@@ -116,6 +125,16 @@
 * [ ] Na aba Comparativo, entendi **por que o Redis responde 10**
 * [ ] `docker compose run --rm seeder python tests/teste_viz.py` → `exceptions: 0`
 * [ ] `make conferir e=8`: **Etapa 8 conferida**
+
+### Réplica e consistência (etapa 9 — conta para a disciplina)
+
+* [ ] `make replica` subiu a réplica `sudoers_redis_replica`
+* [ ] `INFO replication` na réplica mostra `master_link_status:up`
+* [ ] Vi o `WAIT 1 300` devolver `1` com a réplica no ar
+* [ ] Derrubei a réplica e vi o `WAIT 1 300` devolver `0` (a escrita no primário não se perdeu)
+* [ ] Religuei a réplica e ela ressincronizou (o dado gravado durante a queda voltou)
+* [ ] Gravei a conclusão em `resposta:etapa9`
+* [ ] `make conferir e=9`: **Etapa 9 conferida**
 
 ### 11) Chamados do dia a dia
 

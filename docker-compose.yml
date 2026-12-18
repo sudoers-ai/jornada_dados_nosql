@@ -109,6 +109,30 @@ services:
       retries: 10
     networks: [nosql_net]
 
+  # --------------------------------------------------------- REPLICA (etapa 9)
+  # Uma replica do Redis acima, SO para a etapa 9 (replica e consistencia).
+  # profiles: ["replica"] -> ela NAO sobe no make tudo nem nas etapas 0 a 8;
+  # so com --profile replica (make replica). Um container a mais, ~15 MB.
+  redis_replica:
+    image: redis:7-alpine
+    container_name: sudoers_redis_replica
+    profiles: ["replica"]
+    # replicaof: vira REPLICA do servico 'redis'. masterauth: a senha do
+    # primario. replica-read-only: replica nao aceita escrita (toda escrita
+    # vai ao primario e desce para ca).
+    command: ["redis-server", "--replicaof", "redis", "6379",
+              "--masterauth", "${SUDOERS_PASS:-sudoers}",
+              "--requirepass", "${SUDOERS_PASS:-sudoers}",
+              "--replica-read-only", "yes"]
+    ports:
+      - "127.0.0.1:${PORTA_REDIS_REPLICA:-6381}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${SUDOERS_PASS:-sudoers}", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks: [nosql_net]
+
   # -------------------------------------------------------------------- GRAFO
   neo4j:
     image: neo4j:5-community

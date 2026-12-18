@@ -146,6 +146,37 @@ docker exec sudoers_cassandra nodetool tablestats liga_sudoers.eventos_por_pesso
 
 Partição gigante = nó sobrecarregado.
 
+## Sua vez: grave a sua resposta
+
+As conferências acima olham só se o banco está **populado** — e o `make tudo`
+já cuida disso sozinho. Esta etapa só passa de verdade quando **você** responde
+uma pergunta e grava o resultado. O `make conferir e=5` recalcula a resposta
+certa na hora, a partir dos dados carregados, e compara com a sua.
+
+**Pergunta:** quantos pedidos a **pessoa 1** fez? É a pergunta P3 do schema, e
+a graça é que ela se responde **pela partition key** (`id_pessoa`), sem
+`ALLOW FILTERING`:
+
+```sql
+SELECT count(*) FROM pedidos_por_pessoa WHERE id_pessoa = 1;
+```
+
+Como no Cassandra se modela **uma tabela por pergunta**, grave a resposta numa
+tabela sua. Troque `<SEU_NUMERO>` pelo valor que achou:
+
+```sql
+-- dentro do cqlsh: docker exec -it sudoers_cassandra cqlsh -k liga_sudoers
+CREATE TABLE IF NOT EXISTS respostas (etapa int PRIMARY KEY, valor int);
+INSERT INTO respostas (etapa, valor) VALUES (5, <SEU_NUMERO>);
+```
+
+O seed recria as tabelas da trilha, mas deixa a sua `respostas` em paz: a
+resposta que você gravar sobrevive a um novo seed.
+
+Se a resposta estiver errada, o `make conferir e=5` **não mostra o número
+certo** (seria entregar o gabarito): ele só diz que não conferiu, para você
+revisar a consulta e gravar de novo.
+
 ## ✔️ Confira a etapa 5
 
 No terminal, na pasta do repositório (fora do shell do banco):
@@ -164,6 +195,8 @@ Conferindo a etapa 5 - Cassandra, wide-column (cassandra/README.md)
   ✅ eventos_por_dia (mesma carga): 3210
   ✅ pedidos_por_pessoa: 5000
   ✅ as 2 tabelas de evento batem: sim
+  A sua vez (seção «Sua vez: grave a sua resposta» do roteiro):
+  ✅ pedidos da pessoa 1: a sua resposta (o número que você achou) confere
 
 ✅ Etapa 5 conferida. Roteiro seguinte: clickhouse/README.md
 ```

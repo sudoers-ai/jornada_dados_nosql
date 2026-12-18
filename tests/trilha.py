@@ -8,7 +8,7 @@ Onde eu parei? Fiz certo?
         populado e igual ao gerador? E qual etapa estudar ou subir agora.
 
     python tests/trilha.py conferir N     -> make conferir e=N
-        O detalhe de UMA etapa (0 a 8), item por item. Cada ❌ diz, entre
+        O detalhe de UMA etapa (0 a 9), item por item. Cada ❌ diz, entre
         parenteses, qual trecho do roteiro resolve.
 
 Os dois olham o ESTADO do ambiente (o que esta gravado nos bancos), e nao o
@@ -51,6 +51,7 @@ ETAPAS = [
     (6, "clickhouse", "ClickHouse, colunar",         "clickhouse/README.md"),
     (7, "integração", "Integração com o jornada_dados (opcional)", "integracao/README.md"),
     (8, "dataviz",    "Dataviz, o painel comparativo", "viz/README.md"),
+    (9, "replica",    "Réplica e consistência (Redis)", "replica/README.md"),
 ]
 DESAFIOS = "desafios/desafios.md"
 
@@ -69,6 +70,14 @@ BANCOS = {
             seed="clickhouse/seed_clickhouse.py", funcao=validar.validar_clickhouse),
 }
 ETAPA_VIZ = 8
+
+# Etapas que CONTAM para a disciplina e as EXTRA (opcionais, aprofundam o
+# assunto). As de leitura/preparacao (0 e 1) nao entram nessa conta. Esta e a
+# unica regra de "trilha concluida": basta ter feito as que contam.
+CONTA = {2, 3, 4, 5, 9}
+EXTRA = {6, 7, 8}
+MARCA = {0: "leitura", 1: "leitura", 2: "conta", 3: "conta", 4: "conta",
+         5: "conta", 6: "extra", 7: "extra", 8: "extra", 9: "conta"}
 
 falhas = avisos = 0
 
@@ -143,6 +152,17 @@ def subir(b):
     return "docker compose --profile %s up -d; ou a aula inteira, make aula a=%s" % (b["perfil"], b["perfil"])
 
 
+def como_subir(e):
+    """O comando que sobe o banco/serviço da etapa (para o 'faça agora')."""
+    if e in BANCOS:
+        return "make aula a=%s" % BANCOS[e]["perfil"]
+    if e == ETAPA_VIZ:
+        return "docker compose --profile viz up -d"
+    if e == 9:
+        return "make replica"
+    return "make tudo"
+
+
 # --------------------------------------------------------------------------
 # Leitura do ambiente (tudo aqui so le)
 # --------------------------------------------------------------------------
@@ -180,6 +200,45 @@ def olhar_banco(e):
     populado = bool(itens) and itens[0][2] not in (0, None) and not (erro and not any(i[1] for i in itens))
     return dict(itens=itens, erro=erro, populado=populado,
                 certo=populado and erro is None and all(i[1] for i in itens))
+
+
+def olhar_replica():
+    """Estado da etapa 9 (replica) para o placar. So le. Devolve a situacao:
+    "feita" (replica no ar, sincronizada, a queda provada e a conclusao gravada),
+    "pendente" (no ar, mas falta sincronizar, provar a queda ou gravar a resposta)
+    ou "nova" (a replica nem subiu)."""
+    import redis
+    if not no_ar(BANCOS[3]["servico"]):          # sem o Redis primario nao ha replica
+        return "nova"
+    senha = os.getenv("REDIS_PASS", "sudoers")
+    try:
+        prim = redis.Redis(host=os.getenv("REDIS_HOST", "redis"), password=senha,
+                           decode_responses=True, socket_timeout=5)
+        info_prim = prim.info("replication")
+        rep = redis.Redis(host=os.getenv("REDIS_REPLICA_HOST", "redis_replica"),
+                          password=senha, decode_responses=True, socket_timeout=5)
+        info_rep = rep.info("replication")
+    except Exception:                            # noqa: BLE001
+        return "nova"                            # a replica ainda nao subiu
+    sincronizada = (info_rep.get("role") == "slave" and info_rep.get("master_link_status") == "up"
+                    and info_prim.get("connected_slaves", 0) >= 1)
+    if not sincronizada:
+        return "pendente"
+    # a etapa so esta "feita" com a mesma prova do make conferir e=9: a queda e a
+    # volta (sync_full + sync_partial_ok >= 2), o contador gravado na queda na
+    # replica, e a conclusao do aluno (resposta:etapa9) conferindo.
+    try:
+        stats = prim.info("stats")
+        syncs = int(stats.get("sync_full", 0)) + int(stats.get("sync_partial_ok", 0))
+        contador = int(rep.get("etapa9:contador") or 0)
+        resp = prim.hgetall("resposta:etapa9")
+    except Exception:                            # noqa: BLE001
+        return "pendente"
+    conclusao_ok = (str(resp.get("acks_no_ar", "")).strip() == "1"
+                    and str(resp.get("acks_na_queda", "")).strip() == "0")
+    if syncs >= 2 and contador > 0 and conclusao_ok:
+        return "feita"
+    return "pendente"
 
 
 def responde(url, esperado=None, limite=5, insistir=0, aviso=None):
@@ -351,6 +410,7 @@ def etapa_banco(e):
 
     if e == 2:
         mudanca_no_mongo()
+    pergunta_do_aluno(e)
 
 
 def mudanca_no_mongo():
@@ -371,6 +431,163 @@ def mudanca_no_mongo():
     else:
         lembrete("o experimento de Change Stream ainda não foi feito: o pedido 1 continua com o valor "
                  "original (seção Change Streams: os dois terminais)")
+
+
+
+ONDE_RESPOSTA = {
+    2: "respostas (_id: etapa2)",
+    3: "resposta:etapa3",
+    4: "no (:Resposta {etapa: 4})",
+    5: "tabela respostas (etapa = 5)",
+    6: "tabela respostas (etapa = 6)",
+}
+
+
+def _mesma_resposta(obtido, esperado):
+    """Compara a resposta do aluno com a esperada TOLERANDO o tipo numerico:
+    o mongosh grava numero como double (9 vira 9.0), o cqlsh como int. Assim
+    9, 9.0 e "9" conferem entre si; fora de numero, compara texto."""
+    def num(x):
+        try:
+            f = float(x)
+        except (TypeError, ValueError):
+            return None
+        return int(f) if f == int(f) else f
+    a, b = num(obtido), num(esperado)
+    if a is not None and b is not None:
+        return a == b
+    return str(obtido).strip() == str(esperado).strip()
+
+
+def resposta_confere(e):
+    """Le, EM SILENCIO, a resposta que SO o aluno grava (o mesmo leitor do
+    pergunta_do_aluno) para o make status. True = conferiu; False = falta,
+    nao bate, ou nao deu para ler. Etapa sem resposta propria conta como OK."""
+    leitor = {
+        2: _resp_mongo, 3: _resp_redis, 4: _resp_neo4j,
+        5: _resp_cassandra, 6: _resp_clickhouse,
+    }.get(e)
+    if leitor is None:
+        return True
+    u, r = universo()
+    try:
+        _pergunta, _onde, obtido, esperado = leitor(u, r)
+    except Exception:                                   # noqa: BLE001
+        return False
+    return obtido is not None and _mesma_resposta(obtido, esperado)
+
+
+def pergunta_do_aluno(e):
+    """A etapa so passa com um resultado que SO o aluno grava.
+
+    Cada banco pede a resposta de uma consulta que o aluno escreve e grava
+    num lugar proprio (uma colecao, uma chave, um no, uma tabela). O valor
+    certo e recalculado aqui, na hora, a partir do universo do gerador - o
+    mesmo que o seed carregou. Assim a etapa nao passa so por o banco estar
+    populado: passa quando o aluno fez a consulta e gravou a resposta certa.
+
+    De proposito, quando a resposta esta errada, NAO mostramos o valor certo:
+    isso e o gabarito, e a graca do exercicio e voce chegar nele.
+    """
+    leitor = {
+        2: _resp_mongo, 3: _resp_redis, 4: _resp_neo4j,
+        5: _resp_cassandra, 6: _resp_clickhouse,
+    }.get(e)
+    if leitor is None:
+        return
+    onde = ONDE_RESPOSTA.get(e, "o lugar da sua resposta")
+    u, r = universo()
+    try:
+        pergunta, onde, obtido, esperado = leitor(u, r)
+    except Exception as exc:                            # noqa: BLE001
+        # ler a resposta falhou (banco caiu, tabela sumiu): isso REPROVA a
+        # etapa - sem ler nao da para dizer que o aluno respondeu certo.
+        falhou("não consegui ler a sua resposta em %s: %s" % (onde, str(exc)[:80]))
+        return
+    nota("A sua vez (secao «Sua vez: grave a sua resposta» do roteiro):")
+    if obtido is None:
+        falhou("%s: voce ainda nao gravou a sua resposta em %s. Escreva a consulta, "
+               "rode e grave o resultado (secao «Sua vez: grave a sua resposta»)" % (pergunta, onde))
+    elif _mesma_resposta(obtido, esperado):
+        passou("%s: a sua resposta (%s) confere" % (pergunta, obtido))
+    else:
+        falhou("%s: a resposta gravada em %s (%s) nao confere. Revise a sua consulta e grave de "
+               "novo (secao «Sua vez: grave a sua resposta»)" % (pergunta, onde, obtido))
+
+
+def _resp_mongo(u, r):
+    """Quantos produtos tem atributos.voltagem = 'Bivolt'? (indice esparso)"""
+    from pymongo import MongoClient
+    db = MongoClient(os.getenv("MONGO_URI"), serverSelectionTimeoutMS=8000)["liga_sudoers"]
+    doc = db.respostas.find_one({"_id": "etapa2"})
+    obtido = doc.get("valor") if doc else None
+    esperado = sum(1 for p in u.produtos if p["atributos"].get("voltagem") == "Bivolt")
+    return ("produtos com voltagem Bivolt", "respostas (_id: etapa2)", obtido, esperado)
+
+
+def _resp_redis(u, r):
+    """Quantas pessoas usaram mais de um dispositivo (device:hist com +1 item)?"""
+    import redis
+    rd = redis.Redis(host=os.getenv("REDIS_HOST", "redis"),
+                     password=os.getenv("REDIS_PASS", "sudoers"),
+                     decode_responses=True, socket_timeout=8)
+    rd.ping()
+    obtido = rd.get("resposta:etapa3")
+    # o esperado vem do PROPRIO Redis (SCAN + SCARD), como o roteiro manda contar.
+    # Assim quem resolveu o chamado j1 - que acerta um device:hist no Redis - nao
+    # e reprovado por uma diferenca que vive no Redis e nao no universo do gerador.
+    esperado = sum(1 for k in rd.scan_iter(match="device:hist:*", count=500)
+                   if rd.scard(k) > 1)
+    return ("pessoas que usaram mais de um dispositivo", "resposta:etapa3", obtido, esperado)
+
+
+def _resp_neo4j(u, r):
+    """Quantas pessoas estao ligadas a um dispositivo compartilhado (anel)?"""
+    from neo4j import GraphDatabase
+    drv = GraphDatabase.driver(os.getenv("NEO4J_URI", "bolt://neo4j:7687"),
+                               auth=(os.getenv("NEO4J_USER", "neo4j"),
+                                     os.getenv("NEO4J_PASS", "sudoers123")))
+    with drv.session() as s:
+        reg = s.run("MATCH (r:Resposta {etapa: 4}) RETURN r.valor AS v").single()
+    drv.close()
+    obtido = reg["v"] if reg else None
+    dev_pes = {}
+    for ped in u.pedidos:
+        dev_pes.setdefault(ped["auditoria"]["device_id"], set()).add(ped["id_pessoa"])
+    pessoas = set()
+    for pes in dev_pes.values():
+        if len(pes) > 1:
+            pessoas |= pes
+    esperado = len(pessoas)
+    return ("pessoas ligadas a um dispositivo compartilhado", "no (:Resposta {etapa: 4})", obtido, esperado)
+
+
+def _resp_cassandra(u, r):
+    """Quantos pedidos a pessoa 1 fez? (consulta pela partition key)"""
+    from cassandra.cluster import Cluster
+    cs = Cluster([os.getenv("CASSANDRA_HOST", "cassandra")], connect_timeout=25).connect("liga_sudoers")
+    try:
+        linha = cs.execute("SELECT valor FROM respostas WHERE etapa = 5").one()
+        obtido = linha.valor if linha else None
+    except Exception:                                   # noqa: BLE001
+        obtido = None          # a tabela respostas ainda nao existe
+    esperado = sum(1 for p in u.pedidos if p["id_pessoa"] == 1)
+    return ("pedidos da pessoa 1", "tabela respostas (etapa = 5)", obtido, esperado)
+
+
+def _resp_clickhouse(u, r):
+    """Quantos pedidos sao da UF 'SP'? (agregacao colunar)"""
+    import clickhouse_connect
+    ch = clickhouse_connect.get_client(host=os.getenv("CLICKHOUSE_HOST", "clickhouse"),
+                                       username=os.getenv("CLICKHOUSE_USER", "sudoers"),
+                                       password=os.getenv("CLICKHOUSE_PASS", "sudoers"))
+    try:
+        linhas = ch.query("SELECT valor FROM liga_sudoers.respostas FINAL WHERE etapa = 6").result_rows
+        obtido = linhas[0][0] if linhas else None
+    except Exception:                                   # noqa: BLE001
+        obtido = None          # a tabela respostas ainda nao existe
+    esperado = sum(1 for p in u.pedidos if p["auditoria"]["uf"] == "SP")
+    return ("pedidos da UF SP", "tabela respostas (etapa = 6)", obtido, esperado)
 
 
 def etapa7():
@@ -454,6 +671,96 @@ def etapa8():
          "lista do docs/checklist.md (item Dataviz).")
 
 
+def etapa9():
+    import redis
+    senha = os.getenv("REDIS_PASS", "sudoers")
+    try:
+        prim = redis.Redis(host=os.getenv("REDIS_HOST", "redis"), password=senha,
+                           decode_responses=True, socket_timeout=8)
+        prim.ping()
+    except Exception as e:                              # noqa: BLE001
+        falhou("o Redis da etapa 3 não está no ar (suba com docker compose --profile chavevalor up -d): %s"
+               % str(e)[:80])
+        return
+
+    rep_host = os.getenv("REDIS_REPLICA_HOST", "redis_replica")
+    try:
+        rep = redis.Redis(host=rep_host, password=senha, decode_responses=True, socket_timeout=8)
+        info_rep = rep.info("replication")
+    except Exception:                                   # noqa: BLE001
+        info_rep = None
+    info_prim = prim.info("replication")
+
+    if info_rep is None:
+        falhou("a réplica ainda não subiu (1. Subindo a réplica: make replica). Sem ela não há o que conferir")
+        return
+    if (info_rep.get("role") == "slave" and info_rep.get("master_link_status") == "up"
+            and info_prim.get("connected_slaves", 0) >= 1):
+        passou("a réplica está no ar e sincronizada com o primário (master_link_status: up)")
+    else:
+        falhou("a réplica subiu, mas não está sincronizada com o primário (master_link_status: %s). "
+               "Veja make logs e o replicaof (1. Subindo a réplica)" % info_rep.get("master_link_status"))
+        return
+
+    # o que volta quando o nó retorna: a réplica confirma as gravações de novo
+    try:
+        acks = int(prim.execute_command("WAIT", 1, 300))
+    except Exception:                                   # noqa: BLE001
+        acks = 0
+    if acks >= 1:
+        passou("WAIT 1 confirma a gravação na réplica agora: %d (é o que volta quando o nó retorna)" % acks)
+    else:
+        falhou("WAIT 1 devolveu 0: a réplica não está confirmando as gravações (ela voltou mesmo? make logs)")
+
+    # a chave de prova escrita no primário chegou à réplica (consistência eventual)
+    prova_prim = prim.get("etapa9:prova")
+    prova_rep = rep.get("etapa9:prova")
+    if prova_prim is not None and prova_prim == prova_rep:
+        passou("a chave etapa9:prova escrita no primário chegou à réplica (replicação / consistência eventual)")
+    else:
+        falhou("a chave etapa9:prova não está igual nos dois nós (2. Replicação em ação: escreva etapa9:prova "
+               "no primário e confira na réplica)")
+
+    # prova de que a réplica REALMENTE caiu e voltou. Cada (re)sincronização
+    # conta em sync_full/sync_partial_ok no primário: só a inicial dá 1, a volta
+    # depois da queda leva o total a >= 2. E o que foi gravado durante a queda
+    # (o INCR etapa9:contador) tem de aparecer na réplica quando ela ressincroniza.
+    stats = prim.info("stats")
+    syncs = int(stats.get("sync_full", 0)) + int(stats.get("sync_partial_ok", 0))
+    if syncs >= 2:
+        passou("a réplica caiu e ressincronizou: sync_full + sync_partial_ok = %d no primário" % syncs)
+    else:
+        falhou("não há prova da queda: sync_full + sync_partial_ok = %d no primário (esperado ≥ 2). Derrube "
+               "a réplica e religue-a (3. A réplica cai no meio da gravação)" % syncs)
+    try:
+        contador = int(rep.get("etapa9:contador") or 0)
+    except Exception:                                   # noqa: BLE001
+        contador = 0
+    if contador > 0:
+        passou("o que foi gravado durante a queda chegou à réplica quando ela voltou: etapa9:contador = %d" % contador)
+    else:
+        falhou("etapa9:contador não chegou à réplica (3. A réplica cai: deixe o INCR etapa9:contador rodando "
+               "durante a queda e religue a réplica)")
+
+    # a conclusão do aluno sobre o nível de consistência quando a réplica cai
+    nota("A sua vez (seção «Sua vez: grave a conclusão» do roteiro):")
+    resp = prim.hgetall("resposta:etapa9")
+    if not resp:
+        falhou("você ainda não gravou a conclusão em resposta:etapa9 (seção «Sua vez: grave a conclusão»)")
+        return
+    # o certo vem da semântica da replicação: com a réplica no ar, WAIT 1 = 1;
+    # com ela derrubada, nenhuma réplica confirma, WAIT 1 = 0. Quando erra, não
+    # dizemos o valor certo (é o gabarito).
+    esperado = {"acks_no_ar": "1", "acks_na_queda": "0"}
+    errou = [c for c, v in esperado.items() if str(resp.get(c, "")).strip() != v]
+    if not errou:
+        passou("conclusão conferida: WAIT 1 devolveu %s com a réplica no ar e %s com ela derrubada"
+               % (resp.get("acks_no_ar"), resp.get("acks_na_queda")))
+    else:
+        falhou("a sua conclusão em resposta:etapa9 não confere (campos: %s). Refaça o experimento e grave de "
+               "novo (seção «Sua vez: grave a conclusão»)" % ", ".join(errou))
+
+
 # --------------------------------------------------------------------------
 # make conferir e=N
 # --------------------------------------------------------------------------
@@ -474,6 +781,8 @@ def cmd_conferir(e):
         tem_o_que_conferir = etapa7()
     elif e == 8:
         etapa8()
+    elif e == 9:
+        etapa9()
 
     seguinte = roteiro(e + 1) if e + 1 < len(ETAPAS) else DESAFIOS
     print()
@@ -509,7 +818,7 @@ def cmd_status():
     u, r = universo()
     linhas[0] = "   ".join([item(True, "Docker"), item(True, "caixa de ferramentas"),
                             item(True, "gerador (semente %s)" % u.semente)])
-    linhas[1] = "%sleitura e experimentos: confira pelo roteiro (e por make conferir e=1)%s" % (C, F)
+    linhas[1] = "%se experimentos: confira pelo roteiro (e por make conferir e=1)%s" % (C, F)
 
     for e in sorted(BANCOS):
         b = BANCOS[e]
@@ -518,9 +827,16 @@ def cmd_status():
         if est == "healthy" and s not in SEM_REDE:
             olhado = olhar_banco(e)
             n = len(olhado["itens"])
-            if olhado["certo"]:
+            if olhado["certo"] and resposta_confere(e):
                 situacao[e] = "feita"
-                linhas[e] = "   ".join([item(True, "no ar"), item(True, "populado, igual ao gerador (%d conferências)" % n)])
+                linhas[e] = "   ".join([item(True, "no ar"),
+                                        item(True, "populado, igual ao gerador (%d conferências)" % n),
+                                        item(True, "sua resposta (seção Sua vez)")])
+            elif olhado["certo"]:
+                situacao[e] = "pendente"
+                linhas[e] = "   ".join([item(True, "no ar"),
+                                        item(True, "populado, igual ao gerador (%d conferências)" % n),
+                                        item(False, "falta a sua resposta (seção Sua vez)")])
             elif olhado["populado"]:
                 situacao[e] = "pendente"
                 ruins = sum(1 for i in olhado["itens"] if not i[1]) + (1 if olhado["erro"] else 0)
@@ -558,8 +874,21 @@ def cmd_status():
     situacao[ETAPA_VIZ] = "feita" if painel else ("nova" if viz == "ausente" else "pendente")
     linhas[ETAPA_VIZ] = "   ".join([item(painel, "painel Streamlit no ar"), item(mb, "Metabase no ar")])
 
+    rep = olhar_replica()
+    situacao[9] = rep
+    if rep == "feita":
+        linhas[9] = "   ".join([item(True, "réplica no ar"),
+                                item(True, "sincronizada; queda provada e conclusão gravada")])
+    elif rep == "pendente":
+        linhas[9] = "   ".join([item(True, "réplica no ar"),
+                                item(False, "falta sincronizar, provar a queda ou a sua resposta (seção Sua vez)")])
+    else:
+        linhas[9] = "%sréplica e consistência: suba a réplica (make replica) e confira (make conferir e=9)%s" % (C, F)
+
     for e, nome, _, _ in ETAPAS:
-        print("  %s%d %-11s%s  %s" % (N, e, nome, F, linhas[e]))
+        print("  %s%d %-11s%s %s%-7s%s %s" % (N, e, nome, F, C, MARCA[e], F, linhas[e]))
+    print("  %scontam para a disciplina: etapas 2 a 5 e 9.   extra (opcional, aprofunda o assunto): 6, 7 e 8.%s"
+          % (C, F))
     print()
 
     # ------------------------------------------------------------------
@@ -571,10 +900,13 @@ def cmd_status():
         etapas = [str(e) for e in etapas]
         return etapas[0] if len(etapas) == 1 else "%s e %s" % (", ".join(etapas[:-1]), etapas[-1])
 
-    pendentes = [e for e in sorted(situacao) if situacao[e] == "pendente"]
-    prontas = [e for e in sorted(situacao) if situacao[e] == "feita"]
-    novas = [e for e in sorted(situacao) if situacao[e] == "nova"]
-    guardadas = [e for e in sorted(situacao) if situacao[e] == "guardada"]
+    # A conclusao da trilha olha SO as etapas que contam (2 a 5 e 9). As extras
+    # (6, 7 e 8) aparecem marcadas, mas nao prendem a conclusao.
+    conta = {e: situacao[e] for e in situacao if e in CONTA}
+    pendentes = [e for e in sorted(conta) if conta[e] == "pendente"]
+    prontas = [e for e in sorted(conta) if conta[e] == "feita"]
+    novas = [e for e in sorted(conta) if conta[e] == "nova"]
+    guardadas = [e for e in sorted(conta) if conta[e] == "guardada"]
     detalhar = None
 
     if not pendentes and not prontas and not guardadas:
@@ -599,16 +931,20 @@ def cmd_status():
         print("     %so roteiro é quem guia, e cada um termina com o make conferir e=N da etapa.%s" % (C, F))
         if novas:
             e = novas[0]
-            como = "make aula a=%s" % BANCOS[e]["perfil"] if e in BANCOS else "docker compose --profile viz up -d"
+            como = como_subir(e)
             print("     Depois, a próxima a subir é a etapa %d - %s: %s (%s)" % (e, ETAPAS[e][2], roteiro(e), como))
         elif not guardadas:
-            print("     %s🏁 Não falta subir nada.%s Terminou os roteiros? Agora são os desafios: %s" % (V, F, DESAFIOS))
+            print("     %s🏁 Trilha concluída: as etapas que contam para a disciplina (2 a 5 e 9) estão feitas.%s"
+                  % (V, F))
+            print("     %sAs extras (6, 7 e 8) são opcionais e aprofundam o assunto; não prendem a conclusão.%s"
+                  % (C, F))
+            print("     Terminou os roteiros? Agora são os desafios: %s" % DESAFIOS)
         detalhar = prontas[0]
     else:
         print("  %s➡️  Nenhum banco no ar agora.%s" % (N, F))
         if novas:
             e = novas[0]
-            como = "make aula a=%s" % BANCOS[e]["perfil"] if e in BANCOS else "docker compose --profile viz up -d"
+            como = como_subir(e)
             print("     A próxima etapa que ainda não subiu é a %d - %s: %s (%s)" % (e, ETAPAS[e][2], roteiro(e), como))
             detalhar = e
         else:
@@ -624,7 +960,7 @@ def cmd_status():
         print("  %sNão deu para olhar as etapas %s: os bancos delas estão fora do ar (os dados ficam guardados).%s"
               % (C, e_lista(guardadas), F))
         print("  %sPara conferir uma delas, suba o banco (make aula a=...) e rode make conferir e=N.%s" % (C, F))
-    print("  %sO detalhe de uma etapa, item por item: make conferir e=%d   (de 0 a 8)%s" % (C, detalhar, F))
+    print("  %sO detalhe de uma etapa, item por item: make conferir e=%d   (de 0 a 9)%s" % (C, detalhar, F))
     print()
     return 0
 

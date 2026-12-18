@@ -159,6 +159,34 @@ make q-neo4j
 docker exec -it sudoers_neo4j cypher-shell -u neo4j -p sudoers123
 ```
 
+## Sua vez: grave a sua resposta
+
+As conferências acima olham só se o banco está **populado** — e o `make tudo`
+já cuida disso sozinho. Esta etapa só passa de verdade quando **você** responde
+uma pergunta e grava o resultado. O `make conferir e=4` recalcula a resposta
+certa na hora, a partir dos dados carregados, e compara com a sua.
+
+**Pergunta:** quantas **pessoas** estão ligadas a um dispositivo compartilhado
+(ou seja, aparecem num anel)? A consulta de anel acima acha os **dispositivos**;
+agora conte as pessoas que caem neles.
+
+Parta da consulta que justifica o banco existir (a do `MATCH` com
+`[:USOU]`/`[:FEZ]`), dê mais um salto até as pessoas e conte-as com
+`count(DISTINCT ...)`. Grave o número num nó seu, o `(:Resposta {etapa: 4})` —
+troque `<SEU_NUMERO>` pelo valor que achou:
+
+```bash
+docker exec -it sudoers_neo4j cypher-shell -u neo4j -p sudoers123 \
+  "MERGE (r:Resposta {etapa: 4}) SET r.valor = <SEU_NUMERO>"
+```
+
+O seed começa com `MATCH (n) DETACH DELETE n`, que apaga o grafo inteiro. Se
+você rodar o seed de novo, grave a sua resposta outra vez.
+
+Se a resposta estiver errada, o `make conferir e=4` **não mostra o número
+certo** (seria entregar o gabarito): ele só diz que não conferiu, para você
+revisar a consulta e gravar de novo.
+
 ## ✔️ Confira a etapa 4
 
 No terminal, na pasta do repositório (fora do shell do banco):
@@ -179,6 +207,8 @@ Conferindo a etapa 4 - Neo4j, grafo (neo4j/README.md)
   ✅ arestas [:CONTEM]: 14976
   ✅ pedidos marcados como fraude: 235
   ✅ ANEIS detectados por Cypher: 6
+  A sua vez (seção «Sua vez: grave a sua resposta» do roteiro):
+  ✅ pessoas ligadas a um dispositivo compartilhado: a sua resposta (o número que você achou) confere
 
 ✅ Etapa 4 conferida. Roteiro seguinte: cassandra/README.md
 ```

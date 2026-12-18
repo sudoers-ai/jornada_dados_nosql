@@ -139,6 +139,32 @@ Uma STREAM é uma fila **durável e com consumer groups** — o mesmo modelo do
 Kafka, em escala menor. É daqui que sai a ponte para o pipeline do outro
 repositório. Veja [`integracao/`](../integracao/README.md).
 
+## Sua vez: grave a sua resposta
+
+As conferências acima olham só se o banco está **populado** — e o `make tudo`
+já cuida disso sozinho. Esta etapa só passa de verdade quando **você** responde
+uma pergunta e grava o resultado. O `make conferir e=3` recalcula a resposta
+certa na hora, a partir dos dados carregados, e compara com a sua.
+
+**Pergunta:** quantas pessoas usaram **mais de um** dispositivo? (é o
+Exercício 1 abaixo: quem tem o `device:hist` com mais de um item trocou de
+aparelho em algum momento — candidato a fraude.)
+
+Varra as chaves `device:hist:*` com `SCAN` (nunca `KEYS *`), conte com `SCARD`
+quantas têm mais de um item e grave o total numa chave sua, a
+`resposta:etapa3` — troque `<SEU_NUMERO>` pelo valor que achou:
+
+```bash
+docker exec -it sudoers_redis redis-cli -a sudoers SET resposta:etapa3 <SEU_NUMERO>
+```
+
+O seed recria o Redis inteiro (`FLUSHDB`). Se você rodar o seed de novo, grave
+a sua resposta outra vez.
+
+Se a resposta estiver errada, o `make conferir e=3` **não mostra o número
+certo** (seria entregar o gabarito): ele só diz que não conferiu, para você
+revisar a consulta e gravar de novo.
+
 ## ✔️ Confira a etapa 3
 
 No terminal, na pasta do repositório (fora do shell do banco):
@@ -160,6 +186,8 @@ Conferindo a etapa 3 - Redis, chave-valor (redis/README.md)
   ✅ contador: geolocalizacao: 46
   ✅ contador: troca_dispositivo: 77
   ✅ geo:pedidos indexado: 5000
+  A sua vez (seção «Sua vez: grave a sua resposta» do roteiro):
+  ✅ pessoas que usaram mais de um dispositivo: a sua resposta (o número que você achou) confere
 
 ✅ Etapa 3 conferida. Roteiro seguinte: neo4j/README.md
 ```

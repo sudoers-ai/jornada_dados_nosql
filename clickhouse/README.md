@@ -144,6 +144,39 @@ Por isso `fato_pedidos` sobe com `min_bytes_for_wide_part = 0`, forçando o
 formato **Wide** (um arquivo por coluna). É didático. **Em produção, deixe o
 padrão.**
 
+## Sua vez: grave a sua resposta
+
+As conferências acima olham só se o banco está **populado** — e o `make tudo`
+já cuida disso sozinho. Esta etapa só passa de verdade quando **você** responde
+uma pergunta e grava o resultado. O `make conferir e=6` recalcula a resposta
+certa na hora, a partir dos dados carregados, e compara com a sua.
+
+**Pergunta:** quantos pedidos são da UF `'SP'`? É uma agregação colunar típica
+— o mesmo tipo de `GROUP BY`/filtro que alimenta o painel:
+
+```sql
+SELECT count() FROM liga_sudoers.fato_pedidos WHERE uf = 'SP';
+```
+
+Como o ClickHouse é o **destino** que responde perguntas de negócio, grave a
+resposta numa tabela sua. Troque `<SEU_NUMERO>` pelo valor que achou:
+
+```sql
+-- no http://localhost:8123/play, ou via clickhouse-client:
+CREATE TABLE IF NOT EXISTS liga_sudoers.respostas (etapa UInt8, valor Int64)
+  ENGINE = ReplacingMergeTree ORDER BY etapa;
+INSERT INTO liga_sudoers.respostas VALUES (6, <SEU_NUMERO>);
+```
+
+O seed recria as tabelas da trilha, mas deixa a sua `respostas` em paz: a
+resposta que você gravar sobrevive a um novo seed. (A `respostas` é uma
+`ReplacingMergeTree`: se gravar de novo, o `make conferir` lê a última versão
+com `FINAL`.)
+
+Se a resposta estiver errada, o `make conferir e=6` **não mostra o número
+certo** (seria entregar o gabarito): ele só diz que não conferiu, para você
+revisar a consulta e gravar de novo.
+
 ## ✔️ Confira a etapa 6
 
 No terminal, na pasta do repositório (fora do shell do banco):
@@ -164,6 +197,8 @@ Conferindo a etapa 6 - ClickHouse, colunar (clickhouse/README.md)
   ✅ fraudes: 235
   ✅ MV bate com a tabela fato: 5000
   ✅ fora de SP/MG/RJ e 100% fraude: 0
+  A sua vez (seção «Sua vez: grave a sua resposta» do roteiro):
+  ✅ pedidos da UF SP: a sua resposta (o número que você achou) confere
 
 ✅ Etapa 6 conferida. Roteiro seguinte: integracao/README.md
 ```

@@ -135,6 +135,33 @@ terminal 1, aperte `Ctrl+C`.
 > "redondo" seria gravado como inteiro e recusado com
 > `Document failed validation`. É a consulta 10, de novo, trabalhando.
 
+## Sua vez: grave a sua resposta
+
+As conferências acima olham só se o banco está **populado** — e o `make tudo`
+já cuida disso sozinho. Esta etapa só passa de verdade quando **você** responde
+uma pergunta e grava o resultado. O `make conferir e=2` recalcula a resposta
+certa na hora, a partir dos dados carregados, e compara com a sua.
+
+**Pergunta:** quantos produtos têm `atributos.voltagem = "Bivolt"`?
+
+A Consulta 2 acima mostra o caminho (`countDocuments` dentro de `atributos`,
+usando o índice esparso): troque `"220V"` por `"Bivolt"`. Depois grave o número
+numa coleção sua, a `respostas` — troque `<SEU_NUMERO>` pelo valor que achou:
+
+```bash
+docker exec -it sudoers_mongo mongosh --quiet -u sudoers -p sudoers \
+  --authenticationDatabase admin liga_sudoers \
+  --eval 'db.respostas.replaceOne({_id:"etapa2"}, {_id:"etapa2", valor: <SEU_NUMERO>}, {upsert:true})'
+```
+
+Por que numa coleção à parte? Porque o seed só apaga e recria `produtos`,
+`pessoas`, `pedidos` e `sessoes_checkout`. A sua `respostas` fica de fora: a
+resposta que você gravar sobrevive a um novo seed.
+
+Se a resposta estiver errada, o `make conferir e=2` **não mostra o número
+certo** (seria entregar o gabarito): ele só diz que não conferiu, para você
+revisar a consulta e gravar de novo.
+
 ## ✔️ Confira a etapa 2
 
 No terminal, na pasta do repositório (fora do shell do banco):
@@ -160,6 +187,8 @@ Conferindo a etapa 2 - MongoDB, documento (mongodb/README.md)
   ✅ indice TTL em sessoes_checkout: sim
   ✅ replica set iniciado (o nó é PRIMARY): é o que permite o Change Stream
   ✅ Change Stream exercitado: o pedido 1 está com o valor_total que o roteiro manda gravar (99999.99)
+  A sua vez (seção «Sua vez: grave a sua resposta» do roteiro):
+  ✅ produtos com voltagem Bivolt: a sua resposta (o número que você achou) confere
 
 ✅ Etapa 2 conferida. Roteiro seguinte: redis/README.md
 ```
