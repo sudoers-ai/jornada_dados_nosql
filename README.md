@@ -94,8 +94,48 @@ Em Cypher é um desenho de uma linha. Esse contraste é o coração do repositó
 
 ## 📺 Recursos complementares
 
-Ainda não há vídeos sobre os cinco bancos deste repositório. Os vídeos abaixo, do
-canal da Sudoers, são de **fundamentos**: assista para entender o problema que
+O curso **NoSQL na Prática**, do canal da Sudoers, cobre os cinco bancos deste
+repositório — MongoDB, Redis, Cassandra, Neo4j e HBase — do porquê do NoSQL à
+modelagem de cada paradigma. São as aulas para assistir junto com o passo a passo.
+
+**🎥 Curso NoSQL na Prática — [playlist completa](https://www.youtube.com/playlist?list=PLN9iC1ZkuDpk)**
+
+- [Aula 01 – Por que o NoSQL surgiu: limites do banco relacional](https://www.youtube.com/watch?v=t1CZ05n-Zn0&list=PLN9iC1ZkuDpk)
+- [Aula 03 – O que é NoSQL: características e quando cada modelo faz sentido](https://www.youtube.com/watch?v=TB8kvDoKSdE&list=PLN9iC1ZkuDpk)
+- [Aula 04 – Os 4 tipos de bancos NoSQL: documento, colunar, chave-valor e grafo](https://www.youtube.com/watch?v=j-7PMgVh13k&list=PLN9iC1ZkuDpk)
+- [Aula 05 – Panorama NoSQL: Redis, Cassandra, Mongo, Elastic, Neo4j, Influx e HBase](https://www.youtube.com/watch?v=pRGYzLE3xOw&list=PLN9iC1ZkuDpk)
+- [Aula 06 – As regras de Codd e as propriedades ACID](https://www.youtube.com/watch?v=_l7NWDOyD5c&list=PLN9iC1ZkuDpk)
+- [Aula 07 – ACID em sistemas distribuídos: isolamento, atomicidade e durabilidade](https://www.youtube.com/watch?v=Oq7yUnUoK3Y&list=PLN9iC1ZkuDpk)
+- [Aula 09 – Conflitos de leitura e escrita: anomalias e isolamento](https://www.youtube.com/watch?v=xrigkTX3XoU&list=PLN9iC1ZkuDpk)
+- [Aula 10 – MongoDB e a abordagem otimista de concorrência](https://www.youtube.com/watch?v=W9MIxhzRQSM&list=PLN9iC1ZkuDpk)
+- [Aula 11 – Teorema CAP: consistência, disponibilidade e tolerância a partições](https://www.youtube.com/watch?v=6-USXehk-xk&list=PLN9iC1ZkuDpk)
+- [Aula 12 – CAP na prática: AP, CP, CA e o PACELC](https://www.youtube.com/watch?v=tyFp53i6Fzw&list=PLN9iC1ZkuDpk)
+- [Aula 13 – BASE: o modelo do Cassandra para consistência eventual](https://www.youtube.com/watch?v=KN8dAH8Me08&list=PLN9iC1ZkuDpk)
+- [Aula 14 – MongoDB x JSON em banco relacional e casos de uso](https://www.youtube.com/watch?v=39YQ-Wkyuo4&list=PLN9iC1ZkuDpk)
+- [Aula 15 – MongoDB: JSON, BSON e tipos de dados em bancos de documentos](https://www.youtube.com/watch?v=0W9cr8ClNmU&list=PLN9iC1ZkuDpk)
+- [Aula 16 – CRUD no MongoDB: insert, find, update, delete e o campo _id](https://www.youtube.com/watch?v=m4eZTzHpdzQ&list=PLN9iC1ZkuDpk)
+- [Aula 17 – Índices no MongoDB: single, composto, multikey, texto e TTL e o explain](https://www.youtube.com/watch?v=m80jeWNx6Ms&list=PLN9iC1ZkuDpk)
+- [Aula 18 – Replicação e sharding: como escalar leitura e escrita (base do MongoDB)](https://www.youtube.com/watch?v=jRneTpNoCb0&list=PLN9iC1ZkuDpk)
+- [Aula 21 – MongoDB: replica set, failover, read concern e réplica x backup](https://www.youtube.com/watch?v=mzPUaVFdDYs&list=PLN9iC1ZkuDpk)
+- [Aula 22 – Sharding no MongoDB: mongos router, config servers, shards e shard key](https://www.youtube.com/watch?v=kvRi_g3vvfg&list=PLN9iC1ZkuDpk)
+- [Aula 23 – Banco chave-valor: o que é, por que é rápido e para que serve](https://www.youtube.com/watch?v=1pZtTBtv4Q4&list=PLN9iC1ZkuDpk)
+- [Aula 24 – Redis em memória: chave, referência e valor em swap (simulação)](https://www.youtube.com/watch?v=mLJ9kMQdZBM&list=PLN9iC1ZkuDpk)
+- [Aula 25 – Chave-valor na prática: Redis, DynamoDB, CAP e consistência eventual](https://www.youtube.com/watch?v=p6kktjFBe48&list=PLN9iC1ZkuDpk)
+- [Aula 26 – Chave-valor x relacional, casos de uso e estratégias de cache (TTL)](https://www.youtube.com/watch?v=VnRh3x--TZM&list=PLN9iC1ZkuDpk)
+- [Aula 27 – Banco colunar na prática: linha x coluna em blocos de memória](https://www.youtube.com/watch?v=ITvrj2GUUS8&list=PLN9iC1ZkuDpk)
+- [Aula 28 – Bancos colunares: leitura, compressão e casos de uso](https://www.youtube.com/watch?v=UcCsbtNRsLs&list=PLN9iC1ZkuDpk)
+- [Aula 29 – HBase em produção: o caso das brocas da Petrobras (Oracle vs NoSQL)](https://www.youtube.com/watch?v=0LSuSk-l8JY&list=PLN9iC1ZkuDpk)
+- [Aula 30 – Origem dos grafos: Euler, pontes de Königsberg e nós e arestas](https://www.youtube.com/watch?v=eBFInhqqXIM&list=PLN9iC1ZkuDpk)
+- [Aula 31 – Banco de grafos: armazenamento em nós e arestas e a linguagem Cypher](https://www.youtube.com/watch?v=zNRsd2SRyKU&list=PLN9iC1ZkuDpk)
+- [Aula 32 – Grafos x relacional: o dilema da conectividade e casos de uso](https://www.youtube.com/watch?v=Hr9iT3RNyLk&list=PLN9iC1ZkuDpk)
+- [Aula 33 – Mentalidade de modelagem no NoSQL: query-driven design](https://www.youtube.com/watch?v=c5KaAPBTRoA&list=PLN9iC1ZkuDpk)
+- [Aula 34 – Embedding x referencing em bancos de documentos (MongoDB)](https://www.youtube.com/watch?v=hZ-YpN28Crs&list=PLN9iC1ZkuDpk)
+- [Aula 35 – Boas práticas de modelagem de coleções no MongoDB](https://www.youtube.com/watch?v=7LnzW4-PKNA&list=PLN9iC1ZkuDpk)
+- [Aula 36 – Trade-offs da modelagem NoSQL: duplicação, governança e versão](https://www.youtube.com/watch?v=g1Mou63EnYA&list=PLN9iC1ZkuDpk)
+- [Aula 37 – Quando usar e quando evitar NoSQL](https://www.youtube.com/watch?v=lpe2hfytu-4&list=PLN9iC1ZkuDpk)
+- [Aula 38 – Relacional e NoSQL juntos: sessão, documentos, colunar e grafos](https://www.youtube.com/watch?v=KWl22jJN-5M&list=PLN9iC1ZkuDpk)
+
+Os vídeos abaixo são de **fundamentos**: assista para entender o problema que
 cada banco resolve antes de subir o primeiro container.
 
 **Antes de começar: o dado e as garantias do banco relacional**
