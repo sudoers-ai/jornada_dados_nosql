@@ -1,6 +1,7 @@
-# sha256 das pecas comuns e da copia fiel dos Dockerfiles - nao editar
+# sha256 das pecas comuns e da copia fiel - nao editar
 e8c0c7ef4a9d4aa8f6926474c549c973878ed71ccd663d8422331604ffdf954c  liga.mk
 fb14b8a3dbf2a87fed61141adc78f7a8576f897c33607f5afa29c14cbbd67b98  checar_familia.py
+f0cfda928c1bc78f978c050acbcc3f83997d89b375bdfd6d6df89d8191b699c9  gerar_videos.py
 be39372bf0a4d9a13ab42f21d0d5c691222187ba0394c6fb85c0797500e37ef7  ferramentas/familia/liga-airflow/Dockerfile
 d04262d1d52be3463cb92f456d56eb392ed67cc9abbc47b20aede531fc8fe4ef  ferramentas/familia/liga-base/Dockerfile
 a576f68764d7bf88b58dbd0fc9d683cb436fa80ef3c3db44b147d26b5d9cf05b  ferramentas/familia/liga-ia/Dockerfile
@@ -9,3 +10,4 @@ f50ce6d16224ce5abdc01055d0acba5aedaf4ec37da96885c25dc25c181174f3  ferramentas/fa
 d8146a4de283b7f2f6ecbdbbc263d12ec15c7d8192985aa70a4270234f25e9cc  ferramentas/familia/liga-ollama/Dockerfile
 225f87f3e514a98c2e9a2bc65d0ac47aa1f3731287bde0c99e7a16905a1c67ff  ferramentas/familia/liga-python/Dockerfile
 5ea302a3a0f7ae188615333d66464eed1e64602e03b7f50d257863100ea7fbac  ferramentas/familia/liga-spark/Dockerfile
+597c13ec02605b6d9c0146c5a537adab52de227619d30ec8d2d30c1eb0d22ecf  ferramentas/familia/videos/canal_2026-12-18.tsv

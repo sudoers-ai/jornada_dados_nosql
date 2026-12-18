@@ -216,6 +216,7 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 # -------------------------------------------------------- provas (publico/privado)
 testar-docs: ## (prova) sentinela da familia de imagens (checar_familia.py)
 	@python3 checar_familia.py
+	@$(MAKE) --no-print-directory conferir-videos
 
 testar-sem-solucao: ## (prova publica) sobe, popula, os chamados reprovam sem solucao + sentinela
 	@$(MAKE) --no-print-directory testar-docs
