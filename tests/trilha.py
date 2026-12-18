@@ -8,7 +8,7 @@ Onde eu parei? Fiz certo?
         populado e igual ao gerador? E qual etapa estudar ou subir agora.
 
     python tests/trilha.py conferir N     -> make conferir e=N
-        O detalhe de UMA etapa (0 a 8), item por item. Cada ❌ diz, entre
+        O detalhe de UMA etapa (0 a 9), item por item. Cada ❌ diz, entre
         parenteses, qual trecho do roteiro resolve.
 
 Os dois olham o ESTADO do ambiente (o que esta gravado nos bancos), e nao o
@@ -51,6 +51,7 @@ ETAPAS = [
     (6, "clickhouse", "ClickHouse, colunar",         "clickhouse/README.md"),
     (7, "integração", "Integração com o jornada_dados (opcional)", "integracao/README.md"),
     (8, "dataviz",    "Dataviz, o painel comparativo", "viz/README.md"),
+    (9, "replica",    "Réplica e consistência (Redis)", "replica/README.md"),
 ]
 DESAFIOS = "desafios/desafios.md"
 
@@ -566,6 +567,75 @@ def etapa8():
          "lista do docs/checklist.md (item Dataviz).")
 
 
+def etapa9():
+    import redis
+    senha = os.getenv("REDIS_PASS", "sudoers")
+    try:
+        prim = redis.Redis(host=os.getenv("REDIS_HOST", "redis"), password=senha,
+                           decode_responses=True, socket_timeout=8)
+        prim.ping()
+    except Exception as e:                              # noqa: BLE001
+        falhou("o Redis da etapa 3 não está no ar (suba com docker compose --profile chavevalor up -d): %s"
+               % str(e)[:80])
+        return
+
+    rep_host = os.getenv("REDIS_REPLICA_HOST", "redis_replica")
+    try:
+        rep = redis.Redis(host=rep_host, password=senha, decode_responses=True, socket_timeout=8)
+        info_rep = rep.info("replication")
+    except Exception:                                   # noqa: BLE001
+        info_rep = None
+    info_prim = prim.info("replication")
+
+    if info_rep is None:
+        falhou("a réplica ainda não subiu (1. Subindo a réplica: make replica). Sem ela não há o que conferir")
+        return
+    if (info_rep.get("role") == "slave" and info_rep.get("master_link_status") == "up"
+            and info_prim.get("connected_slaves", 0) >= 1):
+        passou("a réplica está no ar e sincronizada com o primário (master_link_status: up)")
+    else:
+        falhou("a réplica subiu, mas não está sincronizada com o primário (master_link_status: %s). "
+               "Veja make logs e o replicaof (1. Subindo a réplica)" % info_rep.get("master_link_status"))
+        return
+
+    # o que volta quando o nó retorna: a réplica confirma as gravações de novo
+    try:
+        acks = int(prim.execute_command("WAIT", 1, 300))
+    except Exception:                                   # noqa: BLE001
+        acks = 0
+    if acks >= 1:
+        passou("WAIT 1 confirma a gravação na réplica agora: %d (é o que volta quando o nó retorna)" % acks)
+    else:
+        falhou("WAIT 1 devolveu 0: a réplica não está confirmando as gravações (ela voltou mesmo? make logs)")
+
+    # a chave de prova escrita no primário chegou à réplica (consistência eventual)
+    prova_prim = prim.get("etapa9:prova")
+    prova_rep = rep.get("etapa9:prova")
+    if prova_prim is not None and prova_prim == prova_rep:
+        passou("a chave etapa9:prova escrita no primário chegou à réplica (replicação / consistência eventual)")
+    else:
+        falhou("a chave etapa9:prova não está igual nos dois nós (2. Replicação em ação: escreva etapa9:prova "
+               "no primário e confira na réplica)")
+
+    # a conclusão do aluno sobre o nível de consistência quando a réplica cai
+    nota("A sua vez (seção «Sua vez: grave a conclusão» do roteiro):")
+    resp = prim.hgetall("resposta:etapa9")
+    if not resp:
+        falhou("você ainda não gravou a conclusão em resposta:etapa9 (seção «Sua vez: grave a conclusão»)")
+        return
+    # o certo vem da semântica da replicação: com a réplica no ar, WAIT 1 = 1;
+    # com ela derrubada, nenhuma réplica confirma, WAIT 1 = 0. Quando erra, não
+    # dizemos o valor certo (é o gabarito).
+    esperado = {"acks_no_ar": "1", "acks_na_queda": "0"}
+    errou = [c for c, v in esperado.items() if str(resp.get(c, "")).strip() != v]
+    if not errou:
+        passou("conclusão conferida: WAIT 1 devolveu %s com a réplica no ar e %s com ela derrubada"
+               % (resp.get("acks_no_ar"), resp.get("acks_na_queda")))
+    else:
+        falhou("a sua conclusão em resposta:etapa9 não confere (campos: %s). Refaça o experimento e grave de "
+               "novo (seção «Sua vez: grave a conclusão»)" % ", ".join(errou))
+
+
 # --------------------------------------------------------------------------
 # make conferir e=N
 # --------------------------------------------------------------------------
@@ -586,6 +656,8 @@ def cmd_conferir(e):
         tem_o_que_conferir = etapa7()
     elif e == 8:
         etapa8()
+    elif e == 9:
+        etapa9()
 
     seguinte = roteiro(e + 1) if e + 1 < len(ETAPAS) else DESAFIOS
     print()
@@ -670,6 +742,8 @@ def cmd_status():
     situacao[ETAPA_VIZ] = "feita" if painel else ("nova" if viz == "ausente" else "pendente")
     linhas[ETAPA_VIZ] = "   ".join([item(painel, "painel Streamlit no ar"), item(mb, "Metabase no ar")])
 
+    linhas[9] = "%sréplica e consistência: suba a réplica (make replica) e confira (make conferir e=9)%s" % (C, F)
+
     for e, nome, _, _ in ETAPAS:
         print("  %s%d %-11s%s  %s" % (N, e, nome, F, linhas[e]))
     print()
@@ -736,7 +810,7 @@ def cmd_status():
         print("  %sNão deu para olhar as etapas %s: os bancos delas estão fora do ar (os dados ficam guardados).%s"
               % (C, e_lista(guardadas), F))
         print("  %sPara conferir uma delas, suba o banco (make aula a=...) e rode make conferir e=N.%s" % (C, F))
-    print("  %sO detalhe de uma etapa, item por item: make conferir e=%d   (de 0 a 8)%s" % (C, detalhar, F))
+    print("  %sO detalhe de uma etapa, item por item: make conferir e=%d   (de 0 a 9)%s" % (C, detalhar, F))
     print()
     return 0
 

@@ -15,6 +15,7 @@
 #   scripts/conferir.sh 6   ClickHouse, colunar       (clickhouse/README.md)
 #   scripts/conferir.sh 7   integracao (opcional)     (integracao/README.md)
 #   scripts/conferir.sh 8   dataviz                   (viz/README.md)
+#   scripts/conferir.sh 9   réplica e consistência    (replica/README.md)
 #
 # As conferencias em si estao em tests/trilha.py, que reaproveita as do
 # `make validar` (tests/validar.py), banco por banco.
@@ -24,11 +25,12 @@ cd "$(dirname "$0")/.." && . scripts/comum.sh
 
 e="${1:-}"
 case "$e" in
-  [0-8]) ;;
+  [0-9]) ;;
   *)
-    echo "uso: make conferir e=N   (N é a etapa, de 0 a 8)"
+    echo "uso: make conferir e=N   (N é a etapa, de 0 a 9)"
     echo "     0 ambiente | 1 gerador | 2 mongodb | 3 redis | 4 neo4j"
     echo "     5 cassandra | 6 clickhouse | 7 integração (opcional) | 8 dataviz"
+    echo "     9 réplica e consistência (Redis)"
     exit 1 ;;
 esac
 

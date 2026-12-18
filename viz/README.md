@@ -139,7 +139,7 @@ Conferindo a etapa 8 - Dataviz, o painel comparativo (viz/README.md)
   Abrir as 7 abas, ver o mapa e montar o dashboard no Metabase é com você: confira pela
   lista do docs/checklist.md (item Dataviz).
 
-✅ Etapa 8 conferida. Roteiro seguinte: desafios/desafios.md
+✅ Etapa 8 conferida. Roteiro seguinte: replica/README.md
 ```
 
 O que cada linha quer dizer:
@@ -162,4 +162,4 @@ repetido quantas vezes você quiser.
 
 ---
 
-# ➡️ Continue nos [desafios/](../desafios/desafios.md)
+# ➡️ Continue na [replica/](../replica/README.md)

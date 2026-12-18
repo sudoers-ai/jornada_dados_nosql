@@ -267,7 +267,7 @@ Depois da Opção A (`make tudo`), a resposta é esta:
      O ambiente mostra que o banco está no ar e populado, e não até onde você leu:
      o roteiro é quem guia, e cada um termina com o make conferir e=N da etapa.
      🏁 Não falta subir nada. Terminou os roteiros? Agora são os desafios: desafios/desafios.md
-  O detalhe de uma etapa, item por item: make conferir e=2   (de 0 a 8)
+  O detalhe de uma etapa, item por item: make conferir e=2   (de 0 a 9)
 ```
 
 Leia assim:
@@ -419,7 +419,7 @@ vez**: fez a do MongoDB ontem, derrubou no fim, e hoje subiu a do Redis
      Depois, a próxima a subir é a etapa 4 - Neo4j, grafo: neo4j/README.md (make aula a=grafo)
   Não deu para olhar a etapa 2: o banco dela está fora do ar (os dados ficam guardados).
   Para conferir, suba o banco (make aula a=documento) e rode make conferir e=2.
-  O detalhe de uma etapa, item por item: make conferir e=3   (de 0 a 8)
+  O detalhe de uma etapa, item por item: make conferir e=3   (de 0 a 9)
 ```
 
 * ✅ **no ar** e ✅ **populado** dizem que o banco da etapa está de pé e com os
@@ -479,6 +479,7 @@ O que cada conferência olha:
 | `make conferir e=6` | [clickhouse](./clickhouse/README.md) | ClickHouse no ar, populado, a *materialized view* batendo com a fato; **a sua resposta** (seção Sua vez) |
 | `make conferir e=7` | [integracao](./integracao/README.md) | **opcional**: os bancos ligados à rede do `jornada_dados` (Ponte 0) |
 | `make conferir e=8` | [viz](./viz/README.md) | o painel no ar e executando sem exceção; o Metabase e o driver do ClickHouse |
+| `make conferir e=9` | [replica](./replica/README.md) | a réplica do Redis sincronizada; o que o `WAIT` confirma; a sua conclusão |
 
 "Igual ao gerador" quer dizer exatamente o que o `make validar` confere: o
 `make conferir` usa as mesmas regras, separadas por banco. A diferença é que

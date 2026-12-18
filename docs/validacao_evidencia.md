@@ -31,7 +31,7 @@ trilha, com a indicação de onde está a solução no roteiro:
 
 ```bash
 make status          # os serviços e o resumo de cada etapa (onde eu parei?)
-make conferir e=4    # uma etapa, item por item, de 0 a 8 (fiz certo?)
+make conferir e=4    # uma etapa, item por item, de 0 a 9 (fiz certo?)
 ```
 
 | Etapa | Roteiro | `make conferir` | Evidência de sucesso |
@@ -45,6 +45,7 @@ make conferir e=4    # uma etapa, item por item, de 0 a 8 (fiz certo?)
 | 6 | clickhouse | `e=6` | `✅ Etapa 6 conferida`, com a sua resposta em ✅ |
 | 7 | integracao (opcional) | `e=7` | `✅ Etapa 7 conferida` (só a Ponte 0) |
 | 8 | viz | `e=8` | `✅ Etapa 8 conferida` |
+| 9 | replica | `e=9` | `✅ Etapa 9 conferida`, com a réplica sincronizada e a sua conclusão |
 
 As regras são as mesmas do `make validar`: o `make conferir` chama as mesmas
 conferências, separadas por banco. Os dois só **leem** o ambiente.

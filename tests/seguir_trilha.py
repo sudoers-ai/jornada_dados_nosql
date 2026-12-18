@@ -51,6 +51,7 @@ TRILHA = [
     (6, "clickhouse/README.md"),
     (7, "integracao/README.md"),
     (8, "viz/README.md"),
+    (9, "replica/README.md"),
 ]
 
 MARCA = re.compile(r"<!--\s*rodar:\s*(\w+)([^>]*?)-->\s*\n```[\w]*\n(.*?)\n```"

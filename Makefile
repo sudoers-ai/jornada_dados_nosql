@@ -22,7 +22,7 @@ DCL   := docker compose -f docker-compose.yml -f docker-compose.lake.yml
 $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 
 .PHONY: ajuda tudo derruba limpar status conferir logs ferramentas cenario dica cenarios testar-cenarios \
-        documento chavevalor grafo widecolumn colunar viz bi bi-driver \
+        documento chavevalor grafo widecolumn colunar viz bi bi-driver replica \
         verificar consertar diagnostico aula \
         seed-mongo seed-redis seed-neo4j seed-cassandra seed-clickhouse seed \
         q-mongo q-redis q-neo4j q-cassandra q-clickhouse \
@@ -36,7 +36,7 @@ ajuda:  ## mostra esta ajuda
 	  | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-18s\033[0m %s\n", $$1, $$2}'
 	@echo ""
 	@echo "  Etapas do make conferir: 0 ambiente, 1 gerador, 2 mongodb, 3 redis, 4 neo4j,"
-	@echo "  5 cassandra, 6 clickhouse, 7 integracao (opcional), 8 dataviz"
+	@echo "  5 cassandra, 6 clickhouse, 7 integracao (opcional), 8 dataviz, 9 replica"
 	@echo ""
 
 # ----------------------------------------------------------- subir bancos
@@ -52,6 +52,8 @@ colunar:     ## sobe o ClickHouse
 	$(DC) --profile colunar up -d
 viz:         ## sobe o painel Streamlit (http://localhost:8501)
 	$(DC) --profile viz up -d
+replica:     ## sobe uma replica do Redis (etapa 9: replica e consistencia)
+	$(DC) --profile chavevalor --profile replica up -d
 bi: bi-driver ## sobe o Metabase (http://localhost:3010)
 	$(DC) --profile bi up -d
 

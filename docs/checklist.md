@@ -122,6 +122,16 @@
 * [ ] `docker compose run --rm seeder python tests/teste_viz.py` → `exceptions: 0`
 * [ ] `make conferir e=8`: **Etapa 8 conferida**
 
+### Réplica e consistência (etapa 9)
+
+* [ ] `make replica` subiu a réplica `sudoers_redis_replica`
+* [ ] `INFO replication` na réplica mostra `master_link_status:up`
+* [ ] Vi o `WAIT 1 300` devolver `1` com a réplica no ar
+* [ ] Derrubei a réplica e vi o `WAIT 1 300` devolver `0` (a escrita no primário não se perdeu)
+* [ ] Religuei a réplica e ela ressincronizou (o dado gravado durante a queda voltou)
+* [ ] Gravei a conclusão em `resposta:etapa9`
+* [ ] `make conferir e=9`: **Etapa 9 conferida**
+
 ### 11) Chamados do dia a dia
 
 * [ ] `make cenarios` lista os chamados do Júnior e do Sênior
