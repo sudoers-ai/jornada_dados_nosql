@@ -104,7 +104,7 @@ modelagem de cada paradigma. São as aulas para assistir junto com o passo a pas
 <!-- videos:inicio aprofundar -->
 ## Para aprofundar
 
-Aulas mais longas, para quem quer ir além da trilha.
+Aulas e artigos mais longos, para quem quer ir além da trilha.
 
 **Curso NoSQL na Prática**
 
@@ -157,6 +157,11 @@ Aulas mais longas, para quem quer ir além da trilha.
 
 - [Aula 17 -  Data Lake vs  DW vs Lake House](https://www.youtube.com/watch?v=fypYvwFgwNQ)
 - [Aula 12 - Formatos de Arquivos (Hudi, Delta, Iceberg)](https://www.youtube.com/watch?v=uqm6x2mjJuA)
+
+**Dados distribuídos**
+
+- [Capítulo 10 — A Inteligência Distribuída: Quando a Civilização Aprendeu a Pensar](https://medium.com/@aquino.vale/cap%C3%ADtulo-10-a-intelig%C3%AAncia-distribu%C3%ADda-quando-a-civiliza%C3%A7%C3%A3o-aprendeu-a-pensar-172bf7d74f24) — artigo
+- [Um pouco sobre processamento massivo paralelo](https://medium.com/@aquino.vale/um-pouco-sobre-processamento-massivo-paralelo-5111ea82dfce) — artigo
 <!-- videos:fim aprofundar -->
 
 **📖 Artigos**

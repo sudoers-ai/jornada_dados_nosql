@@ -37,6 +37,16 @@ fluxo ([..], {..}), ancoras, multilinha nem tipos. Exemplo de videos.yml:
     chamados:
       j1:
         - Hg0D4-jEIWA
+    catalogo_medium: ferramentas/familia/videos/medium_2026-12-18.tsv  # so se usar artigos
+    artigos_etapas:                  # artigos do Medium (so ids); mesma chave de etapas
+      05_proveniencia:
+        - 7c64a1560619
+    artigos_chamados:                # idem, mesma chave de chamados
+      j1:
+        - 7c64a1560619
+    artigos_aprofundar:              # idem, mesmo tema de aprofundar (ou um tema novo)
+      Tema para ir alem:
+        - 7c64a1560619
     apoio_titulo: "## 🎬 Cortes de apoio"    # opcional; padrao: "## 📚 Material de apoio"
     apoio_intro: "Texto opcional da secao de apoio."   # sem o campo, generico
     apoio:
@@ -52,7 +62,19 @@ So ids. O titulo vem SEMPRE do catalogo, verbatim. Nunca inventar id/titulo.
 Link por origem no catalogo:
     aula  (videos/playlist) -> https://www.youtube.com/watch?v=<id>
     corte (shorts)          -> https://www.youtube.com/shorts/<id>
-Um corte dentro de etapa ou chamado aparece marcado como "corte rapido".
+    artigo (Medium)         -> a URL do catalogo do Medium, verbatim
+Um corte dentro de etapa ou chamado aparece marcado como "corte rapido" e um
+artigo como "artigo".
+
+Artigos do Medium: o catalogo (TSV com cabecalho data, titulo, url) fica em
+catalogo_medium; o id de um artigo e o codigo hexadecimal no fim da URL. Os ids
+vao nas chaves artigos_etapas, artigos_chamados e artigos_aprofundar (a mesma
+forma das chaves sem o prefixo). Id de artigo fora do catalogo do Medium reprova.
+Este script NAO acessa a rede (o Medium devolve 403 a curl: nao ha teste de link).
+
+Cada chamado recebe a "Dica de apoio (gratis)": o corte do chamado e, quando
+houver, um artigo. Ela explica o conceito, nunca a resposta, e e separada das
+dicas de codigo do chamado.
 
 As secoes ficam entre marcadores; rodar de novo nao muda nada (idempotente):
     <!-- videos:inicio -->              etapa e chamado (uma regiao por arquivo)
@@ -135,6 +157,34 @@ def ler_catalogo(caminho):
     return cat
 
 
+MEDIUM_ID = re.compile(r"[-/]([0-9a-f]{10,16})$")
+
+
+def id_do_artigo(url):
+    """O id de um artigo do Medium: o hexadecimal no fim do caminho da URL."""
+    caminho = re.split(r"[?#]", url.strip(), 1)[0].rstrip("/")
+    m = MEDIUM_ID.search(caminho)
+    return m.group(1) if m else None
+
+
+def ler_catalogo_medium(caminho):
+    """id -> (titulo, url). TSV com cabecalho: data, titulo, url. Linhas vazias
+    e linhas sem url com id reconhecivel sao ignoradas."""
+    cat = {}
+    with open(caminho, encoding="utf-8") as f:
+        for bruta in f:
+            linha = bruta.rstrip("\r\n")
+            if not linha.strip():
+                continue
+            partes = linha.split("\t")
+            if len(partes) < 3 or partes[0].strip().lower() == "data":
+                continue
+            aid = id_do_artigo(partes[2])
+            if aid:
+                cat[aid] = (partes[1], partes[2].strip())
+    return cat
+
+
 # ------------------------------------------------------------- renderizacao
 def _eh_corte(origem):
     return origem.strip().lower() == "shorts"
@@ -154,16 +204,37 @@ def _item(vid, cat, marcar_corte):
     return linha
 
 
-def _corpo(ids, cat, marcar_corte):
-    return "\n".join(_item(v, cat, marcar_corte) for v in (ids or []))
+def _item_artigo(aid, cmed):
+    titulo, url = cmed[aid]
+    return "- [%s](%s) — artigo" % (titulo, url)
 
 
-def secao_etapa(ids, cat):
-    return "## 🎬 Vídeos desta etapa\n\n" + _corpo(ids, cat, True)
+def _corpo(ids, cat, marcar_corte, artigos=None, cmed=None):
+    linhas = [_item(v, cat, marcar_corte) for v in (ids or [])]
+    linhas += [_item_artigo(a, cmed) for a in (artigos or [])]
+    return "\n".join(linhas)
 
 
-def secao_chamado(ids, cat):
-    return "## 🎬 Vídeos que ajudam neste chamado\n\n" + _corpo(ids, cat, True)
+def secao_etapa(ids, cat, artigos=None, cmed=None):
+    if artigos and ids:
+        titulo = "## 🎬 Vídeos e artigos desta etapa"
+    elif artigos:
+        titulo = "## 📖 Artigos desta etapa"
+    else:
+        titulo = "## 🎬 Vídeos desta etapa"
+    return titulo + "\n\n" + _corpo(ids, cat, True, artigos, cmed)
+
+
+DICA_APOIO_TITULO = "## 💡 Dica de apoio (grátis)"
+DICA_APOIO_INTRO = "Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta."
+
+
+def secao_dica_apoio(ids, cat, artigos=None, cmed=None):
+    return (DICA_APOIO_TITULO + "\n\n" + DICA_APOIO_INTRO + "\n\n"
+            + _corpo(ids, cat, True, artigos, cmed))
+
+
+secao_chamado = secao_dica_apoio  # nome antigo
 
 
 # Introducoes genericas das secoes de video; o videos.yml pode trocar cada uma
@@ -172,12 +243,15 @@ APOIO_TITULO_PADRAO = "## 📚 Material de apoio"
 APROFUNDAR_TITULO_PADRAO = "## Para aprofundar"
 APOIO_INTRO_PADRAO = "Cortes rápidos que ajudam no dia a dia."
 APROFUNDAR_INTRO_PADRAO = "Aulas mais longas, para quem quer ir além da trilha."
+APROFUNDAR_INTRO_COM_ARTIGOS = "Aulas e artigos mais longos, para quem quer ir além da trilha."
 
 
-def _secao_temas(titulo, intro, temas, cat):
+def _secao_temas(titulo, intro, temas, cat, temas_art=None, cmed=None):
     partes = [titulo, "", intro]
-    for tema, ids in temas.items():
-        partes += ["", "**%s**" % tema, "", _corpo(ids, cat, False)]
+    nomes = list(temas.keys()) + [t for t in (temas_art or {}) if t not in temas]
+    for tema in nomes:
+        partes += ["", "**%s**" % tema, "",
+                   _corpo(temas.get(tema), cat, False, (temas_art or {}).get(tema), cmed)]
     return "\n".join(partes)
 
 
@@ -188,11 +262,12 @@ def secao_apoio(temas, cat, intro=None, titulo=None):
         temas, cat)
 
 
-def secao_aprofundar(temas, cat, intro=None, titulo=None):
+def secao_aprofundar(temas, cat, intro=None, titulo=None, temas_art=None, cmed=None):
+    padrao = APROFUNDAR_INTRO_COM_ARTIGOS if temas_art else APROFUNDAR_INTRO_PADRAO
     return _secao_temas(
         titulo or APROFUNDAR_TITULO_PADRAO,
-        intro or APROFUNDAR_INTRO_PADRAO,
-        temas, cat)
+        intro or padrao,
+        temas, cat, temas_art, cmed)
 
 
 # ------------------------------------------------------------- marcadores
@@ -241,14 +316,36 @@ def processar(pasta, conferir):
         return 1
     cat = ler_catalogo(cat_caminho)
 
+    # artigos do Medium: catalogo proprio (so precisa existir se houver artigos)
+    chaves_art = ("artigos_etapas", "artigos_chamados", "artigos_aprofundar")
+    art_etapas = dados.get("artigos_etapas") or {}
+    art_chamados = dados.get("artigos_chamados") or {}
+    art_aprof = dados.get("artigos_aprofundar") or {}
+    cmed = {}
+    usa_artigos = any(list(_ids_de(dados.get(k))) for k in chaves_art)
+    if usa_artigos:
+        med_rel = dados.get("catalogo_medium")
+        if not med_rel:
+            print("  X videos.yml tem artigos mas nao tem 'catalogo_medium'")
+            return 1
+        med_caminho = os.path.join(pasta, med_rel)
+        if not os.path.isfile(med_caminho):
+            print("  X catalogo do Medium nao encontrado: %s" % med_rel)
+            return 1
+        cmed = ler_catalogo_medium(med_caminho)
+
     # 1) todo id tem de estar no catalogo (nunca inventar)
     todos = (list(_ids_de(dados.get("etapas"))) + list(_ids_de(dados.get("chamados")))
              + list(_ids_de(dados.get("apoio"))) + list(_ids_de(dados.get("aprofundar"))))
     faltando = [v for v in todos if v not in cat]
-    if faltando:
+    art_todos = [a for k in chaves_art for a in _ids_de(dados.get(k))]
+    art_faltando = [a for a in art_todos if a not in cmed]
+    if faltando or art_faltando:
         for v in faltando:
             print("  X id fora do catalogo: %s" % v)
-        print("gerar_videos: REPROVADO (%d id(s) fora do catalogo)" % len(faltando))
+        for a in art_faltando:
+            print("  X artigo fora do catalogo do Medium: %s" % a)
+        print("gerar_videos: REPROVADO (%d id(s) fora do catalogo)" % (len(faltando) + len(art_faltando)))
         return 1
 
     # 2) monta as edicoes: caminho -> [(rotulo, body)]
@@ -271,7 +368,12 @@ def processar(pasta, conferir):
                   % (nome, os.path.relpath(etapa_por_nome[nome], pasta), os.path.relpath(a, pasta)))
             return 1
         etapa_por_nome[nome] = a
-    for chave, ids in (dados.get("etapas") or {}).items():
+    # videos e artigos de uma etapa (pela chave: nome da pasta ou N) juntam-se
+    # por arquivo, mesmo que o videos.yml use chaves diferentes para cada um.
+    por_alvo = {}
+    pedidos = [(k, v, 0) for k, v in (dados.get("etapas") or {}).items()]
+    pedidos += [(k, v, 1) for k, v in art_etapas.items()]
+    for chave, ids, tipo in pedidos:
         schave = str(chave)
         if schave in etapa_por_nome:
             alvo = etapa_por_nome[schave]
@@ -288,24 +390,30 @@ def processar(pasta, conferir):
                 print("  X etapa %s nao existe (ha %d etapas)" % (chave, len(arquivos_etapa)))
                 return 1
             alvo = arquivos_etapa[n - 1]
-        edicoes.setdefault(alvo, []).append(("", secao_etapa(ids, cat)))
+        por_alvo.setdefault(alvo, [[], []])[tipo].extend(ids or [])
+    for alvo, (ids, arts) in por_alvo.items():
+        edicoes.setdefault(alvo, []).append(("", secao_etapa(ids, cat, arts, cmed)))
 
     cham_path = dados.get("chamados_path", "cenarios/{c}/chamado.md")
-    for chave, ids in (dados.get("chamados") or {}).items():
+    chamados_ids = {str(k): (v, art_chamados.get(k)) for k, v in (dados.get("chamados") or {}).items()}
+    for k, v in art_chamados.items():
+        chamados_ids.setdefault(str(k), (None, v))
+    for chave, (ids, arts) in chamados_ids.items():
         rel = cham_path.replace("{c}", str(chave))
         caminho = os.path.join(pasta, rel)
         if not os.path.isfile(caminho):
             print("  X chamado %s: arquivo nao existe (%s)" % (chave, rel))
             return 1
-        edicoes.setdefault(caminho, []).append(("", secao_chamado(ids, cat)))
+        edicoes.setdefault(caminho, []).append(("", secao_dica_apoio(ids, cat, arts, cmed)))
 
     curso_readme = os.path.join(pasta, dados.get("curso_readme", "README.md"))
     if dados.get("apoio"):
         edicoes.setdefault(curso_readme, []).append(
             ("apoio", secao_apoio(dados["apoio"], cat, dados.get("apoio_intro"), dados.get("apoio_titulo"))))
-    if dados.get("aprofundar"):
+    if dados.get("aprofundar") or art_aprof:
         edicoes.setdefault(curso_readme, []).append(
-            ("aprofundar", secao_aprofundar(dados["aprofundar"], cat, dados.get("aprofundar_intro"), dados.get("aprofundar_titulo"))))
+            ("aprofundar", secao_aprofundar(dados.get("aprofundar") or {}, cat, dados.get("aprofundar_intro"),
+                                            dados.get("aprofundar_titulo"), art_aprof or None, cmed)))
 
     # 3) aplica (ou confere)
     desatualizados = []

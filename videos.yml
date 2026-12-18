@@ -5,6 +5,7 @@
 # Gere/confira com: python3 gerar_videos.py [--conferir]
 canal: "@TalkSudoers"
 catalogo: ferramentas/familia/videos/canal_2026-12-18.tsv
+catalogo_medium: ferramentas/familia/videos/medium_2026-12-18.tsv
 curso_readme: README.md
 etapas_glob: trilha/*/README.md
 chamados_path: cenarios/{c}/chamado.md
@@ -55,3 +56,9 @@ aprofundar:
   A ponte com o Data Lake:
     - fypYvwFgwNQ
     - uqm6x2mjJuA
+
+# Artigos do Medium (so ids: o hex no fim da URL, do catalogo do Medium), por tema.
+artigos_aprofundar:
+  Dados distribuídos:
+    - 172bf7d74f24
+    - 5111ea82dfce

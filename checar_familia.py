@@ -56,9 +56,32 @@ def ler_versao(pasta):
 
 
 # ------------------------------------------------------------------- terceiros
+def _ler_terceiros_local(pasta):
+    """Entradas proprias do curso (terceiros.local.txt, na pasta do curso): o
+    copiar_familia.sh nunca mexe neste arquivo, entao elas sobrevivem a copia
+    do terceiros.txt comum. Mesmo formato do terceiros.txt."""
+    repos = set()
+    caminho = os.path.join(pasta, "terceiros.local.txt")
+    if os.path.isfile(caminho):
+        with open(caminho, encoding="utf-8") as f:
+            for linha in f:
+                linha = linha.strip()
+                if not linha or linha.startswith("#"):
+                    continue
+                token = linha.split()[0]
+                ultimo = token.rsplit("/", 1)[-1]
+                repos.add(token.rsplit(":", 1)[0] if ":" in ultimo else token)
+    return repos
+
+
 def ler_terceiros(pasta):
     """Repos de terceiros aceitos: do familia-<F>.lock se existir, senao do
-    terceiros.txt (ao lado desta sentinela ou na pasta do curso)."""
+    terceiros.txt (ao lado desta sentinela ou na pasta do curso); mais as
+    entradas proprias do curso em terceiros.local.txt."""
+    return _ler_terceiros_comum(pasta) | _ler_terceiros_local(pasta)
+
+
+def _ler_terceiros_comum(pasta):
     repos = set()
     locks = [n for n in os.listdir(pasta) if n.startswith("familia-") and n.endswith(".lock")]
     for nome in locks:
