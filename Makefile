@@ -217,8 +217,9 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 	@bash scripts/testar_cenarios.sh $(s)
 
 # -------------------------------------------------------- provas (publico/privado)
-testar-docs: ## (prova) sentinela da familia de imagens (checar_familia.py)
+testar-docs: ## (prova) sentinela da familia de imagens (checar_familia.py) e o plano B do instalar
 	@python3 checar_familia.py
+	@python3 tests/conferir_plano_b.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 # Guarda: a prova publica apaga e refaz o seu trabalho (chamados/ e .cenarios/, e refaz a carga (seed) dos bancos) para testar do zero.
