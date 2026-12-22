@@ -30,6 +30,10 @@ LIGA_CMD_MOMENTO   := $(DC) run --rm -T seeder python tests/conferir_momento.py 
 LIGA_CMD_CONFERIR  := $(DC) run --rm -T seeder python tests/conferir_momento.py
 include liga.mk
 
+# todos os serviços deste curso têm profile, e o "docker compose pull" do liga.mk
+# não baixa nenhum: o instalar baixa os dados do momento e monta a caixa de ferramentas
+instalar: ferramentas
+
 # os containers que gravam em pasta montada rodam com o SEU usuario
 export UID := $(shell id -u)
 export GID := $(shell id -g)
