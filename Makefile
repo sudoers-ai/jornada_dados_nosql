@@ -220,10 +220,22 @@ cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
 	@bash scripts/testar_cenarios.sh $(s)
 
+# ---- atualizar: recusa com chamado aberto (.cenarios/<c>.aberto) ----
+# A receita e a do liga.mk, que procura o estado em .cenarios.json; aqui o estado dos
+# chamados fica em .cenarios/ (um arquivo <c>.aberto por chamado, escrito por
+# scripts/cenario.sh), e este pre-requisito confere isso antes dela.
+atualizar: guarda-chamados
+.PHONY: guarda-chamados
+guarda-chamados:
+	@if ls .cenarios/*.aberto >/dev/null 2>&1; then \
+	  echo "  Feche ou desfaca os chamados abertos antes de atualizar."; exit 1; \
+	fi
+
 # -------------------------------------------------------- provas (publico/privado)
 testar-docs: ## (prova) sentinela da familia de imagens (checar_familia.py) e o plano B do instalar
 	@python3 checar_familia.py
 	@python3 tests/conferir_plano_b.py
+	@python3 tests/conferir_atualizar.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 # Guarda: a prova publica apaga e refaz o seu trabalho (chamados/ e .cenarios/, e refaz a carga (seed) dos bancos) para testar do zero.
