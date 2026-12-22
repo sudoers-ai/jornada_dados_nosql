@@ -228,7 +228,8 @@ atualizar: guarda-chamados
 .PHONY: guarda-chamados
 guarda-chamados:
 	@if ls .cenarios/*.aberto >/dev/null 2>&1; then \
-	  echo "  Feche ou desfaca os chamados abertos antes de atualizar."; exit 1; \
+	  echo "  Feche o chamado antes: make cenario c=0"; \
+	  echo "  Os arquivos em chamados/ ficam; o que foi feito no banco para o chamado pode ser apagado."; exit 1; \
 	fi
 
 # -------------------------------------------------------- provas (publico/privado)

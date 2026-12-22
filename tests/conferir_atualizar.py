@@ -24,7 +24,8 @@ import sys
 import tempfile
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AVISO = "Feche ou desfaca os chamados abertos antes de atualizar"
+AVISO = "Feche o chamado antes: make cenario c=0"      # ensina a sair
+RESSALVA = "o que foi feito no banco para o chamado pode ser apagado"
 TRAVA = "FAMILIA=2026.1\nMOMENTO=v0-antigo\n"      # a versao que o aluno tinha
 
 
@@ -66,7 +67,7 @@ def main():
     rc, saida, trava, mexeu = atualizar(aberto=True)
     segue = atualizar(aberto=False)
     for nome, ok in (
-            ("com chamado aberto: recusa e diz por que", rc != 0 and AVISO in saida),
+            ("com chamado aberto: recusa e ensina a sair", rc != 0 and AVISO in saida and RESSALVA in saida),
             ("com chamado aberto: nao troca a versao nem mexe no Docker", trava == TRAVA and not mexeu),
             ("sem chamado aberto: atualiza", segue[0] == 0 and AVISO not in segue[1] and segue[2] != TRAVA and segue[3])):
         print("  %s %s" % ("OK" if ok else "X ", nome))
