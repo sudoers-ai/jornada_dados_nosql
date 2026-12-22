@@ -38,6 +38,14 @@ ele — e ainda consegue **indexar e consultar dentro** desses campos.
 > que tem ciclo de vida próprio. Se você precisa de `$lookup` toda hora, o
 > modelo de documentos está errado.
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [NoSQL na Prática | Aula 14 – MongoDB x JSON em banco relacional e casos de uso](https://www.youtube.com/watch?v=39YQ-Wkyuo4)
+- [NoSQL na Prática | Aula 15 – MongoDB: JSON, BSON e tipos de dados em bancos de documentos](https://www.youtube.com/watch?v=0W9cr8ClNmU)
+- [NoSQL na Prática | Aula 16 – CRUD no MongoDB: insert, find, update, delete e o campo _id](https://www.youtube.com/watch?v=m4eZTzHpdzQ)
+<!-- videos:fim -->
+
 ## Subindo
 
 <!-- rodar: shell -->

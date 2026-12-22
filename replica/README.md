@@ -39,6 +39,13 @@ Esta etapa sobe **um** container a mais (a réplica, ~15 MB) ao lado do Redis da
 etapa 3. Os dois juntos ficam **bem abaixo** do limite de 6 GB do laboratório —
 é a etapa mais leve de todas. Os outros bancos não precisam estar no ar.
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [NoSQL na Prática | Aula 11 – Teorema CAP: consistência, disponibilidade e tolerância a partições](https://www.youtube.com/watch?v=6-USXehk-xk)
+- [NoSQL na Prática | Aula 12 – CAP na prática: AP, CP, CA e o PACELC](https://www.youtube.com/watch?v=tyFp53i6Fzw)
+<!-- videos:fim -->
+
 ## 1. Subindo a réplica
 
 A réplica tem um profile só dela (`replica`) no `docker-compose.yml`, porque só
