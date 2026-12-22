@@ -43,6 +43,14 @@ o que queremos enxergar.
 (:Pessoa)-[:TEM_TELEFONE]------->(:Telefone)
 ```
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [NoSQL na Prática | Aula 30 – Origem dos grafos: Euler, pontes de Königsberg e nós e arestas](https://www.youtube.com/watch?v=eBFInhqqXIM)
+- [NoSQL na Prática | Aula 31 – Banco de grafos: armazenamento em nós e arestas e a linguagem Cypher](https://www.youtube.com/watch?v=zNRsd2SRyKU)
+- [NoSQL na Prática | Aula 32 – Grafos x relacional: o dilema da conectividade e casos de uso](https://www.youtube.com/watch?v=Hr9iT3RNyLk)
+<!-- videos:fim -->
+
 ## Subindo
 
 <!-- rodar: shell -->

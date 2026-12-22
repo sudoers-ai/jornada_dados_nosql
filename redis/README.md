@@ -37,6 +37,13 @@ problema que seria caro em qualquer outro banco:
 | `GEO` | `geo:pedidos` | busca por proximidade (usa geohash por dentro) |
 | `STREAM` | `stream:fraude` | fila durável de alertas — a ponte para o Kafka |
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [NoSQL na Prática | Aula 23 – Banco chave-valor: o que é, por que é rápido e para que serve](https://www.youtube.com/watch?v=1pZtTBtv4Q4)
+- [NoSQL na Prática | Aula 25 – Chave-valor na prática: Redis, DynamoDB, CAP e consistência eventual](https://www.youtube.com/watch?v=p6kktjFBe48)
+<!-- videos:fim -->
+
 ## Subindo
 
 <!-- rodar: shell -->

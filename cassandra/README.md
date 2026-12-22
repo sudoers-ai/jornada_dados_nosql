@@ -45,6 +45,13 @@ partição**, que cresceria sem limite. Isso se chama **hot partition** e é o
 erro nº 1 de quem está começando: um nó do cluster fica com uma partição
 gigante e vira gargalo.
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [NoSQL na Prática | Aula 33 – Mentalidade de modelagem no NoSQL: query-driven design](https://www.youtube.com/watch?v=c5KaAPBTRoA)
+- [NoSQL na Prática | Aula 13 – BASE: o modelo do Cassandra para consistência eventual](https://www.youtube.com/watch?v=KN8dAH8Me08)
+<!-- videos:fim -->
+
 ## Subindo
 
 <!-- rodar: shell -->
