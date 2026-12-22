@@ -34,6 +34,10 @@ include liga.mk
 # não baixa nenhum: o instalar baixa os dados do momento e monta a caixa de ferramentas
 instalar: ferramentas
 
+# a versao da caixa de ferramentas que o curso pede: a familia e a receita dela. O build a
+# grava na imagem (etiqueta liga.caixa) e o scripts/plano_b.sh recusa uma caixa antiga
+export LIGA_CAIXA := $(FAMILIA)-$(shell cat ferramentas/liga-nosql/Dockerfile ferramentas/liga-nosql/requirements.txt | cksum | cut -d' ' -f1)
+
 # os containers que gravam em pasta montada rodam com o SEU usuario
 export UID := $(shell id -u)
 export GID := $(shell id -g)
@@ -111,7 +115,7 @@ bi-driver:   ## baixa o driver ClickHouse do Metabase (nao vem na imagem)
 	fi
 
 ferramentas: ## constroi a caixa de ferramentas (liga-nosql) e baixa os dados do momento
-	@if $(DC) pull liga-dados; then $(DC) build seeder; else bash scripts/plano_b.sh; fi
+	@{ $(DC) pull liga-dados && $(DC) build seeder; } || bash scripts/plano_b.sh
 
 aula:        ## prepara UMA aula: sobe, popula e mostra o roteiro (make aula a=grafo)
 	@bash scripts/aula.sh $(a)

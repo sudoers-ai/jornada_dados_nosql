@@ -230,7 +230,12 @@ services:
     # + os 5 drivers NoSQL + dataviz), esta imagem e construida localmente a
     # partir de ferramentas/liga-nosql/ (excecao declarada em
     # ferramentas/familia_excecoes.txt). Ver ferramentas/liga-nosql/Dockerfile.
-    build: ./ferramentas/liga-nosql
+    build:
+      context: ./ferramentas/liga-nosql
+      args:
+        FAMILIA: ${FAMILIA:-2027.1}
+      labels:
+        liga.caixa: "${LIGA_CAIXA:-}"   # a versao da caixa (o Makefile calcula)
     container_name: sudoers_seeder
     profiles: ["ferramentas"]
     # roda com o SEU usuario: o que o seeder escrever em pastas montadas fica seu
