@@ -101,6 +101,9 @@ O curso **NoSQL na Prática**, do canal da Sudoers, cobre os cinco bancos deste
 repositório — MongoDB, Redis, Cassandra, Neo4j e HBase — do porquê do NoSQL à
 modelagem de cada paradigma. São as aulas para assistir junto com o passo a passo.
 
+Em sequência, na playlist
+[NoSQL na Prática — MongoDB, Redis, Cassandra, Neo4j e HBase](https://www.youtube.com/playlist?list=PLN9iC1ZkuDpk).
+
 <!-- videos:inicio aprofundar -->
 ## Para aprofundar
 
