@@ -3,7 +3,7 @@
 # caixa de ferramentas: o que dizer ao aluno, e da para seguir? Chamado pelo Makefile, que
 # exporta FAMILIA, MOMENTO e LIGA_CAIXA (a versao da caixa que o curso pede).
 #   1. o Docker responde? senao, o problema e ele, e nao a internet;
-#   2. os dados e a caixa, na versao pedida, ja estao neste computador? avisa e segue
+#   2. os dados e a caixa (que nao seja de outra versao) ja estao neste computador? avisa e segue
 #      (e diz quais bancos ainda faltam baixar);
 #   3. senao, tenta mais uma vez e, se falhar, diz o motivo e para com erro.
 set -uo pipefail
@@ -14,18 +14,26 @@ BANCOS_DO_CURSO="--profile documento --profile chavevalor --profile grafo --prof
 
 tem() { docker image inspect "$1" >/dev/null 2>&1; }
 
-# a versao gravada na caixa deste computador (vazia: nao ha caixa, ou e de antes da etiqueta)
+# a versao gravada na caixa deste computador (vazia: a caixa e de antes da etiqueta)
 versao_da_caixa() {
   local proj
   proj=$(docker compose config 2>/dev/null | sed -n 's/^name: *//p' | head -1)
   docker image inspect -f '{{index .Config.Labels "liga.caixa"}}' "${proj:-$(basename "$PWD")}-seeder" 2>/dev/null
 }
 
+# ha uma caixa, e ela nao e de outra versao? A de antes da etiqueta vale: quem ja tinha o curso segue
+caixa_serve() {
+  local versao
+  imagem_ok >/dev/null || return 1
+  versao=$(versao_da_caixa)
+  [ -z "$versao" ] || [ "$versao" = "$LIGA_CAIXA" ]
+}
+
 docker_ok || exit 1
-if tem "$DADOS" && [ "$(versao_da_caixa)" = "$LIGA_CAIXA" ]; then
+if tem "$DADOS" && caixa_serve; then
   echo
   echo -e "  ${A}⚠️  Não consegui baixar as ferramentas da Jornada agora.${F}"
-  echo "     Mas elas já estão neste computador, na versão certa: vou seguir com as que você tem."
+  echo "     Mas elas já estão neste computador: vou seguir com as que você tem."
   faltam=""
   for i in $(docker compose $BANCOS_DO_CURSO config --images 2>/dev/null | sort -u); do
     tem "$i" || faltam="$faltam $i"
@@ -59,7 +67,7 @@ echo "     Confira a sua internet e rode de novo: make instalar."
 echo "     Se continuar, avise na Recepção da Liga."
 motivo=$(grep -iE 'error|denied|timeout|unknown|failed|not found' "$log" | tail -1 | cut -c1-200)
 [ -n "$motivo" ] && echo -e "     ${C}O Docker disse: $motivo${F}"
-if imagem_ok >/dev/null && [ "$(versao_da_caixa)" != "$LIGA_CAIXA" ]; then
+if imagem_ok >/dev/null && ! caixa_serve; then
   echo "     A caixa de ferramentas que está neste computador é de uma versão anterior, por isso não serve."
 fi
 echo

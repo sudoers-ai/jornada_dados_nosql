@@ -150,10 +150,16 @@ def main():
     caso("sem download, falta um banco: segue so com as ferramentas e diz o que falta",
          rc == 0 and "ainda não foram baixados" in s and OUTRAS[0] in s and OUTRAS[1] not in s, s)
 
-    for velha in ("2026.1-1", ""):
-        rc, s, _ = instalar("fora", [DADOS, (CAIXA, velha)] + OUTRAS)
-        caso("sem download, caixa antiga (etiqueta %r): nao passa como boa" % velha,
-             parou(rc, s) and INTERNET in s and "é de uma versão anterior" in s, s)
+    rc, s, _ = instalar("fora", [DADOS, (CAIXA, "")] + OUTRAS)
+    caso("sem download, caixa sem etiqueta (quem ja tinha o curso): avisa e segue", rc == 0 and SEGUE in s and "❌" not in s, s)
+
+    rc, s, _ = instalar("fora", [DADOS, (CAIXA, "2026.1-1")] + OUTRAS)
+    caso("sem download, caixa com etiqueta de outra versao: nao passa como boa",
+         parou(rc, s) and INTERNET in s and "é de uma versão anterior" in s, s)
+
+    rc, s, _ = instalar("fora", [DADOS] + OUTRAS)
+    caso("sem download, sem caixa nenhuma: para, sem falar em versao anterior",
+         parou(rc, s) and INTERNET in s and "versão anterior" not in s, s)
 
     rc, s, _ = instalar("fora")
     caso("sem download e sem imagens: para e diz o que fazer", parou(rc, s) and INTERNET in s and RECEPCAO in s, s)
