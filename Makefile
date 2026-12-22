@@ -111,8 +111,7 @@ bi-driver:   ## baixa o driver ClickHouse do Metabase (nao vem na imagem)
 	fi
 
 ferramentas: ## constroi a caixa de ferramentas (liga-nosql) e baixa os dados do momento
-	$(DC) pull liga-dados
-	$(DC) build seeder
+	@if $(DC) pull liga-dados; then $(DC) build seeder; else bash scripts/plano_b.sh; fi
 
 aula:        ## prepara UMA aula: sobe, popula e mostra o roteiro (make aula a=grafo)
 	@bash scripts/aula.sh $(a)
