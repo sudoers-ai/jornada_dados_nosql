@@ -88,7 +88,8 @@ printf "${N}3. Esperando ficar pronto${F}\n"
 bash scripts/esperar.sh || exit 1
 
 printf "${N}4. Populando${F}\n"
-docker compose run --rm seeder python "$SEED" 2>&1 | grep -E "✅|❌|\.\.\.\.|⏳" | sed 's/^/   /'
+# --se-preciso: quem volta para a aula continua com o que gravou (comum.py)
+docker compose run --rm seeder python "$SEED" --se-preciso 2>&1 | grep -E "✅|❌|\.\.\.\.|⏳" | sed 's/^/   /'
 
 # ----------------------------------------------------------------- roteiro
 echo

@@ -40,7 +40,7 @@ sys.path.insert(0, "/app")
 from pymongo import MongoClient, ASCENDING, DESCENDING, TEXT
 from pymongo.errors import OperationFailure
 
-from comum import conectar, parametros
+from comum import carregou, conectar, manter, parametros
 from gerador.liga_sudoers_gen import gerar_universo
 
 MONGO_URI = os.getenv("MONGO_URI", "mongodb://sudoers:sudoers@mongodb:27017/?authSource=admin&directConnection=true")
@@ -64,6 +64,11 @@ def main() -> int:
     db = cli[BANCO]
 
     print(f"conectado em {BANCO} | semente={u.semente}")
+
+    # o indice TTL e o ultimo que o seed cria; a colecao respostas e do aluno
+    if manter("MongoDB", "mongo", lambda: "ttl_7d" in db.sessoes_checkout.index_information()
+              or db.respostas.find_one() is not None):
+        return 0
 
     for c in ("produtos", "pedidos", "pessoas", "sessoes_checkout"):
         db[c].drop()
@@ -200,6 +205,7 @@ def main() -> int:
 
     idx = sum(len(list(db[c].list_indexes())) for c in ("produtos", "pedidos", "pessoas", "sessoes_checkout"))
     print(f"  indices totais ...... {idx:>6}")
+    carregou("mongo")
     print("\n✅ MongoDB populado.")
     cli.close()
     return 0

@@ -7,6 +7,7 @@ terminar de subir, ele NAO pode receber um traceback de 30 linhas. Ele
 precisa receber "esperando o Cassandra... (12s)" e, se falhar mesmo, uma
 mensagem que diga exatamente o que fazer.
 """
+import glob
 import os
 import sys
 import time
@@ -81,6 +82,41 @@ def conectar(banco, tentar, limite=None):
     print("\n  %sDetalhe tecnico: %s: %s%s\n"
           % (C, type(ultimo_erro).__name__, str(ultimo_erro)[:160], F))
     sys.exit(1)
+
+
+# --------------------------------------------------------------------------
+# Parar e voltar nao apaga nada
+#
+# O seed limpa o banco antes de gravar. Isso e certo quando o aluno PEDE
+# (make seed-<banco>), e errado quando ele so religou o ambiente: a resposta
+# que ele gravou iria junto. Por isso o make subir, o make tudo e o make aula
+# chamam os seeds com --se-preciso, que so carrega quando a carga nunca
+# terminou neste banco, ou quando o make atualizar/restaurar-momento pediu
+# (um arquivo .trilha/recarregar-<alvo>, que o proprio seed tira ao terminar).
+# --------------------------------------------------------------------------
+TRILHA = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".trilha")
+
+
+def manter(banco, alvo, ja_carregado):
+    """Verdadeiro quando o seed deve deixar o banco como esta.
+
+    `ja_carregado` e uma funcao sem argumentos que olha o que o seed grava por
+    ULTIMO (carga interrompida nao conta) ou uma resposta do aluno. Se ela der
+    erro, o seed para: na duvida, nao se apaga nada.
+    """
+    if "--se-preciso" not in sys.argv[1:]:
+        return False
+    if os.path.exists(os.path.join(TRILHA, "recarregar-" + alvo)) or not ja_carregado():
+        return False
+    print("  ✅ %s já carregado: nada foi apagado. (make seed-%s apaga e carrega de novo.)" % (banco, alvo))
+    return True
+
+
+def carregou(alvo, *marcas):
+    """No fim da carga: o pedido de recarga (e as marcas que dependiam dos dados antigos) sai."""
+    for nome in ("recarregar-" + alvo,) + marcas:
+        for caminho in glob.glob(os.path.join(TRILHA, nome)):
+            os.remove(caminho)
 
 
 def parametros():

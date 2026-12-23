@@ -24,6 +24,9 @@ __pycache__/
 metabase/plugins/*
 !metabase/plugins/.gitkeep
 
+# o que a trilha anota neste computador (comum.py e tests/trilha.py)
+.trilha/
+
 # chamados do dia a dia: o estado e os arquivos do aluno
 .cenarios/
 chamados/

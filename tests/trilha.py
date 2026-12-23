@@ -202,6 +202,29 @@ def olhar_banco(e):
                 certo=populado and erro is None and all(i[1] for i in itens))
 
 
+# o Redis zera essa contagem quando reinicia: sem a anotacao, quem ja provou a
+# queda e parou o ambiente (make derruba) teria de fazer o experimento outra vez.
+# O make seed-redis e o make limpar tiram a anotacao.
+QUEDA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".trilha", "etapa9-queda")
+
+
+def queda_da_replica(prim):
+    """(sincronizacoes contadas agora, a queda esta provada?)
+
+    Cada (re)sincronizacao conta em sync_full/sync_partial_ok no primario: so a
+    inicial da 1, a volta depois da queda leva o total a >= 2."""
+    stats = prim.info("stats")
+    syncs = int(stats.get("sync_full", 0)) + int(stats.get("sync_partial_ok", 0))
+    if syncs >= 2:
+        try:
+            os.makedirs(os.path.dirname(QUEDA), exist_ok=True)
+            open(QUEDA, "w").close()
+        except OSError:
+            pass                                 # sem a anotacao, vale so a contagem de agora
+        return syncs, True
+    return syncs, os.path.exists(QUEDA)
+
+
 def olhar_replica():
     """Estado da etapa 9 (replica) para o placar. So le. Devolve a situacao:
     "feita" (replica no ar, sincronizada, a queda provada e a conclusao gravada),
@@ -228,15 +251,14 @@ def olhar_replica():
     # volta (sync_full + sync_partial_ok >= 2), o contador gravado na queda na
     # replica, e a conclusao do aluno (resposta:etapa9) conferindo.
     try:
-        stats = prim.info("stats")
-        syncs = int(stats.get("sync_full", 0)) + int(stats.get("sync_partial_ok", 0))
+        _, provada = queda_da_replica(prim)
         contador = int(rep.get("etapa9:contador") or 0)
         resp = prim.hgetall("resposta:etapa9")
     except Exception:                            # noqa: BLE001
         return "pendente"
     conclusao_ok = (str(resp.get("acks_no_ar", "")).strip() == "1"
                     and str(resp.get("acks_na_queda", "")).strip() == "0")
-    if syncs >= 2 and contador > 0 and conclusao_ok:
+    if provada and contador > 0 and conclusao_ok:
         return "feita"
     return "pendente"
 
@@ -721,14 +743,14 @@ def etapa9():
         falhou("a chave etapa9:prova não está igual nos dois nós (2. Replicação em ação: escreva etapa9:prova "
                "no primário e confira na réplica)")
 
-    # prova de que a réplica REALMENTE caiu e voltou. Cada (re)sincronização
-    # conta em sync_full/sync_partial_ok no primário: só a inicial dá 1, a volta
-    # depois da queda leva o total a >= 2. E o que foi gravado durante a queda
-    # (o INCR etapa9:contador) tem de aparecer na réplica quando ela ressincroniza.
-    stats = prim.info("stats")
-    syncs = int(stats.get("sync_full", 0)) + int(stats.get("sync_partial_ok", 0))
+    # prova de que a réplica REALMENTE caiu e voltou (queda_da_replica). E o que
+    # foi gravado durante a queda (o INCR etapa9:contador) tem de aparecer na
+    # réplica quando ela ressincroniza.
+    syncs, provada = queda_da_replica(prim)
     if syncs >= 2:
         passou("a réplica caiu e ressincronizou: sync_full + sync_partial_ok = %d no primário" % syncs)
+    elif provada:
+        passou("a réplica caiu e ressincronizou: você já provou isso antes de religar o ambiente")
     else:
         falhou("não há prova da queda: sync_full + sync_partial_ok = %d no primário (esperado ≥ 2). Derrube "
                "a réplica e religue-a (3. A réplica cai no meio da gravação)" % syncs)

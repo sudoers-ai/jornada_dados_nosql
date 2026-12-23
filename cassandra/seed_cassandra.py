@@ -44,7 +44,7 @@ from cassandra.cluster import Cluster, NoHostAvailable
 from cassandra.connection import ConnectionBusy
 from cassandra.query import BatchStatement, BatchType, ConsistencyLevel
 
-from comum import conectar, parametros
+from comum import carregou, conectar, manter, parametros
 from gerador.liga_sudoers_gen import gerar_universo
 
 HOST = os.getenv("CASSANDRA_HOST", "cassandra")
@@ -116,6 +116,29 @@ def gravar(sessao, comando, linhas) -> None:
                      "e rode o seed de novo." % len(linhas))
 
 
+def ja_carregado(s) -> bool:
+    """Os contadores sao os ultimos que o seed grava; a tabela respostas e do aluno."""
+    tabelas = {l.table_name for l in s.execute(
+        "SELECT table_name FROM system_schema.tables WHERE keyspace_name = %s", (KEYSPACE,))}
+    return any(t in tabelas and s.execute(f"SELECT * FROM {KEYSPACE}.{t} LIMIT 1").one() is not None
+               for t in ("contador_eventos", "respostas"))
+
+
+def gravar_sessoes(s, u) -> int:
+    """Sessoes com TTL de 7 dias (schema.cql): vencem sozinhas."""
+    ins_sessao = s.prepare("""
+        INSERT INTO sessoes_ativas (id_sessao, ts, id_pessoa, device_id) VALUES (?,?,?,?)
+    """)
+    vistas = set()
+    for ev in u.eventos:
+        if ev["id_sessao"] in vistas:
+            continue
+        vistas.add(ev["id_sessao"])
+        executar(s, ins_sessao, (ev["id_sessao"], datetime.fromisoformat(ev["ts"]),
+                                 ev["id_pessoa"], ev["device_id"]))
+    return len(vistas)
+
+
 def main() -> int:
     u = gerar_universo(**parametros())
 
@@ -128,6 +151,13 @@ def main() -> int:
     s = conectar("Cassandra", _abrir)
     cluster = s.cluster
     print(f"conectado no Cassandra {HOST} | semente={u.semente}")
+
+    if manter("Cassandra", "cassandra", lambda: ja_carregado(s)):
+        s.set_keyspace(KEYSPACE)
+        if s.execute("SELECT id_sessao FROM sessoes_ativas LIMIT 1").one() is None:
+            gravar_sessoes(s, u)        # venceram entre uma aula e outra
+        cluster.shutdown()
+        return 0
 
     executar_schema(s, "/app/cassandra/schema.cql")
     s.set_keyspace(KEYSPACE)
@@ -147,9 +177,6 @@ def main() -> int:
         INSERT INTO pedidos_por_pessoa (id_pessoa, dt_venda, id_pedido, valor_total,
             fraude, motivo_fraude, uf, geohash, device_id, dispositivo, qtd_itens, itens)
         VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
-    """)
-    ins_sessao = s.prepare("""
-        INSERT INTO sessoes_ativas (id_sessao, ts, id_pessoa, device_id) VALUES (?,?,?,?)
     """)
     upd_cont = s.prepare("""
         UPDATE contador_eventos SET total = total + ? WHERE dia = ? AND tipo_evento = ?
@@ -192,14 +219,7 @@ def main() -> int:
     print(f"  pedidos gravados ..... {len(u.pedidos):>6}")
 
     # ------------------------------------------------------------ sessoes
-    vistas = set()
-    for ev in u.eventos:
-        if ev["id_sessao"] in vistas:
-            continue
-        vistas.add(ev["id_sessao"])
-        executar(s, ins_sessao, (ev["id_sessao"], datetime.fromisoformat(ev["ts"]),
-                                 ev["id_pessoa"], ev["device_id"]))
-    print(f"  sessoes (TTL 7d) ..... {len(vistas):>6}")
+    print(f"  sessoes (TTL 7d) ..... {gravar_sessoes(s, u):>6}")
 
     # --------------------------------------------------------- contadores
     for (dia, tipo), total in contadores.items():
@@ -215,6 +235,7 @@ def main() -> int:
         print(f"  {tab:<22} {c:>6}")
 
     cluster.shutdown()
+    carregou("cassandra")
     print("\n✅ Cassandra populado.")
     return 0
 

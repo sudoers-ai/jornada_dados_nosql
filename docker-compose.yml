@@ -26,7 +26,9 @@ services:
   liga-dados:
     image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
     container_name: sudoers_momento
-    profiles: ["ferramentas", "tudo"]
+    # todo profile com um servico que depende deste (seeder, streamlit) tem de estar
+    # aqui: sem o "viz", o "docker compose --profile viz up -d" nem comeca
+    profiles: ["ferramentas", "viz", "tudo"]
     command: ["true"]
     volumes:
       - momento:/momento

@@ -9,7 +9,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 V="\033[92m"; R="\033[91m"; N="\033[1m"; F="\033[0m"
-PERFIS="--profile tudo --profile ferramentas"
+PERFIS="--profile tudo --profile ferramentas --profile replica"
 
 projeto=$(docker compose config 2>/dev/null | sed -n 's/^name: *//p' | head -1)
 if [ -z "$projeto" ]; then
@@ -56,6 +56,7 @@ fi
 if ! docker compose $PERFIS down -v; then
   echo; echo -e "  ${R}❌${F} o Docker não conseguiu apagar tudo: leia a mensagem acima e rode make limpar de novo."; echo; exit 1
 fi
+rm -rf .trilha        # as anotacoes eram sobre os dados que acabaram de sair
 echo
 echo -e "  ${V}✅${F} ambiente apagado. Para recomeçar: make tudo"
 echo
