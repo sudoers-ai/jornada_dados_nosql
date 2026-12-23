@@ -80,8 +80,8 @@ def main() -> int:
     print(f"conectado no Redis {HOST} | semente={u.semente}")
 
     # a STREAM de fraude e a ultima coisa que o seed grava; resposta:* e do aluno
-    if manter("Redis", "redis", lambda: r.exists("stream:fraude")
-              or next(r.scan_iter(match="resposta:*", count=1000), None) is not None):
+    if manter("Redis", "redis", lambda: bool(r.exists("stream:fraude")),
+              resposta=lambda: next(r.scan_iter(match="resposta:*", count=1000), None) is not None):
         if next(r.scan_iter(match="carrinho:*", count=1000), None) is None:
             gravar_carrinhos(r, u)      # venceram enquanto o ambiente estava parado
         return 0

@@ -51,6 +51,10 @@ PROFILES_BANCOS := --profile documento --profile chavevalor --profile grafo --pr
 # entao isto e conveniencia (para voce editar), nao obrigacao.
 $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 
+# As anotacoes do curso (comum.py). Aberta a todos porque o docker compose run escrito nos
+# roteiros usa o usuario 1000, que pode nao ser o seu.
+$(shell mkdir -p .trilha 2>/dev/null && chmod 777 .trilha 2>/dev/null)
+
 .PHONY: guarda-apagar ajuda subir tudo derruba limpar status conferir logs ferramentas cenario dica cenarios testar-cenarios \
         testar-docs testar-sem-solucao testar-com-solucao testar-voltar \
         documento chavevalor grafo widecolumn colunar viz bi bi-driver replica \
@@ -226,8 +230,15 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 # A receita e a do liga.mk, que procura o estado em .cenarios.json; aqui o estado dos
 # chamados fica em .cenarios/ (um arquivo <c>.aberto por chamado, escrito por
 # scripts/cenario.sh), e este pre-requisito confere isso antes dela.
-atualizar: guarda-chamados
-.PHONY: guarda-chamados
+# O baixar-antes traz os dados da versao nova ANTES de o liga.mk trocar a versao: se o
+# download falhar, o curso continua inteiro na versao que ja estava.
+atualizar: guarda-chamados baixar-antes
+.PHONY: guarda-chamados baixar-antes
+baixar-antes: guarda-chamados
+	@FAMILIA='$(FAMILIA_DECL)' MOMENTO='$(MOMENTO_DECL)' $(DC) pull liga-dados \
+	  || docker image inspect "ghcr.io/sudoers-ai/liga-dados:$(MOMENTO_DECL)" >/dev/null 2>&1 \
+	  || { echo "  Não consegui baixar a versão nova. Nada mudou: o curso segue na versão que você já tinha."; \
+	       echo "  Confira a sua internet e rode de novo: make atualizar"; exit 1; }
 guarda-chamados:
 	@if ls .cenarios/*.aberto >/dev/null 2>&1; then \
 	  echo "  Feche o chamado antes: make cenario c=0"; \
@@ -236,8 +247,9 @@ guarda-chamados:
 
 # ---- restaurar-momento (e o atualizar, que o chama): os bancos carregam de novo ----
 # A receita e a do liga.mk, que troca o volume do momento. Como o subir nao recarrega
-# sozinho, o pedido fica anotado para o proximo make subir, tudo ou aula. A confirmacao
-# (a mesma do liga.mk) vem antes da anotacao: quem desiste nao perde nada.
+# sozinho, o pedido fica anotado para o proximo make subir, tudo ou aula, que mesmo assim
+# nao apaga resposta do aluno (comum.py). A confirmacao (a mesma do liga.mk) vem antes da
+# anotacao: quem desiste nao perde nada.
 SIM_PEDIDO := $(SIM)
 restaurar-momento: override SIM := 1
 restaurar-momento: pedir-recarga
@@ -248,8 +260,8 @@ pedir-recarga:
 	  printf "  Para confirmar, digite SIM: "; read r; \
 	  [ "$$r" = "SIM" ] || { echo "  Cancelado."; exit 1; }; \
 	fi
-	@mkdir -p .trilha
 	@for b in mongo redis neo4j cassandra clickhouse; do : > .trilha/recarregar-$$b; done
+	@echo "  Os bancos recarregam no próximo make subir, make tudo ou make aula."
 
 # -------------------------------------------------------- provas (publico/privado)
 testar-docs: ## (prova) sentinela da familia de imagens (checar_familia.py) e o plano B do instalar
@@ -274,7 +286,7 @@ testar-sem-solucao: guarda-apagar ## (prova publica) sobe, popula, os chamados r
 	@$(MAKE) --no-print-directory seed
 	@bash scripts/testar_cenarios.sh
 
-testar-voltar: guarda-apagar ## (prova publica) parar e subir de novo nao apaga nada; o make seed recarrega (4 min)
+testar-voltar: guarda-apagar ## (prova publica) parar e subir de novo nao apaga nada; o make seed recarrega (6 min)
 	@bash scripts/testar_voltar.sh
 
 testar-com-solucao: ## (prova privada) aplica as solucoes: aprovam; as erradas reprovam (SOLUCOES=<pasta>)

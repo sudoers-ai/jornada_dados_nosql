@@ -46,10 +46,9 @@ def aplicar_schema(cli, caminho: str) -> None:
 
 
 def ja_carregado(cli) -> bool:
-    """A tabela eventos e a ultima que o seed grava; a tabela respostas e do aluno."""
-    return any(cli.command(f"EXISTS TABLE {BANCO}.{t}")
-               and cli.query(f"SELECT count() FROM {BANCO}.{t}").result_rows[0][0] > 0
-               for t in ("eventos", "respostas"))
+    """A tabela eventos e a ultima que o seed grava; a tabela respostas, do aluno, a carga nao apaga."""
+    return bool(cli.command(f"EXISTS TABLE {BANCO}.eventos")
+                and cli.query(f"SELECT count() FROM {BANCO}.eventos").result_rows[0][0] > 0)
 
 
 def main() -> int:

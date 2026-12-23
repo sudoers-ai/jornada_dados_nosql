@@ -8,6 +8,8 @@ do curso com um "docker" de mentira que so anota as chamadas. Confere que:
 
   - o make subir, o make tudo e o make aula so carregam o banco que precisa
     (--se-preciso), e o make seed, que e o aluno pedindo, recarrega sempre;
+  - cada seed, contra um banco de mentira, so diz "ja carregado" quando a carga
+    terminou, e nunca apaga resposta do aluno sem ele pedir;
   - o make restaurar-momento deixa o pedido de recarga, e so depois da confirmacao;
   - o make derruba para tambem a replica da etapa 9;
   - a prova da queda (etapa 9) continua valendo depois de religar;
@@ -20,6 +22,9 @@ O mesmo com os bancos de verdade: make testar-voltar SIM=1.
 
 Sai com 0 se os casos passam, 1 se nao.
 """
+import contextlib
+import importlib.util
+import io
 import os
 import re
 import shutil
@@ -143,33 +148,200 @@ def restaurar():
         caso("make atualizar: pede a recarga dos cinco", rc == 0 and c.pedidos() == tudo, "%s %s" % (rc, c.pedidos()))
 
 
-def decidir():
-    import comum
-    if not hasattr(comum, "manter"):
-        return caso("o seed sabe deixar o banco como esta (comum.manter)", False)
-    argv, comum.TRILHA = sys.argv, tempfile.mkdtemp(prefix="conferir_voltar_")
-    pedido = os.path.join(comum.TRILHA, "recarregar-redis")
+class Apagou(Exception):
+    """O seed chegou no comando que apaga: aqui a carga e "interrompida"."""
 
-    def quebra():
-        raise RuntimeError("o banco caiu no meio da leitura")
+
+class Banco:
+    """Um banco de mentira, com o que os seeds perguntam antes de apagar. O primeiro
+    comando que apaga levanta Apagou, como uma carga que morre logo depois dele."""
+
+    def __init__(self, completo=False, respostas=False, quebrado=False):
+        self.completo, self.ha_resposta, self.quebrado = completo, respostas, quebrado
+
+    def olhar(self, sim):
+        if self.quebrado:
+            raise RuntimeError("o banco caiu no meio da leitura")
+        return sim
+
+    def apagar(self, *_, **__):
+        raise Apagou
+
+    def close(self):
+        pass
+
+
+class Mongo(Banco):
+    def __getitem__(self, _):
+        return self                              # o banco e as colecoes: tudo e o mesmo objeto
+
+    def __getattr__(self, nome):
+        if nome == "respostas":
+            return types.SimpleNamespace(find_one=lambda *_: self.olhar({"_id": "etapa2"} if self.ha_resposta else None))
+        return self
+
+    def index_information(self):
+        return self.olhar({"_id_": 1, "ttl_7d": 1} if self.completo else {"_id_": 1})
+
+    drop = Banco.apagar
+
+
+class Redis(Banco):
+    def exists(self, chave):
+        return self.olhar(int(self.completo and chave == "stream:fraude"))
+
+    def scan_iter(self, match, count=None):
+        chaves = {"resposta:*": ["resposta:etapa3"] if self.ha_resposta else [], "carrinho:*": ["carrinho:1"]}
+        return iter(self.olhar(chaves[match]))
+
+    flushdb = Banco.apagar
+
+
+class Neo4j(Banco):
+    def session(self):
+        return contextlib.nullcontext(self)
+
+    def run(self, consulta, **_):
+        if "DELETE" in consulta:
+            self.apagar()
+        n = int((self.completo and "Pedido" in consulta) or (self.ha_resposta and "Resposta" in consulta))
+        return types.SimpleNamespace(single=lambda: self.olhar({"n": n, "sim": bool(n)}))
+
+
+class Cassandra(Banco):
+    cluster = types.SimpleNamespace(shutdown=lambda: None)
+
+    def set_keyspace(self, _):
+        pass
+
+    prepare = set_keyspace
+
+    def execute(self, comando, *_):
+        if comando.startswith(("DROP", "CREATE")):
+            self.apagar()
+        if "system_schema" in comando:
+            # as tabelas nascem no comeco da carga: existir nao quer dizer carregada
+            nomes = ["contador_eventos"] + ["respostas"] * self.ha_resposta
+            return self.olhar([types.SimpleNamespace(table_name=t) for t in nomes])
+        tem = self.ha_resposta if "respostas" in comando else self.completo
+        return types.SimpleNamespace(one=lambda: self.olhar(object() if tem else None))
+
+
+class ClickHouse(Banco):
+    server_version = "0"
+
+    def command(self, comando):
+        if not comando.startswith("EXISTS"):
+            self.apagar()
+        return self.olhar(0 if "respostas" in comando and not self.ha_resposta else 1)
+
+    def query(self, comando):
+        tem = self.ha_resposta if "respostas" in comando else self.completo
+        return types.SimpleNamespace(result_rows=[[self.olhar(int(tem))]])
+
+
+MENTIRA = dict(zip(ALVOS, (Mongo, Redis, Neo4j, Cassandra, ClickHouse)))
+
+
+def carregar_seed(i):
+    """O modulo do seed, com os drivers e o gerador trocados por nada (aqui nao ha nenhum instalado)."""
+    vazio = lambda nome, **k: sys.modules.__setitem__(nome, types.SimpleNamespace(**k))
+    vazio("pymongo", MongoClient=None, ASCENDING=1, DESCENDING=-1, TEXT="text")
+    vazio("pymongo.errors", OperationFailure=Exception)
+    vazio("redis")
+    vazio("neo4j", GraphDatabase=None)
+    vazio("cassandra")
+    vazio("cassandra.cluster", Cluster=None, NoHostAvailable=Exception)
+    vazio("cassandra.connection", ConnectionBusy=Exception)
+    vazio("cassandra.query", BatchStatement=None, BatchType=None, ConsistencyLevel=None)
+    vazio("clickhouse_connect")
+    u = types.SimpleNamespace(semente=42, pedidos=[{"id": 1}, {"id": 2}], eventos=[], pessoas=[], produtos=[], reviews=[])
+    vazio("gerador.liga_sudoers_gen", gerar_universo=lambda **_: u)
+    spec = importlib.util.spec_from_file_location("seed_" + ALVOS[i], os.path.join(RAIZ, SEEDS[i]))
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    if hasattr(modulo, "executar_schema"):       # le o schema.cql de /app, que so existe no container
+        modulo.executar_schema = lambda s, _: s.apagar()
+    if hasattr(modulo, "aplicar_schema"):
+        modulo.aplicar_schema = lambda c, _: c.apagar()
+    return modulo
+
+
+def decidir():
+    """Os cinco seeds de verdade, contra os bancos de mentira: quando apagam, quando nao."""
+    import comum
+    antes, argv = dict(sys.modules), sys.argv
+    comum.TRILHA = tempfile.mkdtemp(prefix="conferir_voltar_")
+
+    def rodar(modulo, banco, *args):
+        """(o que aconteceu, a saida). "apagou" e a carga interrompida logo depois de apagar."""
+        modulo.conectar = lambda *_: banco
+        sys.argv = ["seed"] + list(args)
+        saida = io.StringIO()
+        with contextlib.redirect_stdout(saida):
+            try:
+                fim = "ficou" if modulo.main() == 0 else "?"
+            except Apagou:
+                fim = "apagou"
+            except (RuntimeError, SystemExit):
+                fim = "parou"
+        return fim, saida.getvalue()
+
     try:
-        sys.argv = ["seed", "--se-preciso"]
-        caso("banco ja carregado: fica como esta", comum.manter("Redis", "redis", lambda: True) is True)
-        caso("banco vazio ou com a carga interrompida: carrega", comum.manter("Redis", "redis", lambda: False) is False)
-        try:
-            comum.manter("Redis", "redis", quebra)
-            parou = False
-        except RuntimeError:
-            parou = True
-        caso("nao deu para olhar o banco: para, em vez de apagar", parou)
-        open(pedido, "w").close()
-        caso("com pedido de recarga: carrega", comum.manter("Redis", "redis", lambda: True) is False)
-        comum.carregou("redis")
-        caso("carregou: o pedido sai", not os.path.exists(pedido) and comum.manter("Redis", "redis", lambda: True) is True)
-        sys.argv = ["seed"]
-        caso("sem --se-preciso (make seed-redis): carrega", comum.manter("Redis", "redis", lambda: True) is False)
+        for i, alvo in enumerate(ALVOS):
+            Falso, limpa_tudo = MENTIRA[alvo], alvo in ("redis", "neo4j")
+            falta = os.path.join(comum.TRILHA, "recarregar-" + alvo)
+            modulo = carregar_seed(i)
+
+            def novo():
+                if os.path.exists(falta):
+                    os.remove(falta)
+
+            novo()
+            fim, saida = rodar(modulo, Falso(completo=True, respostas=True), "--se-preciso")
+            caso("%s: completo, fica como esta" % alvo, fim == "ficou" and "já carregado" in saida
+                 and not os.path.exists(falta), fim)
+            fim, _ = rodar(modulo, Falso(), "--se-preciso")
+            caso("%s: vazio, carrega, e anota antes de apagar" % alvo, fim == "apagou" and os.path.exists(falta), fim)
+            fim, _ = rodar(modulo, Falso(completo=True), "--se-preciso")
+            caso("%s: a carga foi interrompida (o banco parece completo): carrega de novo" % alvo, fim == "apagou", fim)
+
+            novo()
+            fim, _ = rodar(modulo, Falso(completo=True, respostas=True))
+            caso("%s: make seed, o aluno pediu: apaga, e anota antes" % alvo,
+                 fim == "apagou" and os.path.exists(falta), fim)
+            for quando, completo in (("carga interrompida", False), ("recarga pedida", True)):
+                fim, saida = rodar(modulo, Falso(completo=completo, respostas=True), "--se-preciso")
+                if limpa_tudo:
+                    ok = (fim == "ficou" and "make seed-" + alvo in saida and "já carregado" not in saida
+                          and os.path.exists(falta))
+                    caso("%s: %s e ha resposta do aluno: avisa e nao apaga" % (alvo, quando), ok, fim)
+                else:
+                    caso("%s: %s, com resposta do aluno (a carga nao a apaga): carrega" % (alvo, quando),
+                         fim == "apagou", fim)
+            novo()
+            fim, _ = rodar(modulo, Falso(quebrado=True), "--se-preciso")
+            caso("%s: nao deu para olhar o banco: para, em vez de apagar" % alvo,
+                 fim == "parou" and not os.path.exists(falta), fim)
+
+            comum.carregou(alvo)                 # sem marca nenhuma, nao pode dar erro
+            open(falta, "w").close()
+            comum.carregou(alvo)
+            with open(os.path.join(RAIZ, SEEDS[i]), encoding="utf-8") as f:
+                caso("%s: terminou, a marca sai" % alvo,
+                     not os.path.exists(falta) and 'carregou("%s"' % alvo in f.read().split("def main()")[1])
+
+        modulo = carregar_seed(0)
+        pasta, comum.TRILHA = comum.TRILHA, os.path.join(comum.TRILHA, "arquivo", "sub")
+        open(os.path.dirname(comum.TRILHA), "w").close()
+        fim, _ = rodar(modulo, Mongo())
+        caso("nao deu para anotar: para, em vez de apagar", fim == "parou", fim)
+        comum.TRILHA = pasta
     finally:
         sys.argv = argv
+        for nome in set(sys.modules) - set(antes):
+            del sys.modules[nome]
+        sys.modules.update(antes)
         shutil.rmtree(comum.TRILHA, ignore_errors=True)
 
 

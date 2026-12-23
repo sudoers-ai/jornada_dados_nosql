@@ -89,7 +89,7 @@ bash scripts/esperar.sh || exit 1
 
 printf "${N}4. Populando${F}\n"
 # --se-preciso: quem volta para a aula continua com o que gravou (comum.py)
-docker compose run --rm seeder python "$SEED" --se-preciso 2>&1 | grep -E "✅|❌|\.\.\.\.|⏳" | sed 's/^/   /'
+docker compose run --rm seeder python "$SEED" --se-preciso 2>&1 | grep -E "✅|❌|⚠️|make seed-|\.\.\.\.|⏳" | sed 's/^/   /'
 
 # ----------------------------------------------------------------- roteiro
 echo

@@ -117,11 +117,11 @@ def gravar(sessao, comando, linhas) -> None:
 
 
 def ja_carregado(s) -> bool:
-    """Os contadores sao os ultimos que o seed grava; a tabela respostas e do aluno."""
+    """Os contadores sao os ultimos que o seed grava; a tabela respostas, do aluno, a carga nao apaga."""
     tabelas = {l.table_name for l in s.execute(
         "SELECT table_name FROM system_schema.tables WHERE keyspace_name = %s", (KEYSPACE,))}
-    return any(t in tabelas and s.execute(f"SELECT * FROM {KEYSPACE}.{t} LIMIT 1").one() is not None
-               for t in ("contador_eventos", "respostas"))
+    return "contador_eventos" in tabelas and s.execute(
+        f"SELECT * FROM {KEYSPACE}.contador_eventos LIMIT 1").one() is not None
 
 
 def gravar_sessoes(s, u) -> int:

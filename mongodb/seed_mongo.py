@@ -65,9 +65,9 @@ def main() -> int:
 
     print(f"conectado em {BANCO} | semente={u.semente}")
 
-    # o indice TTL e o ultimo que o seed cria; a colecao respostas e do aluno
-    if manter("MongoDB", "mongo", lambda: "ttl_7d" in db.sessoes_checkout.index_information()
-              or db.respostas.find_one() is not None):
+    # o indice TTL e o ultimo que o seed cria; a colecao respostas, do aluno, a carga nao apaga
+    if manter("MongoDB", "mongo", lambda: "ttl_7d" in db.sessoes_checkout.index_information()):
+        cli.close()
         return 0
 
     for c in ("produtos", "pedidos", "pessoas", "sessoes_checkout"):

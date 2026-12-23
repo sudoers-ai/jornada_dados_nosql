@@ -68,9 +68,10 @@ def main() -> int:
 
     with drv.session() as s:
         # o ultimo pedido e o ultimo no que o seed cria; (:Resposta) e do aluno
-        if manter("Neo4j", "neo4j", lambda: s.run(
-                "OPTIONAL MATCH (p:Pedido {id: $id}) WITH count(p) AS p "
-                "OPTIONAL MATCH (r:Resposta) WITH p, count(r) AS r RETURN p + r > 0 AS sim", id=u.pedidos[-1]["id"]).single()["sim"]):
+        ultimo = u.pedidos[-1]["id"]
+        if manter("Neo4j", "neo4j",
+                  lambda: s.run("MATCH (p:Pedido {id: $id}) RETURN count(p) AS n", id=ultimo).single()["n"] > 0,
+                  resposta=lambda: s.run("MATCH (r:Resposta) RETURN count(r) AS n").single()["n"] > 0):
             drv.close()
             return 0
 
