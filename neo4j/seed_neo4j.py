@@ -41,7 +41,7 @@ sys.path.insert(0, "/app")
 
 from neo4j import GraphDatabase
 
-from comum import conectar, parametros
+from comum import carregou, conectar, manter, parametros
 from gerador.liga_sudoers_gen import gerar_universo
 
 URI = os.getenv("NEO4J_URI", "bolt://neo4j:7687")
@@ -67,6 +67,14 @@ def main() -> int:
     print(f"conectado no Neo4j {URI} | semente={u.semente}")
 
     with drv.session() as s:
+        # o ultimo pedido e o ultimo no que o seed cria; (:Resposta) e do aluno
+        ultimo = u.pedidos[-1]["id"]
+        if manter("Neo4j", "neo4j",
+                  lambda: s.run("MATCH (p:Pedido {id: $id}) RETURN count(p) AS n", id=ultimo).single()["n"] > 0,
+                  resposta=lambda: s.run("MATCH (r:Resposta) RETURN count(r) AS n").single()["n"] > 0):
+            drv.close()
+            return 0
+
         s.run("MATCH (n) DETACH DELETE n")
 
         # Constraints tambem criam indice. Sem isso o MERGE fica lentissimo.
@@ -177,6 +185,7 @@ def main() -> int:
         print(f"  esperado pelo gerador .............. {len(u.aneis_fraude)}")
 
     drv.close()
+    carregou("neo4j")
     print("\n✅ Neo4j populado.")
     return 0
 

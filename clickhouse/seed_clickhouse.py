@@ -27,7 +27,7 @@ sys.path.insert(0, "/app")
 
 import clickhouse_connect
 
-from comum import conectar, parametros
+from comum import carregou, conectar, manter, parametros
 from gerador.liga_sudoers_gen import gerar_universo
 
 HOST = os.getenv("CLICKHOUSE_HOST", "clickhouse")
@@ -45,6 +45,12 @@ def aplicar_schema(cli, caminho: str) -> None:
             cli.command(cmd)
 
 
+def ja_carregado(cli) -> bool:
+    """A tabela eventos e a ultima que o seed grava; a tabela respostas, do aluno, a carga nao apaga."""
+    return bool(cli.command(f"EXISTS TABLE {BANCO}.eventos")
+                and cli.query(f"SELECT count() FROM {BANCO}.eventos").result_rows[0][0] > 0)
+
+
 def main() -> int:
     u = gerar_universo(**parametros())
 
@@ -56,6 +62,9 @@ def main() -> int:
 
     cli = conectar("ClickHouse", _abrir)
     print(f"conectado no ClickHouse {HOST} | versao {cli.server_version} | semente={u.semente}")
+
+    if manter("ClickHouse", "clickhouse", lambda: ja_carregado(cli)):
+        return 0
 
     aplicar_schema(cli, "/app/clickhouse/schema.sql")
     print("  schema aplicado (4 tabelas + 1 MV)")
@@ -127,6 +136,7 @@ def main() -> int:
     print(f"  tamanho comprimido ...................... {comp[1]}")
     print(f"  fator de compressao ..................... {comp[2]}x")
 
+    carregou("clickhouse")
     print("\n✅ ClickHouse populado.")
     return 0
 

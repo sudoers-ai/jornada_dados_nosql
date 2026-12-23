@@ -37,7 +37,7 @@ sys.path.insert(0, "/app")
 
 import redis
 
-from comum import conectar, parametros
+from comum import carregou, conectar, manter, parametros
 from gerador.liga_sudoers_gen import gerar_universo
 
 HOST = os.getenv("REDIS_HOST", "redis")
@@ -45,6 +45,26 @@ SENHA = os.getenv("REDIS_PASS", "sudoers")
 TTL_CARRINHO = 3600          # 1h: carrinho abandonado morre sozinho
 TTL_SESSAO = 1800            # 30min
 MAX_ULTIMOS_PEDIDOS = 10
+
+
+def gravar_carrinhos(r, u) -> int:
+    """Carrinhos e sessoes vivos (TTL). Expiram sozinhos: nao existe job de limpeza."""
+    pipe = r.pipeline(transaction=False)
+    abertos = 0
+    for ped in u.pedidos[-120:]:
+        pid = ped["id_pessoa"]
+        chave = f"carrinho:{pid}"
+        pipe.hset(chave, mapping={str(i["id_produto"]): i["qtde"] for i in ped["itens"]})
+        pipe.expire(chave, TTL_CARRINHO)
+        pipe.hset(f"sessao:tok-{ped['id']}", mapping={
+            "id_pessoa": pid,
+            "device_id": ped["auditoria"]["device_id"],
+            "uf": ped["auditoria"]["uf"],
+        })
+        pipe.expire(f"sessao:tok-{ped['id']}", TTL_SESSAO)
+        abertos += 1
+    pipe.execute()
+    return abertos
 
 
 def main() -> int:
@@ -58,6 +78,13 @@ def main() -> int:
 
     r = conectar("Redis", _abrir)
     print(f"conectado no Redis {HOST} | semente={u.semente}")
+
+    # a STREAM de fraude e a ultima coisa que o seed grava; resposta:* e do aluno
+    if manter("Redis", "redis", lambda: bool(r.exists("stream:fraude")),
+              resposta=lambda: next(r.scan_iter(match="resposta:*", count=1000), None) is not None):
+        if next(r.scan_iter(match="carrinho:*", count=1000), None) is None:
+            gravar_carrinhos(r, u)      # venceram enquanto o ambiente estava parado
+        return 0
 
     r.flushdb()
 
@@ -133,24 +160,7 @@ def main() -> int:
     pipe.execute()
     print(f"  ranking (ZSET) ................. {r.zcard('rank:produtos'):>6}")
 
-    # ------------------------------------------------- carrinhos vivos (TTL)
-    # Estes expiram sozinhos. Nao existe job de limpeza.
-    pipe = r.pipeline(transaction=False)
-    abertos = 0
-    for ped in u.pedidos[-120:]:
-        pid = ped["id_pessoa"]
-        chave = f"carrinho:{pid}"
-        pipe.hset(chave, mapping={str(i["id_produto"]): i["qtde"] for i in ped["itens"]})
-        pipe.expire(chave, TTL_CARRINHO)
-        pipe.hset(f"sessao:tok-{ped['id']}", mapping={
-            "id_pessoa": pid,
-            "device_id": ped["auditoria"]["device_id"],
-            "uf": ped["auditoria"]["uf"],
-        })
-        pipe.expire(f"sessao:tok-{ped['id']}", TTL_SESSAO)
-        abertos += 1
-    pipe.execute()
-    print(f"  carrinhos/sessoes com TTL ...... {abertos:>6}")
+    print(f"  carrinhos/sessoes com TTL ...... {gravar_carrinhos(r, u):>6}")
 
     # ------------------------------------------------------------ STREAM
     # A ponte com o mundo do jornada_dados: cada fraude vira um evento numa
@@ -176,6 +186,7 @@ def main() -> int:
     info = r.info("memory")
     print(f"\n  chaves totais .................. {r.dbsize():>6}")
     print(f"  memoria usada .................. {info['used_memory_human']:>6}")
+    carregou("redis", "etapa9-queda")
     print("\n✅ Redis populado.")
     return 0
 

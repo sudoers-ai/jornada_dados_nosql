@@ -26,7 +26,9 @@ services:
   liga-dados:
     image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
     container_name: sudoers_momento
-    profiles: ["ferramentas", "tudo"]
+    # todo profile com um servico que depende deste (seeder, streamlit) tem de estar
+    # aqui: sem o "viz", o "docker compose --profile viz up -d" nem comeca
+    profiles: ["ferramentas", "viz", "tudo"]
     command: ["true"]
     volumes:
       - momento:/momento
@@ -230,7 +232,12 @@ services:
     # + os 5 drivers NoSQL + dataviz), esta imagem e construida localmente a
     # partir de ferramentas/liga-nosql/ (excecao declarada em
     # ferramentas/familia_excecoes.txt). Ver ferramentas/liga-nosql/Dockerfile.
-    build: ./ferramentas/liga-nosql
+    build:
+      context: ./ferramentas/liga-nosql
+      args:
+        FAMILIA: ${FAMILIA:-2027.1}
+      labels:
+        liga.caixa: "${LIGA_CAIXA:-}"   # a versao da caixa (o Makefile calcula)
     container_name: sudoers_seeder
     profiles: ["ferramentas"]
     # roda com o SEU usuario: o que o seeder escrever em pastas montadas fica seu

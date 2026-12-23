@@ -34,6 +34,10 @@ include liga.mk
 # não baixa nenhum: o instalar baixa os dados do momento e monta a caixa de ferramentas
 instalar: ferramentas
 
+# a versao da caixa de ferramentas que o curso pede: a familia e a receita dela. O build a
+# grava na imagem (etiqueta liga.caixa) e o scripts/plano_b.sh recusa uma caixa antiga
+export LIGA_CAIXA := $(FAMILIA)-$(shell cat ferramentas/liga-nosql/Dockerfile ferramentas/liga-nosql/requirements.txt | cksum | cut -d' ' -f1)
+
 # os containers que gravam em pasta montada rodam com o SEU usuario
 export UID := $(shell id -u)
 export GID := $(shell id -g)
@@ -47,8 +51,12 @@ PROFILES_BANCOS := --profile documento --profile chavevalor --profile grafo --pr
 # entao isto e conveniencia (para voce editar), nao obrigacao.
 $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 
+# As anotacoes do curso (comum.py). Aberta a todos porque o docker compose run escrito nos
+# roteiros usa o usuario 1000, que pode nao ser o seu.
+$(shell mkdir -p .trilha 2>/dev/null && chmod 777 .trilha 2>/dev/null)
+
 .PHONY: guarda-apagar ajuda subir tudo derruba limpar status conferir logs ferramentas cenario dica cenarios testar-cenarios \
-        testar-docs testar-sem-solucao testar-com-solucao \
+        testar-docs testar-sem-solucao testar-com-solucao testar-voltar \
         documento chavevalor grafo widecolumn colunar viz bi bi-driver replica \
         verificar consertar diagnostico aula \
         seed-mongo seed-redis seed-neo4j seed-cassandra seed-clickhouse seed \
@@ -111,8 +119,7 @@ bi-driver:   ## baixa o driver ClickHouse do Metabase (nao vem na imagem)
 	fi
 
 ferramentas: ## constroi a caixa de ferramentas (liga-nosql) e baixa os dados do momento
-	$(DC) pull liga-dados
-	$(DC) build seeder
+	@{ $(DC) pull liga-dados && $(DC) build seeder; } || bash scripts/plano_b.sh
 
 aula:        ## prepara UMA aula: sobe, popula e mostra o roteiro (make aula a=grafo)
 	@bash scripts/aula.sh $(a)
@@ -123,7 +130,7 @@ verificar:   ## confere Docker, portas e recursos ANTES de subir
 subir: verificar ferramentas ## liga os 5 bancos e popula com os dados da Liga
 	$(DC) $(PROFILES_BANCOS) up -d
 	@bash scripts/esperar.sh
-	@$(MAKE) --no-print-directory seed
+	@$(MAKE) --no-print-directory seed SEED_ARGS=--se-preciso
 	@echo ""
 	@echo "  Pronto. Comece em gerador/README.md; make status mostra onde voce parou."
 	@echo ""
@@ -132,7 +139,7 @@ tudo: verificar ferramentas bi-driver ## sobe TUDO (inclui dataviz e BI) e popul
 	$(DC) --profile tudo up -d
 	@echo "aguardando os bancos ficarem saudaveis..."
 	@bash scripts/esperar.sh
-	@$(MAKE) --no-print-directory seed
+	@$(MAKE) --no-print-directory seed SEED_ARGS=--se-preciso
 	@echo ""
 	@echo "  Tudo no ar e populado."
 	@echo "  Primeira vez? Continue em gerador/README.md"
@@ -140,7 +147,7 @@ tudo: verificar ferramentas bi-driver ## sobe TUDO (inclui dataviz e BI) e popul
 	@echo ""
 
 derruba:     ## para os containers (mantem os dados)
-	$(DC) --profile tudo --profile ferramentas down
+	$(DC) --profile tudo --profile ferramentas --profile replica down
 limpar:      ## para e APAGA os volumes (perde tudo)
 	@SIM=$(SIM) bash scripts/limpar.sh
 status:      ## onde eu parei? os servicos e o que ja foi feito em cada etapa
@@ -151,16 +158,18 @@ logs:        ## segue os logs (make logs s=neo4j)
 	$(DC) logs -f $(s)
 
 # ------------------------------------------------------------------ seeds
+# make seed-<banco> APAGA e carrega de novo: e o aluno pedindo. O subir, o tudo e o aula
+# passam --se-preciso: parar e voltar nao apaga o que ele gravou (veja comum.py).
 seed-mongo:      ## popula o MongoDB
-	$(DC) run --rm seeder python mongodb/seed_mongo.py
+	$(DC) run --rm seeder python mongodb/seed_mongo.py $(SEED_ARGS)
 seed-redis:      ## popula o Redis
-	$(DC) run --rm seeder python redis/seed_redis.py
+	$(DC) run --rm seeder python redis/seed_redis.py $(SEED_ARGS)
 seed-neo4j:      ## popula o Neo4j
-	$(DC) run --rm seeder python neo4j/seed_neo4j.py
+	$(DC) run --rm seeder python neo4j/seed_neo4j.py $(SEED_ARGS)
 seed-cassandra:  ## popula o Cassandra
-	$(DC) run --rm seeder python cassandra/seed_cassandra.py
+	$(DC) run --rm seeder python cassandra/seed_cassandra.py $(SEED_ARGS)
 seed-clickhouse: ## popula o ClickHouse
-	$(DC) run --rm seeder python clickhouse/seed_clickhouse.py
+	$(DC) run --rm seeder python clickhouse/seed_clickhouse.py $(SEED_ARGS)
 seed: seed-mongo seed-redis seed-neo4j seed-cassandra seed-clickhouse ## popula os 5
 
 # -------------------------------------------------------------- consultas
@@ -217,9 +226,49 @@ cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
 	@bash scripts/testar_cenarios.sh $(s)
 
+# ---- atualizar: recusa com chamado aberto (.cenarios/<c>.aberto) ----
+# A receita e a do liga.mk, que procura o estado em .cenarios.json; aqui o estado dos
+# chamados fica em .cenarios/ (um arquivo <c>.aberto por chamado, escrito por
+# scripts/cenario.sh), e este pre-requisito confere isso antes dela.
+# O baixar-antes traz os dados da versao nova ANTES de o liga.mk trocar a versao: se o
+# download falhar, o curso continua inteiro na versao que ja estava.
+atualizar: guarda-chamados baixar-antes
+.PHONY: guarda-chamados baixar-antes
+baixar-antes: guarda-chamados
+	@FAMILIA='$(FAMILIA_DECL)' MOMENTO='$(MOMENTO_DECL)' $(DC) pull liga-dados \
+	  || docker image inspect "ghcr.io/sudoers-ai/liga-dados:$(MOMENTO_DECL)" >/dev/null 2>&1 \
+	  || { echo "  Não consegui baixar a versão nova. Nada mudou: o curso segue na versão que você já tinha."; \
+	       echo "  Confira a sua internet e rode de novo: make atualizar"; exit 1; }
+guarda-chamados:
+	@if ls .cenarios/*.aberto >/dev/null 2>&1; then \
+	  echo "  Feche o chamado antes: make cenario c=0"; \
+	  echo "  Os arquivos em chamados/ ficam; o que foi feito no banco para o chamado pode ser apagado."; exit 1; \
+	fi
+
+# ---- restaurar-momento (e o atualizar, que o chama): os bancos carregam de novo ----
+# A receita e a do liga.mk, que troca o volume do momento. Como o subir nao recarrega
+# sozinho, o pedido fica anotado para o proximo make subir, tudo ou aula, que mesmo assim
+# nao apaga resposta do aluno (comum.py). A confirmacao (a mesma do liga.mk) vem antes da
+# anotacao: quem desiste nao perde nada.
+SIM_PEDIDO := $(SIM)
+restaurar-momento: override SIM := 1
+restaurar-momento: pedir-recarga
+.PHONY: pedir-recarga
+pedir-recarga:
+	@if [ "$(SIM_PEDIDO)" != "1" ]; then \
+	  echo "  Isto APAGA o banco e recarrega o momento $(MOMENTO)."; \
+	  printf "  Para confirmar, digite SIM: "; read r; \
+	  [ "$$r" = "SIM" ] || { echo "  Cancelado."; exit 1; }; \
+	fi
+	@for b in mongo redis neo4j cassandra clickhouse; do : > .trilha/recarregar-$$b; done
+	@echo "  Os bancos recarregam no próximo make subir, make tudo ou make aula."
+
 # -------------------------------------------------------- provas (publico/privado)
-testar-docs: ## (prova) sentinela da familia de imagens (checar_familia.py)
+testar-docs: ## (prova) sentinela da familia de imagens (checar_familia.py) e o plano B do instalar
 	@python3 checar_familia.py
+	@python3 tests/conferir_plano_b.py
+	@python3 tests/conferir_atualizar.py
+	@python3 tests/conferir_voltar.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 # Guarda: a prova publica apaga e refaz o seu trabalho (chamados/ e .cenarios/, e refaz a carga (seed) dos bancos) para testar do zero.
@@ -236,6 +285,9 @@ testar-sem-solucao: guarda-apagar ## (prova publica) sobe, popula, os chamados r
 	@bash scripts/esperar.sh
 	@$(MAKE) --no-print-directory seed
 	@bash scripts/testar_cenarios.sh
+
+testar-voltar: guarda-apagar ## (prova publica) parar e subir de novo nao apaga nada; o make seed recarrega (6 min)
+	@bash scripts/testar_voltar.sh
 
 testar-com-solucao: ## (prova privada) aplica as solucoes: aprovam; as erradas reprovam (SOLUCOES=<pasta>)
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
